@@ -12,6 +12,10 @@
 - `exam-hall/` — 제7시험장: 신호를 찾아라 (웹 게임, PWA)
 - `contract-check/` — 계약서 판독실: 작은 글씨의 함정 (웹 게임)
 - `nyang-merge/` — 냥이 수박 머지 v2 (고양이 머지 퍼즐, 웹 게임)
+- `bungeoppang-1995/` — 붕어빵 1995 (1995 골목 포장마차 붕어빵 타이쿤)
+- `arcade-1998/` — 문방구 오락기 1998 (가위바위보 룰렛·캡슐 도감·타이밍 캐치)
+- `mobile-rpg-2001/` — 던전 2001 (피처폰 한 손 미니 RPG)
+- `neko-breaker-1994/` — 네코 브레이커 1994 (고양이 패들 벽돌깨기)
 
 댓글 봇 관련 문서(`comment-bot.html`, `privacy.html`, `terms.html`)는 Google OAuth 심사에 필요한 페이지이므로 삭제하지 않습니다.
 `index.html` 푸터와 각 문서 하단 내비게이션에서 서로 연결되어 있습니다.
