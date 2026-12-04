@@ -788,8 +788,8 @@ function drawTitle(){
   }
   /* cat + ball */
   drawPaddle();
-  ellipse(150,520,6,6,'#ffe8b0');
-  ctx.fillStyle='#e8b64a'; ctx.fillRect(147,518,6,1);
+  ellipse(150,524,6,6,'#ffe8b0');
+  ctx.fillStyle='#e8b64a'; ctx.fillRect(147,522,6,1);
 
   DK.panel(ctx,20,300,260,120,'#1a1030','#3a2a6a','#0a0818','#05030c');
   DK.txt(ctx,'네코 브레이커',150,314,{size:24,align:'center',color:'#ff8aa0',shadow:'#3a0a20'});
@@ -800,7 +800,7 @@ function drawTitle(){
   DK.txt(ctx,'멀티볼 · 레이저 · 보스 벽돌',150,458,{size:12,align:'center',color:'#6a5a90'});
   DK.button(ctx,{x:60,y:480,w:180,h:52,label:'게임 시작',face:'#ff5a7a',ink:'#2a0a14',size:24});
   hit(60,480,180,52,function(){ startGame(); });
-  DK.txt(ctx,'최고 점수 '+G.best,150,548,{size:12,align:'center',color:'#6a5a90'});
+  DK.txt(ctx,'최고 점수 '+G.best,150,574,{size:12,align:'center',color:'#6a5a90'});
   DK.txt(ctx,'© 2026 RADARCAT · 무료 웹게임',150,614,{size:12,align:'center',color:'#3a3050'});
 }
 function drawOver(){
