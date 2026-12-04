@@ -15,7 +15,7 @@ canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;touch
 </head>
 <body>
 <div id="wrap"><canvas id="cv" width="300" height="650"></canvas></div>
-<script>window.DK_BMP={img:"data:image/png;base64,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",glyphs:{"base":12,"ascent":12,"descent":2,"line":14,"w":512,"h":85,"g":{" ":[0,0,0,0,0,0,5],"\n":[0,0,12,11,0,1,12],"!":[13,0,4,11,0,1,4],"\"":[18,0,4,11,0,1,4],"#":[23,0,8,11,0,1,8],"$":[32,0,8,11,0,1,8],"%":[41,0,10,10,0,2,10],"&":[52,0,8,11,0,1,8],"'":[61,0,4,11,0,1,4],"(":[66,0,4,11,0,1,4],")":[71,0,4,11,0,1,4],"*":[76,0,6,9,0,3,6],"+":[83,0,8,9,0,3,8],",":[92,0,4,2,0,11,4],"-":[97,0,6,6,0,6,6],".":[104,0,4,1,0,11,4],"/":[109,0,6,11,0,1,6],"0":[116,0,8,11,0,1,8],"1":[125,0,6,11,0,1,6],"2":[132,0,8,11,0,1,8],"3":[141,0,8,11,0,1,8],"4":[150,0,8,11,0,1,8],"5":[159,0,8,11,0,1,8],"6":[168,0,8,11,0,1,8],"7":[177,0,8,11,0,1,8],"8":[186,0,8,11,0,1,8],"9":[195,0,8,11,0,1,8],":":[204,0,4,8,0,4,4],";":[209,0,4,8,0,4,4],"<":[214,0,5,9,0,3,5],"=":[220,0,6,7,0,5,6],">":[227,0,5,9,0,3,5],"?":[233,0,6,11,0,1,6],"@":[240,0,10,10,0,2,10],"A":[251,0,8,11,0,1,8],"B":[260,0,8,11,0,1,8],"C":[269,0,9,11,0,1,9],"D":[279,0,8,11,0,1,8],"E":[288,0,7,11,0,1,7],"F":[296,0,7,11,0,1,7],"G":[304,0,9,11,0,1,9],"H":[314,0,8,11,0,1,8],"I":[323,0,4,11,0,1,4],"J":[328,0,7,11,0,1,7],"K":[336,0,8,11,0,1,8],"L":[345,0,7,11,0,1,7],"M":[353,0,10,11,0,1,10],"N":[364,0,8,11,0,1,8],"O":[373,0,9,11,0,1,9],"P":[383,0,8,11,0,1,8],"Q":[392,0,9,11,0,1,9],"R":[402,0,8,11,0,1,8],"S":[411,0,8,11,0,1,8],"T":[420,0,8,11,0,1,8],"U":[429,0,9,11,0,1,9],"V":[439,0,8,11,0,1,8],"W":[448,0,10,11,0,1,10],"X":[459,0,8,11,0,1,8],"Y":[468,0,8,11,0,1,8],"Z":[477,0,7,11,0,1,7],"[":[485,0,4,11,0,1,4],"\\":[490,0,6,11,0,1,6],"]":[497,0,4,11,0,1,4],"_":[502,0,8,1,0,11,8],"a":[0,12,7,8,0,4,7],"b":[8,12,8,11,0,1,8],"c":[17,12,7,8,0,4,7],"d":[25,12,8,11,0,1,8],"e":[34,12,8,8,0,4,8],"f":[43,12,6,11,0,1,6],"g":[50,12,8,10,0,4,8],"h":[59,12,7,11,0,1,7],"i":[67,12,4,10,0,2,4],"j":[72,12,6,12,0,2,6],"k":[79,12,7,11,0,1,7],"l":[87,12,4,11,0,1,4],"m":[92,12,10,8,0,4,10],"n":[103,12,7,8,0,4,7],"o":[111,12,8,8,0,4,8],"p":[120,12,8,10,0,4,8],"q":[129,12,8,10,0,4,8],"r":[138,12,6,8,0,4,6],"s":[145,12,7,8,0,4,7],"t":[153,12,6,10,0,2,6],"u":[160,12,8,8,0,4,8],"v":[169,12,8,8,0,4,8],"w":[178,12,10,8,0,4,10],"x":[189,12,8,8,0,4,8],"y":[198,12,8,10,0,4,8],"z":[207,12,7,8,0,4,7],"{":[215,12,5,11,0,1,5],"|":[221,12,4,11,0,1,4],"}":[226,12,5,11,0,1,5],"~":[232,12,8,7,0,5,8],"©":[241,12,12,11,0,1,12],"·":[254,12,4,6,0,6,4],"×":[259,12,8,9,0,3,8],"–":[268,12,8,6,0,6,8],"—":[277,12,10,6,0,6,10],"‘":[288,12,4,11,0,1,4],"’":[293,12,4,11,0,1,4],"“":[298,12,6,11,0,1,6],"”":[305,12,6,11,0,1,6],"…":[312,12,12,6,0,6,12],"←":[325,12,12,9,0,3,12],"↑":[338,12,12,10,0,2,12],"→":[351,12,12,9,0,3,12],"↓":[364,12,12,10,0,2,12],"■":[377,12,12,11,0,1,12],"□":[390,12,12,11,0,1,12],"▶":[403,12,12,11,0,1,12],"◀":[416,12,12,11,0,1,12],"○":[429,12,12,11,0,1,12],"●":[442,12,12,11,0,1,12],"★":[455,12,12,11,0,1,12],"☆":[468,12,12,11,0,1,12],"♡":[481,12,12,10,0,2,12],"♥":[494,12,12,10,0,2,12],"ㄱ":[0,25,12,10,0,2,12],"ㄲ":[13,25,12,10,0,2,12],"ㄳ":[26,25,12,10,0,2,12],"ㄴ":[39,25,12,10,0,2,12],"ㄵ":[52,25,12,10,0,2,12],"ㄶ":[65,25,12,10,0,2,12],"ㄷ":[78,25,12,10,0,2,12],"ㄸ":[91,25,12,10,0,2,12],"ㄹ":[104,25,12,10,0,2,12],"ㄺ":[117,25,12,10,0,2,12],"ㄻ":[130,25,12,10,0,2,12],"ㄼ":[143,25,12,10,0,2,12],"ㄽ":[156,25,12,10,0,2,12],"ㄾ":[169,25,12,10,0,2,12],"ㄿ":[182,25,12,10,0,2,12],"ㅀ":[195,25,12,10,0,2,12],"ㅁ":[208,25,12,10,0,2,12],"ㅂ":[221,25,12,10,0,2,12],"ㅃ":[234,25,12,10,0,2,12],"ㅄ":[247,25,12,10,0,2,12],"ㅅ":[260,25,12,10,0,2,12],"ㅆ":[273,25,12,10,0,2,12],"ㅇ":[286,25,12,10,0,2,12],"ㅈ":[299,25,12,10,0,2,12],"ㅉ":[312,25,12,10,0,2,12],"ㅊ":[325,25,12,10,0,2,12],"ㅋ":[338,25,12,10,0,2,12],"ㅌ":[351,25,12,10,0,2,12],"ㅍ":[364,25,12,10,0,2,12],"ㅎ":[377,25,12,10,0,2,12],"ㅏ":[390,25,12,11,0,1,12],"ㅐ":[403,25,12,11,0,1,12],"ㅑ":[416,25,12,11,0,1,12],"ㅒ":[429,25,12,11,0,1,12],"ㅓ":[442,25,12,11,0,1,12],"ㅔ":[455,25,12,11,0,1,12],"ㅕ":[468,25,12,11,0,1,12],"ㅖ":[481,25,12,11,0,1,12],"ㅗ":[494,25,12,8,0,4,12],"ㅘ":[0,37,12,11,0,1,12],"ㅙ":[13,37,12,11,0,1,12],"ㅚ":[26,37,12,11,0,1,12],"ㅛ":[39,37,12,8,0,4,12],"ㅜ":[52,37,12,8,0,4,12],"ㅝ":[65,37,12,11,0,1,12],"ㅞ":[78,37,12,11,0,1,12],"ㅟ":[91,37,12,11,0,1,12],"ㅠ":[104,37,12,8,0,4,12],"ㅡ":[117,37,12,6,0,6,12],"ㅢ":[130,37,12,11,0,1,12],"ㅣ":[143,37,12,11,0,1,12],"가":[156,37,12,11,0,1,12],"강":[169,37,12,11,0,1,12],"게":[182,37,12,11,0,1,12],"격":[195,37,12,11,0,1,12],"고":[208,37,12,11,0,1,12],"골":[221,37,12,11,0,1,12],"공":[234,37,12,11,0,1,12],"과":[247,37,12,11,0,1,12],"구":[260,37,12,11,0,1,12],"금":[273,37,12,11,0,1,12],"기":[286,37,12,11,0,1,12],"깊":[299,37,12,11,0,1,12],"꽃":[312,37,12,11,0,1,12],"끼":[325,37,12,11,0,1,12],"내":[338,37,12,11,0,1,12],"년":[351,37,12,11,0,1,12],"니":[364,37,12,11,0,1,12],"다":[377,37,12,11,0,1,12],"달":[390,37,12,11,0,1,12],"대":[403,37,12,11,0,1,12],"더":[416,37,12,11,0,1,12],"던":[429,37,12,11,0,1,12],"도":[442,37,12,11,0,1,12],"동":[455,37,12,11,0,1,12],"됩":[468,37,12,11,0,1,12],"뒤":[481,37,12,11,0,1,12],"드":[494,37,12,11,0,1,12],"득":[0,49,12,11,0,1,12],"등":[13,49,12,11,0,1,12],"러":[26,49,12,11,0,1,12],"려":[39,49,12,11,0,1,12],"력":[52,49,12,11,0,1,12],"로":[65,49,12,11,0,1,12],"료":[78,49,12,11,0,1,12],"르":[91,49,12,11,0,1,12],"를":[104,49,12,11,0,1,12],"리":[117,49,12,11,0,1,12],"립":[130,49,12,11,0,1,12],"마":[143,49,12,11,0,1,12],"매":[156,49,12,11,0,1,12],"면":[169,49,12,11,0,1,12],"무":[182,49,12,11,0,1,12],"미":[195,49,12,11,0,1,12],"밍":[208,49,12,11,0,1,12],"방":[221,49,12,11,0,1,12],"배":[234,49,12,11,0,1,12],"보":[247,49,12,11,0,1,12],"복":[260,49,12,11,0,1,12],"부":[273,49,12,11,0,1,12],"불":[286,49,12,11,0,1,12],"비":[299,49,12,11,0,1,12],"살":[312,49,12,11,0,1,12],"상":[325,49,12,11,0,1,12],"서":[338,49,12,11,0,1,12],"세":[351,49,12,11,0,1,12],"션":[364,49,12,11,0,1,12],"손":[377,49,12,11,0,1,12],"스":[390,49,12,11,0,1,12],"시":[403,49,12,11,0,1,12],"심":[416,49,12,11,0,1,12],"쓰":[429,49,12,11,0,1,12],"아":[442,49,12,11,0,1,12],"앞":[455,49,12,11,0,1,12],"어":[468,49,12,11,0,1,12],"에":[481,49,12,11,0,1,12],"오":[494,49,12,11,0,1,12],"요":[0,61,12,11,0,1,12],"웹":[13,61,12,11,0,1,12],"으":[26,61,12,11,0,1,12],"은":[39,61,12,11,0,1,12],"을":[52,61,12,11,0,1,12],"음":[65,61,12,11,0,1,12],"의":[78,61,12,11,0,1,12],"이":[91,61,12,11,0,1,12],"임":[104,61,12,11,0,1,12],"입":[117,61,12,11,0,1,12],"자":[130,61,12,11,0,1,12],"작":[143,61,12,11,0,1,12],"잡":[156,61,12,11,0,1,12],"장":[169,61,12,11,0,1,12],"적":[182,61,12,11,0,1,12],"전":[195,61,12,11,0,1,12],"점":[208,61,12,11,0,1,12],"졌":[221,61,12,11,0,1,12],"조":[234,61,12,11,0,1,12],"족":[247,61,12,11,0,1,12],"준":[260,61,12,11,0,1,12],"지":[273,61,12,11,0,1,12],"처":[286,61,12,11,0,1,12],"체":[299,61,12,11,0,1,12],"초":[312,61,12,11,0,1,12],"최":[325,61,12,11,0,1,12],"층":[338,61,12,11,0,1,12],"치":[351,61,12,11,0,1,12],"클":[364,61,12,11,0,1,12],"킬":[377,61,12,11,0,1,12],"타":[390,61,12,11,0,1,12],"테":[403,61,12,11,0,1,12],"파":[416,61,12,11,0,1,12],"패":[429,61,12,11,0,1,12],"포":[442,61,12,11,0,1,12],"폰":[455,61,12,11,0,1,12],"피":[468,61,12,11,0,1,12],"하":[481,61,12,11,0,1,12],"한":[494,61,12,11,0,1,12],"합":[0,73,12,11,0,1,12],"해":[13,73,12,11,0,1,12],"핵":[26,73,12,11,0,1,12],"화":[39,73,12,11,0,1,12],"회":[52,73,12,11,0,1,12]}}};</script>
+<script>window.DK_BMP={img:"data:image/png;base64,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",glyphs:{"base":12,"ascent":12,"descent":2,"line":14,"w":512,"h":97,"g":{" ":[0,0,0,0,0,0,5],"\n":[0,0,12,11,0,1,12],"!":[13,0,4,11,0,1,4],"\"":[18,0,4,11,0,1,4],"#":[23,0,8,11,0,1,8],"$":[32,0,8,11,0,1,8],"%":[41,0,10,10,0,2,10],"&":[52,0,8,11,0,1,8],"'":[61,0,4,11,0,1,4],"(":[66,0,4,11,0,1,4],")":[71,0,4,11,0,1,4],"*":[76,0,6,9,0,3,6],"+":[83,0,8,9,0,3,8],",":[92,0,4,2,0,11,4],"-":[97,0,6,6,0,6,6],".":[104,0,4,1,0,11,4],"/":[109,0,6,11,0,1,6],"0":[116,0,8,11,0,1,8],"1":[125,0,6,11,0,1,6],"2":[132,0,8,11,0,1,8],"3":[141,0,8,11,0,1,8],"4":[150,0,8,11,0,1,8],"5":[159,0,8,11,0,1,8],"6":[168,0,8,11,0,1,8],"7":[177,0,8,11,0,1,8],"8":[186,0,8,11,0,1,8],"9":[195,0,8,11,0,1,8],":":[204,0,4,8,0,4,4],";":[209,0,4,8,0,4,4],"<":[214,0,5,9,0,3,5],"=":[220,0,6,7,0,5,6],">":[227,0,5,9,0,3,5],"?":[233,0,6,11,0,1,6],"@":[240,0,10,10,0,2,10],"A":[251,0,8,11,0,1,8],"B":[260,0,8,11,0,1,8],"C":[269,0,9,11,0,1,9],"D":[279,0,8,11,0,1,8],"E":[288,0,7,11,0,1,7],"F":[296,0,7,11,0,1,7],"G":[304,0,9,11,0,1,9],"H":[314,0,8,11,0,1,8],"I":[323,0,4,11,0,1,4],"J":[328,0,7,11,0,1,7],"K":[336,0,8,11,0,1,8],"L":[345,0,7,11,0,1,7],"M":[353,0,10,11,0,1,10],"N":[364,0,8,11,0,1,8],"O":[373,0,9,11,0,1,9],"P":[383,0,8,11,0,1,8],"Q":[392,0,9,11,0,1,9],"R":[402,0,8,11,0,1,8],"S":[411,0,8,11,0,1,8],"T":[420,0,8,11,0,1,8],"U":[429,0,9,11,0,1,9],"V":[439,0,8,11,0,1,8],"W":[448,0,10,11,0,1,10],"X":[459,0,8,11,0,1,8],"Y":[468,0,8,11,0,1,8],"Z":[477,0,7,11,0,1,7],"[":[485,0,4,11,0,1,4],"\\":[490,0,6,11,0,1,6],"]":[497,0,4,11,0,1,4],"_":[502,0,8,1,0,11,8],"a":[0,12,7,8,0,4,7],"b":[8,12,8,11,0,1,8],"c":[17,12,7,8,0,4,7],"d":[25,12,8,11,0,1,8],"e":[34,12,8,8,0,4,8],"f":[43,12,6,11,0,1,6],"g":[50,12,8,10,0,4,8],"h":[59,12,7,11,0,1,7],"i":[67,12,4,10,0,2,4],"j":[72,12,6,12,0,2,6],"k":[79,12,7,11,0,1,7],"l":[87,12,4,11,0,1,4],"m":[92,12,10,8,0,4,10],"n":[103,12,7,8,0,4,7],"o":[111,12,8,8,0,4,8],"p":[120,12,8,10,0,4,8],"q":[129,12,8,10,0,4,8],"r":[138,12,6,8,0,4,6],"s":[145,12,7,8,0,4,7],"t":[153,12,6,10,0,2,6],"u":[160,12,8,8,0,4,8],"v":[169,12,8,8,0,4,8],"w":[178,12,10,8,0,4,10],"x":[189,12,8,8,0,4,8],"y":[198,12,8,10,0,4,8],"z":[207,12,7,8,0,4,7],"{":[215,12,5,11,0,1,5],"|":[221,12,4,11,0,1,4],"}":[226,12,5,11,0,1,5],"~":[232,12,8,7,0,5,8],"©":[241,12,12,11,0,1,12],"·":[254,12,4,6,0,6,4],"×":[259,12,8,9,0,3,8],"–":[268,12,8,6,0,6,8],"—":[277,12,10,6,0,6,10],"‘":[288,12,4,11,0,1,4],"’":[293,12,4,11,0,1,4],"“":[298,12,6,11,0,1,6],"”":[305,12,6,11,0,1,6],"…":[312,12,12,6,0,6,12],"←":[325,12,12,9,0,3,12],"↑":[338,12,12,10,0,2,12],"→":[351,12,12,9,0,3,12],"↓":[364,12,12,10,0,2,12],"■":[377,12,12,11,0,1,12],"□":[390,12,12,11,0,1,12],"○":[403,12,12,11,0,1,12],"●":[416,12,12,11,0,1,12],"★":[429,12,12,11,0,1,12],"☆":[442,12,12,11,0,1,12],"♡":[455,12,12,10,0,2,12],"♥":[468,12,12,10,0,2,12],"ㄱ":[481,12,12,10,0,2,12],"ㄲ":[494,12,12,10,0,2,12],"ㄳ":[0,25,12,10,0,2,12],"ㄴ":[13,25,12,10,0,2,12],"ㄵ":[26,25,12,10,0,2,12],"ㄶ":[39,25,12,10,0,2,12],"ㄷ":[52,25,12,10,0,2,12],"ㄸ":[65,25,12,10,0,2,12],"ㄹ":[78,25,12,10,0,2,12],"ㄺ":[91,25,12,10,0,2,12],"ㄻ":[104,25,12,10,0,2,12],"ㄼ":[117,25,12,10,0,2,12],"ㄽ":[130,25,12,10,0,2,12],"ㄾ":[143,25,12,10,0,2,12],"ㄿ":[156,25,12,10,0,2,12],"ㅀ":[169,25,12,10,0,2,12],"ㅁ":[182,25,12,10,0,2,12],"ㅂ":[195,25,12,10,0,2,12],"ㅃ":[208,25,12,10,0,2,12],"ㅄ":[221,25,12,10,0,2,12],"ㅅ":[234,25,12,10,0,2,12],"ㅆ":[247,25,12,10,0,2,12],"ㅇ":[260,25,12,10,0,2,12],"ㅈ":[273,25,12,10,0,2,12],"ㅉ":[286,25,12,10,0,2,12],"ㅊ":[299,25,12,10,0,2,12],"ㅋ":[312,25,12,10,0,2,12],"ㅌ":[325,25,12,10,0,2,12],"ㅍ":[338,25,12,10,0,2,12],"ㅎ":[351,25,12,10,0,2,12],"ㅏ":[364,25,12,11,0,1,12],"ㅐ":[377,25,12,11,0,1,12],"ㅑ":[390,25,12,11,0,1,12],"ㅒ":[403,25,12,11,0,1,12],"ㅓ":[416,25,12,11,0,1,12],"ㅔ":[429,25,12,11,0,1,12],"ㅕ":[442,25,12,11,0,1,12],"ㅖ":[455,25,12,11,0,1,12],"ㅗ":[468,25,12,8,0,4,12],"ㅘ":[481,25,12,11,0,1,12],"ㅙ":[494,25,12,11,0,1,12],"ㅚ":[0,37,12,11,0,1,12],"ㅛ":[13,37,12,8,0,4,12],"ㅜ":[26,37,12,8,0,4,12],"ㅝ":[39,37,12,11,0,1,12],"ㅞ":[52,37,12,11,0,1,12],"ㅟ":[65,37,12,11,0,1,12],"ㅠ":[78,37,12,8,0,4,12],"ㅡ":[91,37,12,6,0,6,12],"ㅢ":[104,37,12,11,0,1,12],"ㅣ":[117,37,12,11,0,1,12],"가":[130,37,12,11,0,1,12],"각":[143,37,12,11,0,1,12],"값":[156,37,12,11,0,1,12],"갔":[169,37,12,11,0,1,12],"강":[182,37,12,11,0,1,12],"같":[195,37,12,11,0,1,12],"게":[208,37,12,11,0,1,12],"격":[221,37,12,11,0,1,12],"고":[234,37,12,11,0,1,12],"골":[247,37,12,11,0,1,12],"공":[260,37,12,11,0,1,12],"과":[273,37,12,11,0,1,12],"관":[286,37,12,11,0,1,12],"구":[299,37,12,11,0,1,12],"그":[312,37,12,11,0,1,12],"금":[325,37,12,11,0,1,12],"기":[338,37,12,11,0,1,12],"길":[351,37,12,11,0,1,12],"깃":[364,37,12,11,0,1,12],"깊":[377,37,12,11,0,1,12],"꼬":[390,37,12,11,0,1,12],"꽃":[403,37,12,11,0,1,12],"꽉":[416,37,12,11,0,1,12],"끼":[429,37,12,11,0,1,12],"날":[442,37,12,11,0,1,12],"내":[455,37,12,11,0,1,12],"년":[468,37,12,11,0,1,12],"높":[481,37,12,11,0,1,12],"는":[494,37,12,11,0,1,12],"니":[0,49,12,11,0,1,12],"다":[13,49,12,11,0,1,12],"닥":[26,49,12,11,0,1,12],"달":[39,49,12,11,0,1,12],"대":[52,49,12,11,0,1,12],"더":[65,49,12,11,0,1,12],"던":[78,49,12,11,0,1,12],"도":[91,49,12,11,0,1,12],"동":[104,49,12,11,0,1,12],"됩":[117,49,12,11,0,1,12],"뒤":[130,49,12,11,0,1,12],"드":[143,49,12,11,0,1,12],"득":[156,49,12,11,0,1,12],"등":[169,49,12,11,0,1,12],"라":[182,49,12,11,0,1,12],"러":[195,49,12,11,0,1,12],"려":[208,49,12,11,0,1,12],"력":[221,49,12,11,0,1,12],"로":[234,49,12,11,0,1,12],"록":[247,49,12,11,0,1,12],"료":[260,49,12,11,0,1,12],"르":[273,49,12,11,0,1,12],"를":[286,49,12,11,0,1,12],"리":[299,49,12,11,0,1,12],"립":[312,49,12,11,0,1,12],"마":[325,49,12,11,0,1,12],"매":[338,49,12,11,0,1,12],"면":[351,49,12,11,0,1,12],"무":[364,49,12,11,0,1,12],"미":[377,49,12,11,0,1,12],"밍":[390,49,12,11,0,1,12],"바":[403,49,12,11,0,1,12],"밖":[416,49,12,11,0,1,12],"반":[429,49,12,11,0,1,12],"발":[442,49,12,11,0,1,12],"방":[455,49,12,11,0,1,12],"배":[468,49,12,11,0,1,12],"버":[481,49,12,11,0,1,12],"보":[494,49,12,11,0,1,12],"복":[0,61,12,11,0,1,12],"부":[13,61,12,11,0,1,12],"불":[26,61,12,11,0,1,12],"비":[39,61,12,11,0,1,12],"사":[52,61,12,11,0,1,12],"살":[65,61,12,11,0,1,12],"삼":[78,61,12,11,0,1,12],"상":[91,61,12,11,0,1,12],"서":[104,61,12,11,0,1,12],"선":[117,61,12,11,0,1,12],"세":[130,61,12,11,0,1,12],"션":[143,61,12,11,0,1,12],"손":[156,61,12,11,0,1,12],"수":[169,61,12,11,0,1,12],"순":[182,61,12,11,0,1,12],"스":[195,61,12,11,0,1,12],"승":[208,61,12,11,0,1,12],"시":[221,61,12,11,0,1,12],"쓰":[234,61,12,11,0,1,12],"아":[247,61,12,11,0,1,12],"안":[260,61,12,11,0,1,12],"앞":[273,61,12,11,0,1,12],"어":[286,61,12,11,0,1,12],"에":[299,61,12,11,0,1,12],"예":[312,61,12,11,0,1,12],"오":[325,61,12,11,0,1,12],"와":[338,61,12,11,0,1,12],"요":[351,61,12,11,0,1,12],"우":[364,61,12,11,0,1,12],"웹":[377,61,12,11,0,1,12],"으":[390,61,12,11,0,1,12],"은":[403,61,12,11,0,1,12],"을":[416,61,12,11,0,1,12],"음":[429,61,12,11,0,1,12],"의":[442,61,12,11,0,1,12],"이":[455,61,12,11,0,1,12],"임":[468,61,12,11,0,1,12],"입":[481,61,12,11,0,1,12],"자":[494,61,12,11,0,1,12],"작":[0,73,12,11,0,1,12],"잡":[13,73,12,11,0,1,12],"장":[26,73,12,11,0,1,12],"재":[39,73,12,11,0,1,12],"적":[52,73,12,11,0,1,12],"전":[65,73,12,11,0,1,12],"점":[78,73,12,11,0,1,12],"정":[91,73,12,11,0,1,12],"졌":[104,73,12,11,0,1,12],"조":[117,73,12,11,0,1,12],"족":[130,73,12,11,0,1,12],"좌":[143,73,12,11,0,1,12],"준":[156,73,12,11,0,1,12],"지":[169,73,12,11,0,1,12],"집":[182,73,12,11,0,1,12],"찬":[195,73,12,11,0,1,12],"처":[208,73,12,11,0,1,12],"체":[221,73,12,11,0,1,12],"초":[234,73,12,11,0,1,12],"촉":[247,73,12,11,0,1,12],"최":[260,73,12,11,0,1,12],"충":[273,73,12,11,0,1,12],"층":[286,73,12,11,0,1,12],"치":[299,73,12,11,0,1,12],"클":[312,73,12,11,0,1,12],"킬":[325,73,12,11,0,1,12],"타":[338,73,12,11,0,1,12],"테":[351,73,12,11,0,1,12],"튼":[364,73,12,11,0,1,12],"파":[377,73,12,11,0,1,12],"패":[390,73,12,11,0,1,12],"포":[403,73,12,11,0,1,12],"폰":[416,73,12,11,0,1,12],"표":[429,73,12,11,0,1,12],"피":[442,73,12,11,0,1,12],"하":[455,73,12,11,0,1,12],"한":[468,73,12,11,0,1,12],"항":[481,73,12,11,0,1,12],"해":[494,73,12,11,0,1,12],"형":[0,85,12,11,0,1,12],"화":[13,85,12,11,0,1,12],"회":[26,85,12,11,0,1,12]}}};</script>
 <script>/* ============================================================
    DOTKIT — shared engine for RadarCat retro dot games (1994-2001)
    canvas 2D pixel rendering · chiptune audio · pointer input
@@ -39,6 +39,30 @@ DK.store = {
   },
   set: function (k, v) {
     try { localStorage.setItem('radarcat.' + k, JSON.stringify(v)); } catch (e) {}
+  }
+};
+
+/* ---------- today's date key (local time, for daily bonuses) ---------- */
+DK.dayKey = function () {
+  var d = new Date();
+  return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+};
+
+/* ---------- open an external link (works inside the itch iframe) ---------- */
+DK.open = function (url) {
+  try {
+    var a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.style.position = 'absolute';
+    a.style.left = '-9999px';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 0);
+    return true;
+  } catch (e) {
+    try { window.open(url, '_blank'); return true; } catch (e2) { return false; }
   }
 };
 
@@ -124,13 +148,40 @@ DK._tint = function (color) {
   return c;
 };
 
+/* 한글 음절 격자(있을 때) — 글리프별 좌표 없이 코드포인트로 찾는다 */
+DK._hangul = function (b, ch) {
+  var hg = b.data.hg;
+  if (!hg) return null;
+  var code = ch.charCodeAt(0);
+  if (code < hg.base || code > hg.last) return null;
+  var idx = code - hg.base;
+  return { sx: hg.x + (idx % hg.cols) * hg.cw, sy: hg.y + ((idx / hg.cols) | 0) * hg.ch,
+           w: hg.w, h: hg.h, y0: hg.y0, adv: 12 };
+};
+
+/* 아틀라스에도 없고 시스템 폰트로라도 그려야 하는 경우 */
+DK._fitW = function (ctx, ch, size) {
+  ctx.font = size + 'px ' + DK.FONT;
+  return ctx.measureText(ch).width;
+};
+
 DK._drawStr = function (ctx, s, x, y, size, color) {
   var b = DK.bmp, sc = size / b.data.base, g = b.data.g;
   var atlas = DK._tint(color);
   var cx = x;
   for (var i = 0; i < s.length; i++) {
-    var ch = s.charAt(i), gl = g[ch];
-    if (!gl) { cx += size * 0.55; continue; }
+    var ch = s.charAt(i), gl = g[ch], hgc = null;
+    if (!gl) {
+      hgc = DK._hangul(b, ch);
+      if (hgc) gl = [hgc.sx, hgc.sy, hgc.w, hgc.h, 0, hgc.y0, 12];
+    }
+    if (!gl) {
+      ctx.font = size + 'px ' + DK.FONT;
+      ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = color;
+      ctx.fillText(ch, cx, y);
+      cx += ctx.measureText(ch).width;
+      continue;
+    }
     if (gl[2] > 0 && gl[3] > 0) {
       ctx.drawImage(atlas, gl[0], gl[1], gl[2], gl[3],
         Math.round(cx + gl[4] * sc), Math.round(y + gl[5] * sc),
@@ -162,10 +213,13 @@ DK.txt = function (ctx, s, x, y, o) {
 DK.measure = function (ctx, s, size) {
   s = '' + s; size = size || 12;
   if (DK.bmp && DK.bmp.ready) {
-    var g = DK.bmp.data.g, w = 0, sc = size / DK.bmp.data.base;
+    var g = DK.bmp.data.g, w = 0, sc = size / DK.bmp.data.base, b = DK.bmp;
     for (var i = 0; i < s.length; i++) {
-      var gl = g[s.charAt(i)];
-      w += (gl ? gl[6] : size * 0.55 / sc) * sc;
+      var ch = s.charAt(i), gl = g[ch];
+      if (gl) { w += gl[6] * sc; continue; }
+      var hgc = DK._hangul(b, ch);
+      if (hgc) { w += hgc.adv * sc; continue; }
+      w += DK._fitW(ctx, ch, size);
     }
     return w;
   }
@@ -344,15 +398,29 @@ DK.sfx = {
   lose: function () { var t = DK.Snd.ac ? DK.Snd.ac.currentTime : 0; [392, 330, 262, 196].forEach(function (f, i) { DK.Snd.tone(f, 0.18, 'triangle', 0.18, null, t + i * 0.13); }); }
 };
 
+/* ---------- colour helper: mix toward white (amt>0) or black (amt<0) ---------- */
+DK.shade = function (c, amt) {
+  if (!/^#[0-9a-fA-F]{6}$/.test(c)) return null;
+  var r = parseInt(c.substr(1, 2), 16), g = parseInt(c.substr(3, 2), 16), b = parseInt(c.substr(5, 2), 16);
+  var t = Math.min(1, Math.abs(amt)), n;
+  if (amt >= 0) { r = Math.round(r + (255 - r) * t); g = Math.round(g + (255 - g) * t); b = Math.round(b + (255 - b) * t); }
+  else { r = Math.round(r * (1 - t)); g = Math.round(g * (1 - t)); b = Math.round(b * (1 - t)); }
+  n = (r << 16) | (g << 8) | b;
+  return '#' + ('000000' + n.toString(16)).slice(-6);
+};
+
 /* ---------- button drawing ---------- */
 DK.button = function (ctx, b, pressed) {
   var x = b.x, y = b.y, w = b.w, h = b.h;
+  var face = b.face || '#d9573f';
+  var light = b.light || DK.shade(face, 0.5) || '#ffb08a';
+  var dark = b.dark || DK.shade(face, -0.5) || '#7a271f';
   if (b.disabled) {
     DK.panel(ctx, x, y, w, h, '#3a3644', '#4a4656', '#26222e');
   } else if (pressed) {
-    DK.panel(ctx, x, y, w, h, b.face || '#c8473a', '#8d2f28', '#f08a72');
+    DK.panel(ctx, x, y, w, h, DK.shade(face, -0.15) || face, DK.shade(face, -0.35) || dark, DK.shade(face, 0.2) || light);
   } else {
-    DK.panel(ctx, x, y, w, h, b.face || '#d9573f', b.light || '#ffb08a', b.dark || '#7a271f');
+    DK.panel(ctx, x, y, w, h, face, light, dark);
   }
   if (b.icon) {
     DK.txt(ctx, b.icon, x + w / 2, y + (b.sub ? 6 : (h - 12) / 2 - 2), { size: b.iconSize || 24, align: 'center', color: b.disabled ? '#8a8298' : (b.ink || '#2a1410') });
@@ -399,7 +467,7 @@ ctx.imageSmoothingEnabled=false;
 DK.fit(cv,W,H,6);
 
 var VIEW={x:10,y:34,w:280,h:372};
-var FLOOR=0;
+var FLOOR=VIEW.y+VIEW.h-48;   /* 바닥선은 고정 — 그리기 순서와 무관하게 항상 같은 값 */
 
 /* ---------- state ---------- */
 var G;
@@ -420,6 +488,7 @@ function newHero(){
 function newStage(n){
   G.stage=n; G.hero.x=74; G.enemies=[]; G.shots=[]; G.boss=null;
   G.bossSpawned=false; G.dist=0; G.prog=0; G.spawnT=1.4;
+  G.hero.hp=Math.min(G.hero.maxHp, G.hero.hp+Math.round(G.hero.maxHp*0.2));
   G.mode='play'; G.msg='스테이지 '+n+' 시작'; G.msgT=1.6;
   if(n%5===0) G.msg='보스의 방';
 }
@@ -501,7 +570,9 @@ function useSkill(){
   var h=hero();
   if(G.mode!=='play'||h.skillT>0) return;
   h.skillT=4.5;
-  G.shots.push({x:h.x+14, y:h.y-18, vx:190, life:1.6, dmg:Math.round(h.atk*2.4)});
+  /* 발사 높이는 반드시 바닥선(FLOOR) 기준 — h.y는 예전 값이라 화면 밖에서 날아갔다 */
+  G.shots.push({x:h.x+16, y:FLOOR-20, vx:200, life:1.8, dmg:Math.round(h.atk*2.4)});
+  puff(h.x+18, FLOOR-20, 5, '#ff8a3a');
   DK.sfx.pop(); say('불꽃 화살!');
 }
 function usePotion(){
@@ -539,6 +610,7 @@ function update(dt){
   h.anim+=dt; h.atkT=Math.max(0,h.atkT-dt); h.skillT=Math.max(0,h.skillT-dt);
   h.dashT=Math.max(0,h.dashT-dt); h.inv=Math.max(0,h.inv-dt); h.hurt=Math.max(0,h.hurt-dt);
   if(h.swing>0) h.swing=Math.max(0,h.swing-dt);
+  h.y=FLOOR;
 
   /* movement */
   var speed=h.spd*(h.dashT>4.2?2.6:1);
@@ -751,7 +823,7 @@ function drawEnemy(e){
     var bw=130, bx=vxCenter()-bw/2, by=VIEW.y+32;
     ctx.fillStyle='#1a0e12'; ctx.fillRect(bx-2,by-2,bw+4,12);
     ctx.fillStyle='#c8303a'; ctx.fillRect(bx,by,Math.max(0,Math.round(bw*(b.hp/b.maxHp))),8);
-    DK.txt(ctx,'BOSS',vxCenter(),by+13,{size:12,align:'center',color:'#e8a0a0'});
+    DK.txt(ctx,'보스',vxCenter(),by+13,{size:12,align:'center',color:'#e8a0a0'});
   }
 }
 function vxCenter(){ return VIEW.x+VIEW.w/2; }
@@ -762,13 +834,13 @@ function drawHUD(){
   DK.txt(ctx,'던전 2001',6,1,{size:12,color:'#8ad0ff'});
   DK.txt(ctx,G.stage+'층',W-6,1,{size:12,align:'right',color:'#ffd166'});
   /* hp bar */
-  ctx.fillStyle='#1a1418'; ctx.fillRect(6,17,112,11);
+  ctx.fillStyle='#1a1418'; ctx.fillRect(6,17,104,11);
   ctx.fillStyle=h.hurt>0?'#ff8a7a':'#5aa86a';
-  ctx.fillRect(6,17,Math.round(112*DK.clamp(h.hp/h.maxHp,0,1)),11);
-  ctx.fillStyle='rgba(255,255,255,.18)'; ctx.fillRect(6,17,Math.round(112*DK.clamp(h.hp/h.maxHp,0,1)),3);
-  DK.txt(ctx,h.hp+'/'+h.maxHp,122,16,{size:12,color:'#c8dcc8'});
-  DK.txt(ctx,'포션'+h.potions,180,16,{size:12,color:'#6fcf7b'});
-  DK.txt(ctx,money(G.gold)+'G',W-6,16,{size:12,align:'right',color:'#ffd166'});
+  ctx.fillRect(6,17,Math.round(104*DK.clamp(h.hp/h.maxHp,0,1)),11);
+  ctx.fillStyle='rgba(255,255,255,.18)'; ctx.fillRect(6,17,Math.round(104*DK.clamp(h.hp/h.maxHp,0,1)),3);
+  DK.txt(ctx,h.hp+'/'+h.maxHp,114,16,{size:12,color:'#c8dcc8'});
+  DK.txt(ctx,'포션 '+h.potions,180,16,{size:12,color:'#6fcf7b'});
+  DK.txt(ctx,'골드 '+money(G.gold),W-6,16,{size:12,align:'right',color:'#ffd166'});
 }
 
 function drawWorld(){
@@ -779,9 +851,18 @@ function drawWorld(){
   drawHero();
   for(var s=0;s<G.shots.length;s++){
     var sh=G.shots[s];
-    ellipse(sh.x,sh.y+14,6,6,'#ff8a3a');
-    ellipse(sh.x,sh.y+14,3,4,'#ffe08a');
-    ctx.fillStyle='rgba(255,140,60,.35)'; ctx.fillRect(sh.x-14,sh.y+11,14,6);
+    var fx=sh.x, fy=sh.y+14;
+    /* 꼬리 불꽃 */
+    ctx.fillStyle='rgba(255,120,40,.30)'; ctx.fillRect(fx-22,fy-3,20,7);
+    ctx.fillStyle='rgba(255,170,60,.55)'; ctx.fillRect(fx-13,fy-2,13,5);
+    /* 살대 */
+    ctx.fillStyle='#d8b070'; ctx.fillRect(fx-9,fy-1,12,2);
+    /* 불꽃 촉 */
+    ellipse(fx+2,fy,6,5,'#ff6a2a');
+    ellipse(fx+3,fy,4,3,'#ffb43a');
+    ellipse(fx+4,fy,2,2,'#fff0b0');
+    /* 깃 */
+    ctx.fillStyle='#e8e0c8'; ctx.fillRect(fx-11,fy-3,3,2); ctx.fillRect(fx-11,fy+2,3,2);
   }
   for(var p=0;p<G.parts.length;p++){
     var pt=G.parts[p], a=DK.clamp(pt.life/pt.max,0,1);
@@ -811,28 +892,32 @@ function drawWorld(){
 var keys={left:false,right:false};
 function drawPad(){
   var top=414;
+  var h=hero();
   /* phone body */
   DK.panel(ctx,8,top-4,W-16,236,'#1e2a24','#33443a','#0e1612','#0a1210');
   /* d-pad */
   var bx=14, by=top+8;
-  var lab=[[0,'◀','left'],[1,'▶','right']];
   for(var i=0;i<2;i++){
-    var x=bx+i*74, y=by, w=68, h=88;
-    var active=keys[lab[i][2]];
-    DK.panel(ctx,x,y,w,h,active?'#6a8a72':'#3a4c42',active?'#9ab8a0':'#5a7064','#16221c','#0a1210');
-    if(i===0) drawArrow(x+w/2,y+28,-1);
-    else drawArrow(x+w/2,y+28,1);
-    DK.txt(ctx,i===0?'뒤로':'앞으로',x+w/2,y+58,{size:12,align:'center',color:active?'#102016':'#c8dcc8'});
-    hit(x,y,w,h,(function(k){return function(){ keys[k]=true; };})('left'));
-    if(i===1) hits[hits.length-1].fn=(function(){return function(){ keys.right=true; };})(i);
+    var x=bx+i*74, y=by, w=68, hh=88;
+    var isLeft=i===0;
+    var active=isLeft?keys.left:keys.right;
+    DK.panel(ctx,x,y,w,hh,active?'#6a8a72':'#3a4c42',active?'#9ab8a0':'#5a7064','#16221c','#0a1210');
+    drawArrow(x+w/2,y+30,isLeft?-1:1,active?'#102016':'#e8f4e8');
+    DK.txt(ctx,isLeft?'뒤로':'앞으로',x+w/2,y+62,{size:12,align:'center',color:active?'#102016':'#c8dcc8'});
+    hit(x,y,w,hh,(function(k){return function(){ keys[k]=true; };})(isLeft?'left':'right'));
   }
   /* skill */
   var sx=bx+152, sy=by, sw=W-16-152-6, sh=88;
-  var h=hero();
-  DK.panel(ctx,sx,sy,sw,sh,h.skillT>0?'#4a3a2a':'#8a3a2a',h.skillT>0?'#5a4a38':'#c85a3a','#2a1208','#0a1210');
-  DK.txt(ctx,'불꽃',sx+sw/2,sy+14,{size:24,align:'center',color:h.skillT>0?'#8a7a6a':'#ffe0c0'});
-  DK.txt(ctx,h.skillT>0?Math.ceil(h.skillT)+'초':'준비',sx+sw/2,sy+46,{size:12,align:'center',color:h.skillT>0?'#8a7a6a':'#ffd166'});
-  DK.txt(ctx,'화살',sx+sw/2,sy+64,{size:12,align:'center',color:'#a88a7a'});
+  var ready=h.skillT<=0;
+  DK.panel(ctx,sx,sy,sw,sh,ready?'#8a3a2a':'#4a3a2a',ready?'#c85a3a':'#5a4a38','#2a1208','#0a1210');
+  DK.txt(ctx,'불꽃 화살',sx+sw/2,sy+15,{size:24,align:'center',color:ready?'#ffe0c0':'#b09a86'});
+  DK.txt(ctx,ready?'준비':'재충전',sx+sw/2,sy+48,{size:12,align:'center',color:ready?'#ffd166':'#b8a894'});
+  if(!ready){
+    var cbar=sw-24;
+    var fill=DK.clamp(1-h.skillT/4.5,0,1);
+    ctx.fillStyle='#2a1a14'; ctx.fillRect(sx+12,sy+66,cbar,5);
+    ctx.fillStyle='#e8a13c'; ctx.fillRect(sx+12,sy+66,Math.round(cbar*fill),5);
+  }
   hit(sx,sy,sw,sh,useSkill);
 
   /* potion + dash */
@@ -856,24 +941,27 @@ function drawPad(){
   else { ctx.fillStyle='#c85a4a'; ctx.fillRect(mx+6,my+6,6,1); }
   hit(mx-8,my-6,30,22,function(){ DK.Snd.unlock(); DK.Snd.mute(!DK.Snd.muted); });
 }
-function drawArrow(x,y,dir){
-  ctx.fillStyle='#d8ecd8';
-  for(var i=0;i<6;i++) ctx.fillRect(x-dir*6+i*dir*2,y-10+i,4,2);
-  for(var j=0;j<6;j++) ctx.fillRect(x-dir*6+j*dir*2,y+10-j,4,2);
-  ctx.fillRect(x-dir*7,y-2,3,4);
+function drawArrow(x,y,dir,col){
+  /* 꽉 찬 삼각형 화살표 (좌/우) */
+  ctx.fillStyle=col||'#d8ecd8';
+  for(var j=-8;j<=8;j++){
+    var len=Math.round(14*(1-Math.abs(j)/9));
+    if(len<1) continue;
+    ctx.fillRect(dir>0?(x-6):(x+6-len), y+j, len, 1);
+  }
 }
 
 /* ---------- screens ---------- */
 function drawTitle(){
   ctx.fillStyle='#0e1814'; ctx.fillRect(0,0,W,H);
   /* full dungeon wall + floor */
-  for(var by=0;by<16;by++) for(var bx=-1;bx<11;bx++){
+  for(var by=0;by<20;by++) for(var bx=-1;bx<11;bx++){
     ctx.fillStyle=(by+bx)%2?'#1c2830':'#1a242c';
     ctx.fillRect(bx*30+((by%2)?15:0),by*24,28,22);
     ctx.fillStyle='#223038'; ctx.fillRect(bx*30+((by%2)?15:0),by*24,28,1);
   }
   ctx.fillStyle='rgba(8,14,12,.35)'; ctx.fillRect(0,0,W,H);
-  var fy=420;
+  var fy=470;
   ctx.fillStyle='#243028'; ctx.fillRect(0,fy,W,H-fy);
   ctx.fillStyle='#31403a'; ctx.fillRect(0,fy,W,3);
   for(var fx=0;fx<12;fx++){ ctx.fillStyle=(fx%2)?'#2a3830':'#26342c'; ctx.fillRect(fx*26,fy,25,H-fy); ctx.fillStyle='#1c2620'; ctx.fillRect(fx*26,fy,1,H-fy); }
@@ -914,20 +1002,25 @@ function drawTitle(){
   ctx.restore();
 
   /* title board */
-  DK.panel(ctx,24,40,252,120,'#2a1a20','#4a2a30','#140a0c','#0a0606');
-  DK.txt(ctx,'던전 2001',150,54,{size:36,align:'center',color:'#ffd166',shadow:'#3a1a08'});
-  DK.txt(ctx,'한 손 미니 RPG',150,98,{size:12,align:'center',color:'#8ad0ff'});
-  DK.txt(ctx,'RADARCAT · 무료 웹게임',150,118,{size:12,align:'center',color:'#c88a70'});
+  DK.panel(ctx,24,34,252,122,'#2a1a20','#4a2a30','#140a0c','#0a0606');
+  DK.txt(ctx,'던전 2001',150,46,{size:36,align:'center',color:'#ffd166',shadow:'#3a1a08'});
+  DK.txt(ctx,'한 손 미니 RPG',150,90,{size:12,align:'center',color:'#8ad0ff'});
+  DK.txt(ctx,'RADARCAT · 무료 웹게임',150,110,{size:12,align:'center',color:'#c88a70'});
+  DK.txt(ctx,'자동 공격 · 불꽃 화살 · 포션',150,130,{size:12,align:'center',color:'#9ab0a4'});
 
-  DK.txt(ctx,'자동으로 공격합니다',150,180,{size:12,align:'center',color:'#c8d8c8'});
-  DK.txt(ctx,'스킬·포션 타이밍이 핵심',150,200,{size:12,align:'center',color:'#8aa89a'});
-  DK.txt(ctx,'5층마다 보스가 기다립니다',150,220,{size:12,align:'center',color:'#c87a7a'});
+  DK.txt(ctx,'스킬과 포션 타이밍이 승부처',150,172,{size:12,align:'center',color:'#c8d8c8'});
+  DK.txt(ctx,'층을 오를수록 강해집니다',150,192,{size:12,align:'center',color:'#8aa89a'});
+  DK.txt(ctx,'5층마다 보스가 기다립니다',150,212,{size:12,align:'center',color:'#c87a7a'});
 
-  DK.button(ctx,{x:56,y:252,w:188,h:58,label:'던전 입장',face:'#8a3a2a',ink:'#ffe8d8',size:24});
-  hit(56,252,188,58,function(){ reset(); newStage(1); DK.Snd.unlock(); DK.Bgm.start(BGM); });
+  DK.button(ctx,{x:56,y:238,w:188,h:58,label:'던전 입장',face:'#8a3a2a',ink:'#ffe8d8',size:24});
+  hit(56,238,188,58,function(){ reset(); newStage(1); DK.Snd.unlock(); DK.Bgm.start(BGM); });
 
-  DK.txt(ctx,'골드로 강화하고 더 깊이 내려가세요',150,330,{size:12,align:'center',color:'#7a8a80'});
-  DK.txt(ctx,'← → 이동 · Z 스킬 · X 포션 · C 대시',150,352,{size:12,align:'center',color:'#5a6a60'});
+  /* 조작 안내 */
+  DK.inset(ctx,24,306,252,62,'#16241e','#0a120e','#33443a');
+  DK.txt(ctx,'← → 이동 (버튼 길게)',150,314,{size:12,align:'center',color:'#a8c0b4'});
+  DK.txt(ctx,'불꽃 화살 · 포션 · 대시 버튼',150,334,{size:12,align:'center',color:'#8ad0ff'});
+  DK.txt(ctx,'골드로 강화하고 더 깊이 내려가세요',150,352,{size:12,align:'center',color:'#7a8a80'});
+
   DK.txt(ctx,'© 2026 RADARCAT',150,H-24,{size:12,align:'center',color:'#3a4a42'});
 }
 
@@ -943,8 +1036,8 @@ function drawShop(){
     DK.panel(ctx,40,y,W-80,62,can?'#2a3a4a':'#242a28',can?'#3a5a6a':'#333a36','#0e1614','#080e0c');
     DK.txt(ctx,it.label,60,y+12,{size:12,color:can?'#e8f0ff':'#6a7a72'});
     DK.txt(ctx,it.cost+'G',60,y+32,{size:12,color:can?'#ffd166':'#6a7a72'});
-    DK.button(ctx,{x:196,y:y+12,w:76,h:38,label:'구매',face:can?'#4a8a5a':'#2a3a32',ink:can?'#e8ffe8':'#5a6a62',size:12,disabled:!can});
-    hit(196,y+12,76,38,(function(item){return function(){ buy(item); };})(it));
+    DK.button(ctx,{x:178,y:y+12,w:74,h:38,label:'구매',face:can?'#4a8a5a':'#2a3a32',ink:can?'#e8ffe8':'#5a6a62',size:12,disabled:!can});
+    hit(178,y+12,74,38,(function(item){return function(){ buy(item); };})(it));
   }
   DK.button(ctx,{x:50,y:440,w:200,h:56,label:'다음 층으로',face:'#8a3a2a',ink:'#ffe8d8',size:24});
   hit(50,440,200,56,nextStage);
@@ -1003,7 +1096,7 @@ window.addEventListener('keyup',function(e){
 });
 
 /* ---------- loop ---------- */
-window.DOTGAME={get state(){return G;},start:function(){reset();newStage(1);DK.Snd.unlock();DK.Bgm.start(BGM);},
+window.DOTGAME={get state(){return G;},hitboxes:function(){return hits.map(function(b){return [b.x,b.y,b.w,b.h];});},start:function(){reset();newStage(1);DK.Snd.unlock();DK.Bgm.start(BGM);},
   skill:useSkill,potion:usePotion,dash:dash,next:nextStage,hero:hero};
 
 function draw(){

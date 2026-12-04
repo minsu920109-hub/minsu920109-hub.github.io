@@ -42,6 +42,30 @@ DK.store = {
   }
 };
 
+/* ---------- today's date key (local time, for daily bonuses) ---------- */
+DK.dayKey = function () {
+  var d = new Date();
+  return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+};
+
+/* ---------- open an external link (works inside the itch iframe) ---------- */
+DK.open = function (url) {
+  try {
+    var a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.style.position = 'absolute';
+    a.style.left = '-9999px';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 0);
+    return true;
+  } catch (e) {
+    try { window.open(url, '_blank'); return true; } catch (e2) { return false; }
+  }
+};
+
 /* ---------- screen fit ---------- */
 DK.fit = function (cv, W, H, pad) {
   pad = pad || 0;
@@ -124,13 +148,40 @@ DK._tint = function (color) {
   return c;
 };
 
+/* 한글 음절 격자(있을 때) — 글리프별 좌표 없이 코드포인트로 찾는다 */
+DK._hangul = function (b, ch) {
+  var hg = b.data.hg;
+  if (!hg) return null;
+  var code = ch.charCodeAt(0);
+  if (code < hg.base || code > hg.last) return null;
+  var idx = code - hg.base;
+  return { sx: hg.x + (idx % hg.cols) * hg.cw, sy: hg.y + ((idx / hg.cols) | 0) * hg.ch,
+           w: hg.w, h: hg.h, y0: hg.y0, adv: 12 };
+};
+
+/* 아틀라스에도 없고 시스템 폰트로라도 그려야 하는 경우 */
+DK._fitW = function (ctx, ch, size) {
+  ctx.font = size + 'px ' + DK.FONT;
+  return ctx.measureText(ch).width;
+};
+
 DK._drawStr = function (ctx, s, x, y, size, color) {
   var b = DK.bmp, sc = size / b.data.base, g = b.data.g;
   var atlas = DK._tint(color);
   var cx = x;
   for (var i = 0; i < s.length; i++) {
-    var ch = s.charAt(i), gl = g[ch];
-    if (!gl) { cx += size * 0.55; continue; }
+    var ch = s.charAt(i), gl = g[ch], hgc = null;
+    if (!gl) {
+      hgc = DK._hangul(b, ch);
+      if (hgc) gl = [hgc.sx, hgc.sy, hgc.w, hgc.h, 0, hgc.y0, 12];
+    }
+    if (!gl) {
+      ctx.font = size + 'px ' + DK.FONT;
+      ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = color;
+      ctx.fillText(ch, cx, y);
+      cx += ctx.measureText(ch).width;
+      continue;
+    }
     if (gl[2] > 0 && gl[3] > 0) {
       ctx.drawImage(atlas, gl[0], gl[1], gl[2], gl[3],
         Math.round(cx + gl[4] * sc), Math.round(y + gl[5] * sc),
@@ -162,10 +213,13 @@ DK.txt = function (ctx, s, x, y, o) {
 DK.measure = function (ctx, s, size) {
   s = '' + s; size = size || 12;
   if (DK.bmp && DK.bmp.ready) {
-    var g = DK.bmp.data.g, w = 0, sc = size / DK.bmp.data.base;
+    var g = DK.bmp.data.g, w = 0, sc = size / DK.bmp.data.base, b = DK.bmp;
     for (var i = 0; i < s.length; i++) {
-      var gl = g[s.charAt(i)];
-      w += (gl ? gl[6] : size * 0.55 / sc) * sc;
+      var ch = s.charAt(i), gl = g[ch];
+      if (gl) { w += gl[6] * sc; continue; }
+      var hgc = DK._hangul(b, ch);
+      if (hgc) { w += hgc.adv * sc; continue; }
+      w += DK._fitW(ctx, ch, size);
     }
     return w;
   }
@@ -344,15 +398,29 @@ DK.sfx = {
   lose: function () { var t = DK.Snd.ac ? DK.Snd.ac.currentTime : 0; [392, 330, 262, 196].forEach(function (f, i) { DK.Snd.tone(f, 0.18, 'triangle', 0.18, null, t + i * 0.13); }); }
 };
 
+/* ---------- colour helper: mix toward white (amt>0) or black (amt<0) ---------- */
+DK.shade = function (c, amt) {
+  if (!/^#[0-9a-fA-F]{6}$/.test(c)) return null;
+  var r = parseInt(c.substr(1, 2), 16), g = parseInt(c.substr(3, 2), 16), b = parseInt(c.substr(5, 2), 16);
+  var t = Math.min(1, Math.abs(amt)), n;
+  if (amt >= 0) { r = Math.round(r + (255 - r) * t); g = Math.round(g + (255 - g) * t); b = Math.round(b + (255 - b) * t); }
+  else { r = Math.round(r * (1 - t)); g = Math.round(g * (1 - t)); b = Math.round(b * (1 - t)); }
+  n = (r << 16) | (g << 8) | b;
+  return '#' + ('000000' + n.toString(16)).slice(-6);
+};
+
 /* ---------- button drawing ---------- */
 DK.button = function (ctx, b, pressed) {
   var x = b.x, y = b.y, w = b.w, h = b.h;
+  var face = b.face || '#d9573f';
+  var light = b.light || DK.shade(face, 0.5) || '#ffb08a';
+  var dark = b.dark || DK.shade(face, -0.5) || '#7a271f';
   if (b.disabled) {
     DK.panel(ctx, x, y, w, h, '#3a3644', '#4a4656', '#26222e');
   } else if (pressed) {
-    DK.panel(ctx, x, y, w, h, b.face || '#c8473a', '#8d2f28', '#f08a72');
+    DK.panel(ctx, x, y, w, h, DK.shade(face, -0.15) || face, DK.shade(face, -0.35) || dark, DK.shade(face, 0.2) || light);
   } else {
-    DK.panel(ctx, x, y, w, h, b.face || '#d9573f', b.light || '#ffb08a', b.dark || '#7a271f');
+    DK.panel(ctx, x, y, w, h, face, light, dark);
   }
   if (b.icon) {
     DK.txt(ctx, b.icon, x + w / 2, y + (b.sub ? 6 : (h - 12) / 2 - 2), { size: b.iconSize || 24, align: 'center', color: b.disabled ? '#8a8298' : (b.ink || '#2a1410') });
@@ -422,6 +490,7 @@ function buildStage(n){
   var x0=FIELD.x+10, y0=FIELD.y+64;
   if(n%3===0){
     G.boss={x:FIELD.x+FIELD.w/2,y:FIELD.y+70,w:132,h:30,hp:60+n*22,maxHp:60+n*22,vx:40,hitT:0};
+    resetBall();
     return;
   }
   var rows=Math.min(7,4+Math.floor(n/2));
@@ -895,7 +964,7 @@ window.addEventListener('keyup',function(e){
 });
 
 /* ---------- loop ---------- */
-window.DOTGAME={get state(){return G;},start:startGame,launch:launch,
+window.DOTGAME={get state(){return G;},start:startGame,launch:launch,hitboxes:function(){return hits.map(function(b){return [b.x,b.y,b.w,b.h];});},
   setPaddle:function(x){ G.drag=true; G.dragX=x; }};
 
 function draw(){
