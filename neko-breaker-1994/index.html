@@ -993,7 +993,7 @@ function draw(){
   ctx.globalAlpha=1;
   if(G.msgT>0){
     ctx.globalAlpha=Math.min(1,G.msgT*3);
-    DK.txt(ctx,G.msg,FIELD.x+FIELD.w/2,FIELD.y+34,{size:12,align:'center',color:'#ffe8b0',shadow:'#1a0a20'});
+    DK.txt(ctx,G.msg,FIELD.x+FIELD.w/2,FIELD.y+8,{size:12,align:'center',color:'#ffe8b0',shadow:'#1a0a20'});
     ctx.globalAlpha=1;
   }
   ctx.restore();
