@@ -635,12 +635,13 @@ function screen(){
   ctx.save();
   ctx.globalCompositeOperation = 'screen';
   var cxs = SCR.x + SCR.w / 2, cys = SCR.y + SCR.h / 2;
-  var bg = ctx.createRadialGradient(cxs, cys, SCR.h * 0.40, cxs, cys, SCR.h * 0.98);
+  var bg = ctx.createRadialGradient(cxs, cys, SCR.h * 0.42, cxs, cys, SCR.h * 1.32);
   bg.addColorStop(0, 'rgba(150,255,208,0.00)');
-  bg.addColorStop(0.62, 'rgba(130,245,190,0.06)');
-  bg.addColorStop(1, 'rgba(110,230,180,0.16)');
+  bg.addColorStop(0.52, 'rgba(130,245,190,0.05)');
+  bg.addColorStop(0.78, 'rgba(120,235,185,0.13)');
+  bg.addColorStop(1, 'rgba(110,230,180,0.00)');
   ctx.fillStyle = bg;
-  ctx.fillRect(SCR.x - 22, SCR.y - 22, SCR.w + 44, SCR.h + 44);
+  ctx.fillRect(SCR.x - 26, SCR.y - 26, SCR.w + 52, SCR.h + 52);
   ctx.restore();
 
   DK.inset(ctx,SCR.x-6,SCR.y-6,SCR.w+12,SCR.h+12,'#141c18','#080d0b','#33473d');

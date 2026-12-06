@@ -921,8 +921,8 @@ button:focus-visible { outline: 2px solid #7A56D8; outline-offset: 2px; }
 .panel h1, .panel h2 { font-family: var(--pixel-font); letter-spacing: -0.01em; }
 .cover-frame {
   position: relative;
-  margin: -8px -6px 12px;
-  height: 108px;
+  margin: -8px -6px 10px;
+  height: 84px;
   overflow: hidden;
   border-radius: 6px;
   background: #2B1E43;
@@ -967,7 +967,7 @@ button:focus-visible { outline: 2px solid #7A56D8; outline-offset: 2px; }
 .cat-thumb, .ach-item { border-radius: 8px; }
 
 @media (max-height: 700px) {
-  .cover-frame { height: 78px; margin-bottom: 10px; }
+  .cover-frame { height: 64px; margin-bottom: 8px; }
 }
 
 /* ── 반응형 ── */
@@ -3326,15 +3326,15 @@ if(lang!=='ko'){
 
     // 벽지 세로 줄무늬 — 도트 리듬
     ctx.save();
-    ctx.globalAlpha = 0.05;
+    ctx.globalAlpha = 0.075;
     ctx.fillStyle = '#8A6BE0';
     for (var sx = 0; sx < world.width; sx += 32) ctx.fillRect(sx, 0, 14, world.floor);
     ctx.restore();
 
     // 미세 도트 격자 (한 번 만든 패턴으로 전체를 한 번에)
     ctx.save();
-    ctx.globalAlpha = 0.55;
-    ctx.fillStyle = dotPattern(ctx, 'dots16', 16, [[1, 1], [9, 9]], 'rgba(110,84,160,0.22)');
+    ctx.globalAlpha = 0.42;
+    ctx.fillStyle = dotPattern(ctx, 'dots16', 16, [[1, 1], [9, 9]], 'rgba(110,84,160,0.11)');
     ctx.fillRect(0, 0, world.width, world.floor);
     ctx.restore();
 
@@ -3414,27 +3414,17 @@ if(lang!=='ko'){
     }
     ctx.restore();
 
-    // 상단 유리 반사 — 두 줄의 비스듬한 창빛
+    // 상단 유리 반사 — 한 줄의 비스듬한 창빛
     ctx.save();
-    ctx.globalCompositeOperation = 'screen';
-    ctx.globalAlpha = 0.34;
-    var gloss = ctx.createLinearGradient(0, 0, world.width * 0.9, world.height * 0.55);
-    gloss.addColorStop(0, 'rgba(255,255,255,0.42)');
+    ctx.globalAlpha = 0.14;
+    var gloss = ctx.createLinearGradient(0, 0, world.width * 0.5, world.height * 0.34);
+    gloss.addColorStop(0, 'rgba(255,255,255,0.85)');
     gloss.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.fillStyle = gloss;
     ctx.beginPath();
     ctx.moveTo(0, 0);
-    ctx.lineTo(world.width * 0.52, 0);
-    ctx.lineTo(world.width * 0.16, world.height * 0.46);
-    ctx.lineTo(0, world.height * 0.34);
-    ctx.closePath();
-    ctx.fill();
-    ctx.globalAlpha = 0.16;
-    ctx.beginPath();
-    ctx.moveTo(world.width * 0.6, 0);
-    ctx.lineTo(world.width * 0.78, 0);
-    ctx.lineTo(world.width * 0.42, world.height * 0.4);
-    ctx.lineTo(world.width * 0.3, world.height * 0.34);
+    ctx.lineTo(world.width * 0.46, 0);
+    ctx.lineTo(0, world.height * 0.30);
     ctx.closePath();
     ctx.fill();
     ctx.restore();
