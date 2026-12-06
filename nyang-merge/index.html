@@ -795,6 +795,181 @@ button:focus-visible { outline: 2px solid #7A56D8; outline-offset: 2px; }
 }
 .ach-item.done .ach-state { color: #C07A00; }
 
+/* ══════════════════════════════════════════════════════════
+   v3 — 도트 프레임 레이어 (기능 로직은 건드리지 않음)
+   ══════════════════════════════════════════════════════════ */
+:root {
+  --ink-deep: #2B1E43;
+  --pixel-font: "Galmuri11", "DungGeunMo", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+/* 보드 · HUD — 픽셀 베벨 */
+.board {
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 2px var(--ink-deep),
+    0 0 0 5px #FFF9F2,
+    0 0 0 7px rgba(138, 107, 224, 0.40),
+    0 14px 30px rgba(60, 36, 100, 0.18);
+}
+.label { letter-spacing: 0.14em; }
+.score {
+  font-family: var(--pixel-font);
+  text-shadow: 0 2px 0 rgba(138, 107, 224, 0.16);
+}
+.best b { font-family: var(--pixel-font); }
+
+.next-box {
+  background: linear-gradient(160deg, #FFFDF8, #EFE6FF);
+  box-shadow:
+    inset 0 0 0 2px #FFFFFF,
+    inset 0 -3px 0 rgba(122, 86, 216, 0.16),
+    0 0 0 2px var(--ink-deep);
+}
+
+/* 게임 무대 — 유리 액자 */
+.stage-wrap {
+  border-radius: 10px;
+  background: #2B1E43;
+  box-shadow:
+    0 0 0 2px var(--ink-deep),
+    0 0 0 4px #FFF9F2,
+    0 0 0 6px rgba(138, 107, 224, 0.44),
+    inset 0 0 22px rgba(43, 30, 67, 0.22),
+    0 8px 18px rgba(60, 36, 100, 0.16);
+}
+.stage-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, rgba(43, 30, 67, 0.055) 0 1px, rgba(0, 0, 0, 0) 1px 3px),
+    radial-gradient(122% 92% at 50% 42%, rgba(0, 0, 0, 0) 62%, rgba(43, 30, 67, 0.16) 100%);
+  mix-blend-mode: multiply;
+}
+
+/* 아이템 버튼 — 눌리는 키캡 */
+.items .item {
+  border-radius: 7px;
+  color: #4A3B68;
+  background: linear-gradient(180deg, #FDF8FF 0%, #EFE7FF 100%);
+  box-shadow:
+    inset 0 2px 0 #FFFFFF,
+    inset 0 -3px 0 rgba(122, 86, 216, 0.18),
+    0 3px 0 #CBB9F2,
+    0 4px 0 #A88FE4,
+    0 7px 12px rgba(94, 66, 140, 0.14);
+}
+.items .item:hover { background: linear-gradient(180deg, #FFFFFF 0%, #E9DEFF 100%); }
+.items .item:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 0 #FFFFFF,
+    inset 0 -2px 0 rgba(122, 86, 216, 0.12),
+    0 1px 0 #CBB9F2;
+}
+.items .item.empty {
+  box-shadow:
+    inset 0 2px 0 #FFFFFF,
+    inset 0 -3px 0 rgba(122, 86, 216, 0.10),
+    0 3px 0 #DCD3EC;
+}
+.items .item.active {
+  color: #fff;
+  background: linear-gradient(180deg, #FF8FA8, #F0457A);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -3px 0 rgba(150, 20, 60, 0.35),
+    0 3px 0 #C02F5E,
+    0 4px 0 #9C2149;
+}
+.item-count {
+  border-radius: 4px;
+  font-family: var(--pixel-font);
+  box-shadow: 0 2px 0 rgba(70, 40, 130, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+/* 배지 · 안내 — 각진 도트 칩 */
+.combo, .danger-tip, .mode-tip {
+  border-radius: 5px;
+  letter-spacing: 0.05em;
+}
+.combo {
+  font-family: var(--pixel-font);
+  box-shadow: 0 3px 0 rgba(150, 20, 60, 0.45), inset 0 0 0 2px rgba(255, 255, 255, 0.28);
+}
+.danger-tip { box-shadow: 0 3px 0 rgba(150, 20, 60, 0.4), inset 0 0 0 2px rgba(255, 255, 255, 0.2); }
+.mode-tip { box-shadow: 0 3px 0 rgba(150, 20, 60, 0.4), inset 0 0 0 2px rgba(255, 255, 255, 0.2); }
+.toast {
+  border-radius: 7px;
+  box-shadow: 0 3px 0 rgba(50, 20, 110, 0.35), inset 0 0 0 2px rgba(255, 255, 255, 0.22);
+}
+.toast.ach { box-shadow: 0 3px 0 rgba(150, 80, 0, 0.4), inset 0 0 0 2px rgba(255, 255, 255, 0.3); }
+
+/* 시작/결과 패널 — 액자 + 픽셀 버튼 */
+.panel {
+  border-radius: 12px;
+  background: linear-gradient(180deg, #FFFDF8 0%, #FFF6F0 100%);
+  box-shadow:
+    0 0 0 2px var(--ink-deep),
+    0 0 0 5px #FFF9F2,
+    0 0 0 7px rgba(138, 107, 224, 0.34),
+    0 20px 40px rgba(46, 30, 74, 0.26);
+}
+.panel h1, .panel h2 { font-family: var(--pixel-font); letter-spacing: -0.01em; }
+.cover-frame {
+  position: relative;
+  margin: -8px -6px 12px;
+  height: 108px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #2B1E43;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.6),
+    0 0 0 2px var(--ink-deep),
+    0 4px 0 rgba(138, 107, 224, 0.35);
+}
+.cover-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.cover-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, rgba(43, 30, 67, 0.16) 0 1px, rgba(0, 0, 0, 0) 1px 3px),
+    linear-gradient(180deg, rgba(43, 30, 67, 0) 64%, rgba(43, 30, 67, 0.42) 100%);
+}
+.primary {
+  border-radius: 8px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -4px 0 rgba(50, 20, 110, 0.35),
+    0 4px 0 #5B3FAA;
+}
+.primary:active { transform: translateY(3px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 1px 0 #5B3FAA; }
+.ghost {
+  border-radius: 8px;
+  box-shadow: inset 0 2px 0 #FFFFFF, inset 0 -2px 0 rgba(122, 86, 216, 0.16), 0 2px 0 #D6C8F2;
+}
+.controls button { border-radius: 8px; }
+.chip b { font-family: var(--pixel-font); }
+.sheet-card { border-radius: 12px; }
+.cat-thumb, .ach-item { border-radius: 8px; }
+
+@media (max-height: 700px) {
+  .cover-frame { height: 78px; margin-bottom: 10px; }
+}
+
 /* ── 반응형 ── */
 @media (max-width: 520px) {
   .controls { gap: 4px; }
@@ -885,7 +1060,9 @@ button:focus-visible { outline: 2px solid #7A56D8; outline-offset: 2px; }
 
       <div class="overlay" id="startOverlay">
         <div class="panel">
-          <div class="panel-emoji">🐱</div>
+          <figure class="cover-frame">
+            <img src="../assets/covers/nyang-merge.webp" alt="냥이 수박 머지 픽셀아트 커버" width="640" height="640" decoding="async">
+          </figure>
           <h1>냥이 수박 머지</h1>
           <p class="sub">Radarcat Merge Puzzle · 도감과 업적이 생긴 v2</p>
           <ul class="rules">
@@ -1174,7 +1351,7 @@ if(lang!=='ko'){
       ctx.closePath();
       ctx.fillStyle = s.fur;
       ctx.fill();
-      ctx.lineWidth = Math.max(1.2, r * 0.04);
+      ctx.lineWidth = Math.max(1.6, r * 0.05);
       ctx.strokeStyle = s.line;
       ctx.stroke();
       // 안쪽귀
@@ -1199,7 +1376,7 @@ if(lang!=='ko'){
     g.addColorStop(1, s.shade);
     ctx.fillStyle = g;
     ctx.fill();
-    ctx.lineWidth = Math.max(1.4, r * 0.042);
+    ctx.lineWidth = Math.max(1.8, r * 0.055);
     ctx.strokeStyle = s.line;
     ctx.stroke();
   }
@@ -1406,6 +1583,12 @@ if(lang!=='ko'){
         ctx.arc(side * eyeX + eyeR * 0.26, eyeY + eyeR * 0.32, eyeR * 0.14, 0, TAU);
         ctx.fillStyle = 'rgba(255,255,255,0.55)';
         ctx.fill();
+        // 도트 글린트 — 큰 고양이 눈에는 각진 하이라이트 한 칸
+        if (r >= 26) {
+          var gs = Math.max(1, Math.round(eyeR * 0.36));
+          ctx.fillStyle = 'rgba(255,255,255,0.9)';
+          ctx.fillRect(Math.round(side * eyeX - eyeR * 0.3 - gs / 2), Math.round(eyeY - eyeR * 0.34 - gs / 2), gs, gs);
+        }
       }
     }
 
@@ -2979,6 +3162,72 @@ if(lang!=='ko'){
     return x - Math.floor(x);
   }
 
+  /* ───────── 도트 텍스처 (패턴은 한 번만 만든다) ───────── */
+  var PAT_CACHE = {};
+  function dotPattern(ctx, key, w, points, color) {
+    if (PAT_CACHE[key]) return PAT_CACHE[key];
+    var c = document.createElement('canvas');
+    c.width = w; c.height = w;
+    var x = c.getContext('2d');
+    x.fillStyle = color;
+    for (var i = 0; i < points.length; i++) x.fillRect(points[i][0], points[i][1], 1, 1);
+    PAT_CACHE[key] = ctx.createPattern(c, 'repeat');
+    return PAT_CACHE[key];
+  }
+
+  /* ───────── 픽셀 서체 — 작게 그려 정수배로 키운다 ───────── */
+  var PIX_TEXT = {};
+  var PIX_UP = 3;
+  function pixTextCanvas(text, size, color, stroke) {
+    var key = text + '|' + size + '|' + color + '|' + (stroke || '');
+    if (PIX_TEXT[key]) return PIX_TEXT[key];
+    var small = Math.max(4, Math.round(size / PIX_UP));
+    var m = document.createElement('canvas');
+    var mx = m.getContext('2d');
+    mx.font = '900 ' + small + 'px system-ui, -apple-system, sans-serif';
+    var w = Math.ceil(mx.measureText(text).width) + 6;
+    var h = Math.ceil(small * 1.42) + 6;
+    m.width = w; m.height = h;
+    mx = m.getContext('2d');
+    mx.font = '900 ' + small + 'px system-ui, -apple-system, sans-serif';
+    mx.textAlign = 'center';
+    mx.textBaseline = 'middle';
+    if (stroke) {
+      mx.lineJoin = 'miter';
+      mx.lineWidth = Math.max(2, Math.round(small * 0.30));
+      mx.strokeStyle = stroke;
+      mx.strokeText(text, w / 2, h / 2);
+    }
+    mx.fillStyle = color;
+    mx.fillText(text, w / 2, h / 2);
+    var rec = { c: m, w: w * PIX_UP, h: h * PIX_UP };
+    PIX_TEXT[key] = rec;
+    return rec;
+  }
+  function drawPix(ctx, text, x, y, size, color, stroke, scale) {
+    var p = pixTextCanvas(text, size, color, stroke);
+    var s = scale == null ? 1 : scale;
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    ctx.translate(Math.round(x), Math.round(y));
+    if (s !== 1) ctx.scale(s, s);
+    ctx.drawImage(p.c, Math.round(-p.w / 2), Math.round(-p.h / 2), p.w, p.h);
+    ctx.restore();
+  }
+
+  /* 합체 단계별 픽셀 파티클 색 */
+  var PIX_COLORS = {
+    2: ['#FFE9A8', '#FFC94D', '#FFFFFF'],
+    3: ['#FFD8C2', '#FF9E6B', '#FFFFFF'],
+    4: ['#D9F2FF', '#7EC8F0', '#FFFFFF'],
+    5: ['#E7DBFF', '#A98BF0', '#FFFFFF'],
+    6: ['#D8FFE6', '#6FD9A6', '#FFFFFF'],
+    7: ['#FFE0F0', '#F58FB9', '#FFFFFF'],
+    8: ['#FFF2C2', '#F0B429', '#FFFFFF'],
+    9: ['#E4F7FF', '#7BC8E8', '#FFFFFF'],
+    10: ['#FFF3C4', '#FFB020', '#FFF8DC']
+  };
+
   /* ───────── 엔진 이벤트 → 시각 이펙트 ───────── */
   function pushEvents(engine, rs) {
     if (!engine || !engine.events) return;
@@ -3002,22 +3251,29 @@ if(lang!=='ko'){
         });
         // 단계가 높을수록 반짝이가 많아진다
         var count = big ? 22 : (stage >= 6 ? 12 : 9);
+        var palette = PIX_COLORS[stage] || PIX_COLORS[2];
         for (var k = 0; k < count; k++) {
           var a = (k / count) * TAU + rand(e.x + k) * 0.7;
           var sp = (big ? 210 : 120 + stage * 8) * (0.6 + rand(e.y + k * 3) * 0.8);
+          // 3개 중 2개는 각진 픽셀 사각형, 나머지는 별가루
+          var isPixel = (k % 3 !== 1);
           rs.sparks.push({
             x: e.x, y: e.y,
             vx: Math.cos(a) * sp,
             vy: Math.sin(a) * sp - 40,
-            t: 0, life: big ? 0.95 : 0.6,
+            t: 0, life: (big ? 0.95 : 0.6) * (isPixel ? 1.25 : 1),
             size: (big ? 3.4 : 2.4) * (0.7 + rand(k) * 0.8),
-            hue: (big || stage >= 7 || k % 3 === 0) ? 'gold' : 'star',
+            hue: isPixel ? 'pixel' : ((big || stage >= 7 || k % 3 === 0) ? 'gold' : 'star'),
+            color: palette[k % palette.length],
             rot: rand(k * 7 + 1) * TAU,
             spin: (rand(k * 3 + 2) - 0.5) * 9
           });
         }
-        if (big) rs.shake = Math.max(rs.shake, 8);
-        else rs.shake = Math.max(rs.shake, 1.6 + stage * 0.18);
+        if (big) {
+          // 큰 합체 — 화면을 한 번 감싸는 도트 충격 프레임
+          rs.effects.push({ kind: 'frame', x: e.x, y: e.y, t: 0, life: 0.3 });
+          rs.shake = Math.max(rs.shake, 9);
+        } else rs.shake = Math.max(rs.shake, 1.6 + stage * 0.18);
       } else if (e.type === 'drop') {
         rs.effects.push({ kind: 'puff', x: e.x, y: e.y + 10, t: 0, life: 0.35 });
       } else if (e.type === 'shake') {
@@ -3067,6 +3323,20 @@ if(lang!=='ko'){
     ctx.fillStyle = g;
     // 화면 흔들림으로 가장자리가 비지 않도록 여유있게 칠한다
     ctx.fillRect(-40, -40, world.width + 80, world.height + 80);
+
+    // 벽지 세로 줄무늬 — 도트 리듬
+    ctx.save();
+    ctx.globalAlpha = 0.05;
+    ctx.fillStyle = '#8A6BE0';
+    for (var sx = 0; sx < world.width; sx += 32) ctx.fillRect(sx, 0, 14, world.floor);
+    ctx.restore();
+
+    // 미세 도트 격자 (한 번 만든 패턴으로 전체를 한 번에)
+    ctx.save();
+    ctx.globalAlpha = 0.55;
+    ctx.fillStyle = dotPattern(ctx, 'dots16', 16, [[1, 1], [9, 9]], 'rgba(110,84,160,0.22)');
+    ctx.fillRect(0, 0, world.width, world.floor);
+    ctx.restore();
 
     // 배경 발도장
     for (var i = 0; i < DECOR.length; i++) {
@@ -3127,6 +3397,57 @@ if(lang!=='ko'){
       ctx.lineTo(x - 18, world.height);
       ctx.stroke();
     }
+    ctx.restore();
+
+    // 바닥 픽셀 타일 — 가로선을 1px 도트로 끊어 찍는다
+    ctx.save();
+    ctx.globalAlpha = 0.22;
+    ctx.strokeStyle = '#C98F5F';
+    ctx.lineWidth = 1;
+    for (var fy = world.floor + 12; fy < world.height; fy += 12) {
+      ctx.beginPath();
+      for (var fx = (fy % 24 === 0 ? 0 : 6); fx < world.width; fx += 12) {
+        ctx.moveTo(fx, fy + 0.5);
+        ctx.lineTo(fx + 6, fy + 0.5);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // 상단 유리 반사 — 두 줄의 비스듬한 창빛
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    ctx.globalAlpha = 0.34;
+    var gloss = ctx.createLinearGradient(0, 0, world.width * 0.9, world.height * 0.55);
+    gloss.addColorStop(0, 'rgba(255,255,255,0.42)');
+    gloss.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = gloss;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(world.width * 0.52, 0);
+    ctx.lineTo(world.width * 0.16, world.height * 0.46);
+    ctx.lineTo(0, world.height * 0.34);
+    ctx.closePath();
+    ctx.fill();
+    ctx.globalAlpha = 0.16;
+    ctx.beginPath();
+    ctx.moveTo(world.width * 0.6, 0);
+    ctx.lineTo(world.width * 0.78, 0);
+    ctx.lineTo(world.width * 0.42, world.height * 0.4);
+    ctx.lineTo(world.width * 0.3, world.height * 0.34);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // 유리 테두리 하이라이트 · 안쪽 그늘
+    ctx.save();
+    ctx.fillStyle = 'rgba(255,255,255,0.62)';
+    ctx.fillRect(0, 0, world.width, 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.24)';
+    ctx.fillRect(0, 2, 1.5, world.height);
+    ctx.fillRect(world.width - 1.5, 2, 1.5, world.height);
+    ctx.fillStyle = 'rgba(43,30,67,0.10)';
+    ctx.fillRect(0, world.height - 3, world.width, 3);
     ctx.restore();
   }
 
@@ -3274,6 +3595,16 @@ if(lang!=='ko'){
 
     for (var i = 0; i < bodies.length; i++) {
       var b = bodies[i];
+
+      // 도트 잉크 림 — 배경과 또렷하게 갈라지게
+      ctx.save();
+      ctx.globalAlpha = 0.15;
+      ctx.fillStyle = '#3B2E52';
+      ctx.beginPath();
+      ctx.ellipse(b.x + 1, b.y + 2.5, b.r * 1.03, b.r * 0.99, 0, 0, TAU);
+      ctx.fill();
+      ctx.restore();
+
       // 접지 그림자
       ctx.save();
       ctx.globalAlpha = 0.10;
@@ -3354,25 +3685,30 @@ if(lang!=='ko'){
         ctx.save();
         ctx.globalAlpha = Math.max(0, fade);
         var popIn = tp < 0.14 ? 0.55 + (tp / 0.14) * 0.55 : 1.1 - Math.min(0.1, (tp - 0.14) * 0.4);
-        var f = e.big ? 34 : Math.min(30, 19 + (e.stage || 2) * 1.2);
+        var f = e.big ? 30 : Math.min(27, 17 + (e.stage || 2) * 1.1);
         var ty = e.y - 20 - tp * 52;
-        ctx.translate(e.x, ty);
-        ctx.scale(popIn, popIn);
-        ctx.font = '800 ' + f + 'px system-ui, -apple-system, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.lineWidth = 5;
-        ctx.strokeStyle = 'rgba(255,255,255,0.9)';
         var label = (e.big ? 'ROYAL +' : '+') + e.points;
-        ctx.strokeText(label, 0, 0);
-        ctx.fillStyle = e.big ? '#E08A00' : (e.combo >= 2 ? '#E0457A' : '#6B4EC9');
-        ctx.fillText(label, 0, 0);
+        drawPix(ctx, label, e.x, ty, f, e.big ? '#E08A00' : (e.combo >= 2 ? '#E0457A' : '#6B4EC9'), 'rgba(255,255,255,0.96)', popIn);
         if (e.combo >= 2) {
           var clabel = 'COMBO x' + Math.min(e.combo, 5) + '!';
-          ctx.font = '800 15px system-ui, -apple-system, sans-serif';
-          ctx.strokeText(clabel, 0, 21);
-          ctx.fillStyle = '#E0457A';
-          ctx.fillText(clabel, 0, 21);
+          drawPix(ctx, clabel, e.x, ty + 22, 13, '#E0457A', 'rgba(255,255,255,0.96)', popIn);
+        }
+        ctx.restore();
+      } else if (e.kind === 'frame') {
+        // 큰 합체 도트 충격 프레임 — 네 귀퉁이가 바깥으로 퍼진다
+        var fp = e.t / e.life;
+        var half = 44 + fp * 190;
+        var len = 14 + 26 * (1 - fp);
+        var lw = Math.max(2, Math.round(7 * (1 - fp)));
+        var corners = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
+        ctx.save();
+        ctx.globalAlpha = (1 - fp) * 0.92;
+        ctx.fillStyle = '#FFF3C4';
+        for (var ci = 0; ci < 4; ci++) {
+          var hx = corners[ci][0], hy = corners[ci][1];
+          var px2 = e.x + hx * half, py2 = e.y + hy * half;
+          ctx.fillRect(Math.round(hx > 0 ? px2 : px2 - len), Math.round(hy > 0 ? py2 : py2 - lw), Math.round(len), lw);
+          ctx.fillRect(Math.round(hx > 0 ? px2 : px2), Math.round(hy > 0 ? py2 : py2 - len), lw, Math.round(len));
         }
         ctx.restore();
       } else if (e.kind === 'burst') {
@@ -3419,7 +3755,18 @@ if(lang!=='ko'){
       var lp = sp.t / sp.life;
       ctx.save();
       ctx.globalAlpha = 1 - lp;
-      if (sp.hue === 'gold') {
+      if (sp.hue === 'pixel') {
+        // 각진 도트 사각형 — 픽셀 반짝이
+        var ps = Math.max(2, Math.round(sp.size * 1.7));
+        var bx = Math.round(sp.x), by = Math.round(sp.y);
+        ctx.fillStyle = 'rgba(43,30,67,0.28)';
+        ctx.fillRect(bx, by, ps, ps);
+        ctx.fillStyle = sp.color || '#FFFFFF';
+        ctx.fillRect(bx, by, Math.max(1, ps - 1), Math.max(1, ps - 1));
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        var hg = Math.max(1, Math.round(ps / 2));
+        ctx.fillRect(bx, by, hg, hg);
+      } else if (sp.hue === 'gold') {
         ctx.fillStyle = '#FFD166';
         drawStar(ctx, sp.x, sp.y, sp.size * 2.2, sp.size * 0.8, 4, (sp.rot || 0) + lp * 3);
         ctx.fill();

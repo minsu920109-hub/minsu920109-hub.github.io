@@ -10,7 +10,7 @@
 html,body{margin:0;padding:0;height:100%;background:#0d0812;overflow:hidden}
 body{display:flex;align-items:center;justify-content:center;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #wrap{position:relative}
-canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none;background:#141018;box-shadow:0 0 0 3px #2a1d33,0 0 0 6px #0e0a12,0 18px 40px rgba(0,0,0,.55)}
+canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none;background:#0b1410;box-shadow:0 0 0 3px #25322c,0 0 0 6px #0a0f0c,0 18px 40px rgba(0,0,0,.55),0 0 42px rgba(120,255,200,.10)}
 </style>
 </head>
 <body>
@@ -415,12 +415,34 @@ DK.button = function (ctx, b, pressed) {
   var face = b.face || '#d9573f';
   var light = b.light || DK.shade(face, 0.5) || '#ffb08a';
   var dark = b.dark || DK.shade(face, -0.5) || '#7a271f';
+  var oy = pressed && !b.disabled ? 2 : 0;
+
+  /* 버튼 두께 — 아래로 깊이를 주고 바닥 그림자를 깔아 입체감을 낸다 */
+  if (!b.disabled) {
+    ctx.fillStyle = DK.shade(face, -0.68) || '#1a1020';
+    ctx.fillRect(x, y + h - 1, w, Math.max(1, 4 - oy));
+    ctx.fillStyle = 'rgba(0,0,0,0.34)';
+    ctx.fillRect(x + 2, y + h + 2, w - 4, 1);
+  }
+
+  ctx.save();
+  ctx.translate(0, oy);
   if (b.disabled) {
-    DK.panel(ctx, x, y, w, h, '#3a3644', '#4a4656', '#26222e');
+    DK.panel(ctx, x, y, w, h - 1, '#3a3644', '#4a4656', '#26222e');
   } else if (pressed) {
-    DK.panel(ctx, x, y, w, h, DK.shade(face, -0.15) || face, DK.shade(face, -0.35) || dark, DK.shade(face, 0.2) || light);
+    DK.panel(ctx, x, y, w, h - 2, DK.shade(face, -0.16) || face, DK.shade(face, -0.38) || dark, DK.shade(face, 0.2) || light);
   } else {
-    DK.panel(ctx, x, y, w, h, face, light, dark);
+    DK.panel(ctx, x, y, w, h - 2, face, light, dark);
+  }
+  if (!b.disabled) {
+    /* 상단 광택 한 줄 */
+    ctx.save();
+    ctx.globalAlpha = pressed ? 0.12 : 0.3;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(x + 3, y + 2, w - 6, 1);
+    ctx.globalAlpha = pressed ? 0.05 : 0.12;
+    ctx.fillRect(x + 4, y + 3, w - 8, 1);
+    ctx.restore();
   }
   if (b.icon) {
     DK.txt(ctx, b.icon, x + w / 2, y + (b.sub ? 6 : (h - 12) / 2 - 2), { size: b.iconSize || 24, align: 'center', color: b.disabled ? '#8a8298' : (b.ink || '#2a1410') });
@@ -435,6 +457,7 @@ DK.button = function (ctx, b, pressed) {
     DK.rect(ctx, x + w - 18, y + 2, 16, 12, '#1a1420');
     DK.txt(ctx, '' + b.badge, x + w - 10, y + 3, { align: 'center', size: 11, color: '#ffd966' });
   }
+  ctx.restore();
 };
 
 /* hit test */
@@ -504,6 +527,52 @@ function save(){
 }
 function toast(s,ms){ G.toast=s; G.toastT=(ms||1700)/1000; }
 
+/* ---------- 도트 파티클 (탭·당첨 연출) ---------- */
+var FX = [];
+var FX_GOLD = ['#ffd166', '#ffe9a8', '#fff6d8', '#ffffff'];
+var FX_MINT = ['#8ef0c0', '#c8ffe4', '#5fd9a4', '#ffffff'];
+var FX_RED  = ['#ff8a6a', '#ffc0ac', '#e8563f', '#ffffff'];
+function spawnBurst(x, y, n, colors, spd, life, up){
+  for (var i = 0; i < n; i++) {
+    var a = Math.random() * Math.PI * 2, v = (spd || 90) * (0.35 + Math.random());
+    FX.push({
+      x: Math.round(x + (Math.random() * 6 - 3)),
+      y: Math.round(y + (Math.random() * 4 - 2)),
+      vx: Math.cos(a) * v,
+      vy: Math.sin(a) * v - (up == null ? 70 : up),
+      t: 0, life: (life || 0.6) * (0.7 + Math.random() * 0.7),
+      c: colors[(Math.random() * colors.length) | 0],
+      s: 1 + ((Math.random() * 2) | 0)
+    });
+  }
+  if (FX.length > 240) FX.splice(0, FX.length - 240);
+}
+function updateFX(dt){
+  for (var i = FX.length - 1; i >= 0; i--) {
+    var p = FX[i];
+    p.t += dt;
+    p.vy += 620 * dt;
+    p.vx *= Math.pow(0.985, dt * 60);
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    if (p.t >= p.life) FX.splice(i, 1);
+  }
+}
+function drawFX(){
+  for (var i = 0; i < FX.length; i++) {
+    var p = FX[i], k = p.t / p.life;
+    var px = Math.round(p.x), py = Math.round(p.y);
+    ctx.globalAlpha = 1 - k * k;
+    ctx.fillStyle = 'rgba(0,0,0,.35)';
+    ctx.fillRect(px, py + 1, p.s + 1, p.s + 1);
+    ctx.fillStyle = p.c;
+    ctx.fillRect(px, py, p.s + 1, p.s + 1);
+    ctx.fillStyle = 'rgba(255,255,255,.8)';
+    ctx.fillRect(px, py, 1, 1);
+  }
+  ctx.globalAlpha = 1;
+}
+
 /* 보너스 동전: 공식 채널을 열고 확인하면 하루 1회씩 */
 function claimBonus(ch){
   if(G.bonus[ch.id]){ toast('오늘은 이미 받았어요'); DK.sfx.error(); return; }
@@ -512,11 +581,14 @@ function claimBonus(ch){
   G.coins+=ch.reward;
   save();
   DK.sfx.coin();
+  spawnBurst(SCR.x+SCR.w/2, SCR.y+SCR.h/2, 22, FX_GOLD, 110, 0.7, -80);
   toast(ch.name.split(' ')[0]+' 보너스 동전 +'+ch.reward);
 }
 function exchangeMedal(){
   if(G.medals<20){ toast('메달이 모자라요'); DK.sfx.error(); return; }
-  G.medals-=20; G.coins++; save(); DK.sfx.coin(); toast('동전 +1');
+  G.medals-=20; G.coins++; save(); DK.sfx.coin();
+  spawnBurst(SCR.x+SCR.w/2, SCR.y+SCR.h-40, 16, FX_GOLD, 95, 0.6, -70);
+  toast('동전 +1');
 }
 
 /* ---------- audio ---------- */
@@ -544,7 +616,90 @@ function ellipse(x,y,rx,ry,col){
   }
 }
 function panel(x,y,w,h,face,light,dark,edge){ DK.panel(ctx,x,y,w,h,face,light,dark,edge); }
-function screen(){ DK.inset(ctx,SCR.x-6,SCR.y-6,SCR.w+12,SCR.h+12,'#1a1622','#0a0810','#3a3048'); }
+
+/* ---------- LCD 패널 · 백라이트 ---------- */
+var LCD_PAT = null;
+function lcdPattern(){
+  if(LCD_PAT) return LCD_PAT;
+  var c = document.createElement('canvas');
+  c.width = 4; c.height = 4;
+  var x = c.getContext('2d');
+  x.fillStyle = 'rgba(6,16,12,0.30)';
+  x.fillRect(0, 0, 1, 1);
+  x.fillRect(2, 2, 1, 1);
+  LCD_PAT = ctx.createPattern(c, 'repeat');
+  return LCD_PAT;
+}
+function screen(){
+  /* 백라이트가 베젤에 새어 나오는 야광 톤 */
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  var cxs = SCR.x + SCR.w / 2, cys = SCR.y + SCR.h / 2;
+  var bg = ctx.createRadialGradient(cxs, cys, SCR.h * 0.40, cxs, cys, SCR.h * 0.98);
+  bg.addColorStop(0, 'rgba(150,255,208,0.00)');
+  bg.addColorStop(0.62, 'rgba(130,245,190,0.06)');
+  bg.addColorStop(1, 'rgba(110,230,180,0.16)');
+  ctx.fillStyle = bg;
+  ctx.fillRect(SCR.x - 22, SCR.y - 22, SCR.w + 44, SCR.h + 44);
+  ctx.restore();
+
+  DK.inset(ctx,SCR.x-6,SCR.y-6,SCR.w+12,SCR.h+12,'#141c18','#080d0b','#33473d');
+  /* 베젤 안쪽 모서리의 밝은 선 — 빛이 닿는 면 */
+  ctx.save();
+  ctx.fillStyle = 'rgba(160,255,214,0.16)';
+  ctx.fillRect(SCR.x - 5, SCR.y - 5, SCR.w + 10, 1);
+  ctx.fillRect(SCR.x - 5, SCR.y - 5, 1, SCR.h + 10);
+  ctx.fillStyle = 'rgba(0,40,24,0.45)';
+  ctx.fillRect(SCR.x - 5, SCR.y + SCR.h + 4, SCR.w + 10, 1);
+  ctx.fillRect(SCR.x + SCR.w + 4, SCR.y - 5, 1, SCR.h + 10);
+  ctx.restore();
+
+  /* 베젤 나사 4개 */
+  var pts = [[SCR.x - 12, SCR.y - 12], [SCR.x + SCR.w + 12, SCR.y - 12],
+             [SCR.x - 12, SCR.y + SCR.h + 12], [SCR.x + SCR.w + 12, SCR.y + SCR.h + 12]];
+  for (var i = 0; i < pts.length; i++) {
+    ctx.fillStyle = '#0a100d'; ctx.fillRect(pts[i][0] - 2, pts[i][1] - 2, 5, 5);
+    ctx.fillStyle = '#4a5c52'; ctx.fillRect(pts[i][0] - 1, pts[i][1] - 1, 3, 1);
+    ctx.fillStyle = '#1c2822'; ctx.fillRect(pts[i][0] - 1, pts[i][1] + 1, 3, 1);
+  }
+
+  /* 전원 LED — 켜져 있을 때 호흡 */
+  var pw = 0.55 + 0.45 * Math.sin(G.t * 2.2);
+  ctx.fillStyle = 'rgba(30,60,45,1)'; ctx.fillRect(SCR.x + SCR.w - 10, SCR.y + SCR.h + 12, 4, 3);
+  ctx.fillStyle = 'rgba(120,255,190,' + (0.35 + 0.45 * pw) + ')'; ctx.fillRect(SCR.x + SCR.w - 10, SCR.y + SCR.h + 12, 3, 2);
+}
+
+/* 화면 위에 얹는 도트 매트릭스 · 유리 반사 (반드시 clip 안에서 호출) */
+function screenOverlay(){
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  var cxs = SCR.x + SCR.w / 2, cys = SCR.y + SCR.h / 2;
+  var g = ctx.createRadialGradient(cxs, cys, SCR.h * 0.16, cxs, cys, SCR.h * 0.90);
+  g.addColorStop(0, 'rgba(150,255,206,0.075)');
+  g.addColorStop(0.72, 'rgba(120,235,180,0.035)');
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(SCR.x, SCR.y, SCR.w, SCR.h);
+  /* 유리 반사 — 비스듬한 빛 띠 */
+  ctx.globalAlpha = 0.09;
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.moveTo(SCR.x, SCR.y + 16);
+  ctx.lineTo(SCR.x + SCR.w * 0.58, SCR.y);
+  ctx.lineTo(SCR.x + SCR.w, SCR.y);
+  ctx.lineTo(SCR.x + SCR.w, SCR.y + 7);
+  ctx.lineTo(SCR.x, SCR.y + 52);
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+  /* 도트 매트릭스 격자 */
+  var pat = lcdPattern();
+  if (pat) {
+    ctx.save();
+    ctx.globalAlpha = 0.6;
+    ctx.fillStyle = pat;
+    ctx.fillRect(SCR.x, SCR.y, SCR.w, SCR.h);
+    ctx.restore();
+  }
+}
 
 /* ---------- drawing: cabinet ---------- */
 function drawCabinet(){
@@ -696,9 +851,9 @@ function updateRPS(dt){
       G.spinT=0;
       var seg=SEG[segAtPointer()];
       G.landed=seg;
-      if(beats(G.pick,seg)){ G.result='win'; G.medals+=3; DK.sfx.win(); toast('이겼다! 메달 +3'); }
-      else if(G.pick===seg){ G.result='draw'; G.medals+=1; DK.sfx.coin(); toast('비겼어요 메달 +1'); }
-      else { G.result='lose'; DK.sfx.lose(); toast('졌어요…'); }
+      if(beats(G.pick,seg)){ G.result='win'; G.medals+=3; DK.sfx.win(); spawnBurst(SCR.x+SCR.w/2, SCR.y+110, 26, FX_GOLD, 120, 0.75, -90); toast('이겼다! 메달 +3'); }
+      else if(G.pick===seg){ G.result='draw'; G.medals+=1; DK.sfx.coin(); spawnBurst(SCR.x+SCR.w/2, SCR.y+110, 12, FX_MINT, 80, 0.55, -60); toast('비겼어요 메달 +1'); }
+      else { G.result='lose'; DK.sfx.lose(); spawnBurst(SCR.x+SCR.w/2, SCR.y+110, 10, FX_RED, 70, 0.5, -50); toast('졌어요…'); }
       G.best=Math.max(G.best,G.medals); save();
     }
   }
@@ -764,6 +919,8 @@ function updateCapsule(dt){
       if(!G.dex[key]){ G.dex[key]=1; G.medals+=2; toast('새 장난감! '+key+' 메달 +2'); }
       else { G.dex[key]++; G.medals+=1; toast('중복! '+key+' 메달 +1'); }
       G.best=Math.max(G.best,G.medals); save(); DK.sfx.win();
+      var toyCol = (TOYS.filter(function(t){return t.n===key;})[0]||{c:'#ffd166'}).c;
+      spawnBurst(SCR.x+SCR.w/2, SCR.y+SCR.h/2, 30, [toyCol, '#fff4c8', '#ffffff', '#8ef0c0'], 130, 0.85, -110);
     }
   }
 }
@@ -849,9 +1006,9 @@ function stopCatch(){
   if(G.mode!=='catch'||G.catchRes) return;
   var d=Math.abs(G.needle-0.5);
   G.lastMedal=0;
-  if(d<0.045){ G.catchRes='perfect'; G.medals+=6; G.lastMedal=6; DK.sfx.win(); toast('퍼펙트! 메달 +6'); }
-  else if(d<0.13){ G.catchRes='good'; G.medals+=3; G.lastMedal=3; DK.sfx.coin(); toast('좋아요! 메달 +3'); }
-  else { G.catchRes='miss'; DK.sfx.error(); toast('아쉬워요, 한 번 더'); }
+  if(d<0.045){ G.catchRes='perfect'; G.medals+=6; G.lastMedal=6; DK.sfx.win(); spawnBurst(SCR.x+SCR.w/2, SCR.y+SCR.h-60, 30, FX_GOLD, 130, 0.8, -100); toast('퍼펙트! 메달 +6'); }
+  else if(d<0.13){ G.catchRes='good'; G.medals+=3; G.lastMedal=3; DK.sfx.coin(); spawnBurst(SCR.x+SCR.w/2, SCR.y+SCR.h-60, 16, FX_MINT, 95, 0.6, -70); toast('좋아요! 메달 +3'); }
+  else { G.catchRes='miss'; DK.sfx.error(); spawnBurst(SCR.x+SCR.w/2, SCR.y+SCR.h-60, 8, FX_RED, 60, 0.45, -40); toast('아쉬워요, 한 번 더'); }
   G.best=Math.max(G.best,G.medals); save();
 }
 function updateCatch(dt){
@@ -944,10 +1101,7 @@ function drawBonusScreen(){
 }
 
 function scan(){
-  ctx.globalAlpha=0.10; ctx.fillStyle='#000';
-  for(var y=SCR.y;y<SCR.y+SCR.h;y+=3) ctx.fillRect(SCR.x,y,SCR.w,1);
-  ctx.globalAlpha=1;
-  /* vignette */
+  /* 도트 매트릭스는 screenOverlay가 담당 — 여기서는 가장자리 그늘만 */
   ctx.fillStyle='rgba(0,0,0,.30)'; ctx.fillRect(SCR.x,SCR.y,10,SCR.h); ctx.fillRect(SCR.x+SCR.w-10,SCR.y,10,SCR.h);
   ctx.fillStyle='rgba(0,0,0,.22)'; ctx.fillRect(SCR.x,SCR.y,SCR.w,8); ctx.fillRect(SCR.x,SCR.y+SCR.h-8,SCR.w,8);
 }
@@ -1064,7 +1218,10 @@ function tryStart(id){
 var hits=[];
 function hit(x,y,w,h,fn){ hits.push({x:x,y:y,w:w,h:h,fn:fn}); }
 function press(p){
-  for(var i=hits.length-1;i>=0;i--) if(DK.inRect(p,hits[i])){ hits[i].fn(); return true; }
+  for(var i=hits.length-1;i>=0;i--) if(DK.inRect(p,hits[i])){
+    spawnBurst(p.x, p.y, 6, FX_MINT, 55, 0.34, 20);
+    hits[i].fn(); return true;
+  }
   return false;
 }
 DK.ptr(cv,{down:function(p){ DK.Snd.unlock(); press(p); }});
@@ -1087,6 +1244,7 @@ function update(dt){
   if(G.mode==='rps') updateRPS(dt);
   if(G.mode==='capsule') updateCapsule(dt);
   if(G.mode==='catch') updateCatch(dt);
+  updateFX(dt);
 }
 function draw(){
   ctx.fillStyle='#160f1e'; ctx.fillRect(0,0,W,H);
@@ -1101,8 +1259,10 @@ function draw(){
   else if(G.mode==='catch') drawCatchScreen();
   else if(G.mode==='bonus') drawBonusScreen();
   else drawDexScreen();
+  screenOverlay();
   ctx.restore();
   drawControls();
+  drawFX();
   /* 토스트 — 안내 줄과 겹치지 않는 전용 띄 */
   if(G.toastT>0){
     ctx.globalAlpha=Math.min(1,G.toastT*2.5);

@@ -637,6 +637,73 @@ html[lang="en"] .decree-stamp,html[lang="vi"] .decree-stamp{font-size:8.4px;lett
   html[lang="vi"] .title{font-size:27px}
 }
 
+/* ============================================================
+   v1.6 — 교실 CRT · 감시 카메라 레이어 (레이아웃은 그대로)
+   ============================================================ */
+.room{position:relative;isolation:isolate}
+.room::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:3;border-radius:14px;
+  background:
+    repeating-linear-gradient(180deg,rgba(0,0,0,.20) 0 1px,rgba(0,0,0,0) 1px 3px),
+    radial-gradient(132% 104% at 50% 46%,rgba(0,0,0,0) 56%,rgba(3,12,10,.36) 100%);
+  opacity:.55;mix-blend-mode:multiply
+}
+.room::after{
+  content:"";position:absolute;inset:6px;pointer-events:none;z-index:4;opacity:.22;
+  background:
+    linear-gradient(#8ff0c2,#8ff0c2) left top/18px 2px no-repeat,
+    linear-gradient(#8ff0c2,#8ff0c2) left top/2px 18px no-repeat,
+    linear-gradient(#8ff0c2,#8ff0c2) right top/18px 2px no-repeat,
+    linear-gradient(#8ff0c2,#8ff0c2) right top/2px 18px no-repeat,
+    linear-gradient(#8ff0c2,#8ff0c2) left bottom/18px 2px no-repeat,
+    linear-gradient(#8ff0c2,#8ff0c2) left bottom/2px 18px no-repeat,
+    linear-gradient(#8ff0c2,#8ff0c2) right bottom/18px 2px no-repeat,
+    linear-gradient(#8ff0c2,#8ff0c2) right bottom/2px 18px no-repeat
+}
+/* 적발·통과 순간의 화면 피드백 */
+.room.hit-bad::before{animation:roomBad .72s ease}
+.room.hit-good::before{animation:roomGood .56s ease}
+@keyframes roomBad{
+  0%{box-shadow:inset 0 0 0 0 rgba(226,73,58,0)}
+  16%{box-shadow:inset 0 0 88px 22px rgba(226,73,58,.62)}
+  46%{box-shadow:inset 0 0 60px 8px rgba(226,73,58,.30)}
+  100%{box-shadow:inset 0 0 0 0 rgba(226,73,58,0)}
+}
+@keyframes roomGood{
+  0%{box-shadow:inset 0 0 0 0 rgba(53,192,138,0)}
+  22%{box-shadow:inset 0 0 74px 16px rgba(53,192,138,.46)}
+  100%{box-shadow:inset 0 0 0 0 rgba(53,192,138,0)}
+}
+
+/* CCTV 표식 */
+.cctv-tag{
+  position:absolute;top:8px;right:8px;z-index:2;display:flex;align-items:center;gap:5px;
+  font:800 9.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.1em;
+  color:#ffb3a6;background:rgba(8,20,16,.66);border:1px solid rgba(255,120,100,.32);
+  border-radius:4px;padding:4px 6px;text-shadow:0 0 6px rgba(255,80,60,.45)
+}
+.cctv-tag i{width:6px;height:6px;border-radius:50%;background:#ff5a44;box-shadow:0 0 6px #ff5a44;animation:recBlink 1.6s steps(1,end) infinite}
+@keyframes recBlink{0%,55%{opacity:1}56%,100%{opacity:.22}}
+
+/* HUD 하단 형광 라인 */
+.hud::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(143,240,194,0),rgba(143,240,194,.34),rgba(143,240,194,0))
+}
+
+/* 판정 도장이 찍히는 순간 */
+.seat.done .stamp i{animation:stampIn .3s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes stampIn{
+  from{transform:rotate(-11deg) scale(1.55);opacity:0}
+  to{transform:rotate(-11deg) scale(1);opacity:.94}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .cctv-tag i{animation:none}
+  .room.hit-bad::before,.room.hit-good::before{animation:none}
+  .seat.done .stamp i{animation:none}
+}
+
 </style>
 </head>
 <body>
@@ -705,7 +772,7 @@ html[lang="en"] .decree-stamp,html[lang="vi"] .decree-stamp{font-size:8.4px;lett
       </div>
     </header>
     <main class="room">
-      <div class="scene-banner" role="img" data-i18n-aria="scene.bannerAria"><span class="scene-fx" aria-hidden="true"></span><span class="scene-label" data-i18n="scene.label"></span></div><div class="room-board"><span class="dot"></span><span id="roomBoard"></span></div>
+      <div class="scene-banner" role="img" data-i18n-aria="scene.bannerAria"><span class="scene-fx" aria-hidden="true"></span><span class="cctv-tag" aria-hidden="true"><i></i>REC · CH07</span><span class="scene-label" data-i18n="scene.label"></span></div><div class="room-board"><span class="dot"></span><span id="roomBoard"></span></div>
       <div class="seats" id="seats"></div>
       <button class="secret-cat" id="btnCat" data-i18n-aria="cat.foot" type="button"><span data-i18n="cat.foot"></span> <span aria-hidden="true">⌁</span></button><div class="hint" data-i18n="hint"></div>
     </main>
@@ -4002,9 +4069,23 @@ function freezeCompletedClock(){
   st.clearLeft=Math.max(0,(st.deadline-performance.now())/1000);st.timeLeft=st.clearLeft;clearInterval(st.timer);updateTimer();
  }
 }
+/* 적발·통과 순간 교실 화면에 주는 피드백 */
+var roomFxTimer = null;
+function flashRoom(kind){
+  var room = document.querySelector('.room');
+  if(!room) return;
+  room.classList.remove('hit-bad','hit-good');
+  void room.offsetWidth;
+  room.classList.add(kind === 'bad' ? 'hit-bad' : 'hit-good');
+  if(roomFxTimer) clearTimeout(roomFxTimer);
+  roomFxTimer = setTimeout(function(){
+    room.classList.remove('hit-bad','hit-good');
+    roomFxTimer = null;
+  }, 780);
+}
+
 function judge(verdict){
-  if(st.running&&st.clearLeft==null&&!st.practice&&performance.now()>=st.deadline){tick();return;}
-  const seat = st.activeSeat;
+  if(st.running&&st.clearLeft==null&&!st.practice&&performance.now()>=st.deadline){tick();return;}  const seat = st.activeSeat;
   if(!seat || !st.running || seat.resolved) return;
   const c = seat.c;
   seat.resolved = true;
@@ -4021,6 +4102,7 @@ function judge(verdict){
       st.score += gain;
       st.trust = clamp(st.trust + 6, 0, 100);
       SFX.catch(); vibrate(40);
+      flashRoom('good');
       toast(t('toast.catch', {name:c.name, gain:gain, combo:(st.combo>1?t('toast.combo',{mult:mult.toFixed(1)}):''), detail:c.caught}), 'good', t('toast.catchTitle'));
     } else {
       st.pstats.wrong++;
@@ -4028,6 +4110,7 @@ function judge(verdict){
       st.score = Math.max(0, st.score - 60);
       st.trust = clamp(st.trust - 20, 0, 100);
       SFX.wrong(); vibrate([90,60,90]);
+      flashRoom('bad');
       toast(t('toast.wrong', {name:c.name, detail:c.protest}), 'bad', t('toast.wrongTitle'));
     }
   } else {
@@ -4036,6 +4119,7 @@ function judge(verdict){
       st.combo = 0;
       st.trust = clamp(st.trust - 8, 0, 100);
       SFX.wrong();
+      flashRoom('bad');
       toast(t('toast.miss', {name:c.name, detail:c.escaped}), 'bad', t('toast.missTitle'));
     } else {
       st.pstats.ok++;
