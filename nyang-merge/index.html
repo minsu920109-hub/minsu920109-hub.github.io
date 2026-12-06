@@ -845,8 +845,8 @@ button:focus-visible { outline: 2px solid #7A56D8; outline-offset: 2px; }
   border-radius: inherit;
   pointer-events: none;
   background:
-    repeating-linear-gradient(180deg, rgba(43, 30, 67, 0.032) 0 1px, rgba(0, 0, 0, 0) 1px 3px),
-    radial-gradient(122% 92% at 50% 42%, rgba(0, 0, 0, 0) 64%, rgba(43, 30, 67, 0.14) 100%);
+    repeating-linear-gradient(180deg, rgba(43, 30, 67, 0.024) 0 1px, rgba(0, 0, 0, 0) 1px 3px),
+    radial-gradient(122% 92% at 50% 42%, rgba(0, 0, 0, 0) 64%, rgba(43, 30, 67, 0.13) 100%);
   mix-blend-mode: multiply;
 }
 
@@ -3326,18 +3326,18 @@ if(lang!=='ko'){
     // 화면 흔들림으로 가장자리가 비지 않도록 여유있게 칠한다
     ctx.fillRect(-40, -40, world.width + 80, world.height + 80);
 
-    // 벽지 세로 줄무늬 — 도트 리듬
+    // 벽지 세로 줄무늬 — 위험선 위쪽 벽면에만 (플레이 영역은 깨끗하게)
     ctx.save();
     ctx.globalAlpha = 0.075;
     ctx.fillStyle = '#8A6BE0';
-    for (var sx = 0; sx < world.width; sx += 32) ctx.fillRect(sx, 0, 14, world.floor);
+    for (var sx = 0; sx < world.width; sx += 32) ctx.fillRect(sx, 0, 14, world.gameOverLine);
     ctx.restore();
 
-    // 미세 도트 격자 (한 번 만든 패턴으로 전체를 한 번에)
+    // 미세 도트 격자 — 벽면 텍스처
     ctx.save();
-    ctx.globalAlpha = 0.28;
-    ctx.fillStyle = dotPattern(ctx, 'dots16', 16, [[1, 1], [9, 9]], 'rgba(110,84,160,0.13)');
-    ctx.fillRect(0, 0, world.width, world.floor);
+    ctx.globalAlpha = 0.5;
+    ctx.fillStyle = dotPattern(ctx, 'dots16', 16, [[1, 1], [9, 9]], 'rgba(110,84,160,0.12)');
+    ctx.fillRect(0, 0, world.width, world.gameOverLine);
     ctx.restore();
 
     // 배경 발도장
