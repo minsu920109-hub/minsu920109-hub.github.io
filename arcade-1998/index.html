@@ -731,9 +731,9 @@ function drawCabinet(){
 }
 function drawCabinetLower(){
   DK.panel(ctx,14,356,W-28,274,'#332741','#4a3a5e','#1c1526','#0e0a14');
-  /* 하단 통풍구 */
-  ctx.fillStyle='#241c30';
-  for(var i=0;i<2;i++) ctx.fillRect(24,616+i*3,W-48,1);
+  /* 바닥 홈 두 줄 */
+  ctx.fillStyle='#2a2036';
+  ctx.fillRect(24,620,W-48,1);
 }
 
 /* ---------- screen scenes ---------- */
@@ -1275,7 +1275,7 @@ function draw(){
     DK.txt(ctx,G.toast,W/2,354,{size:12,align:'center',color:'#2a1c28'});
     ctx.globalAlpha=1;
   }
-  DK.txt(ctx,'© 2026 RADARCAT · 무료 웹게임',W/2,H-18,{size:12,align:'center',color:'#4a3a5a'});
+  DK.txt(ctx,'© 2026 RADARCAT · 무료 웹게임',W/2,H-16,{size:12,align:'center',color:'#6f5f86'});
 }
 var last=0;
 function loop(ts){
