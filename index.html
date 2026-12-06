@@ -115,6 +115,8 @@
   .game:hover{transform:translateY(-3px);border-color:var(--line-2);box-shadow:0 20px 46px rgba(0,0,0,.34)}
   .thumb{position:relative;aspect-ratio:16/9;display:grid;place-items:center;border-bottom:1px solid var(--line);overflow:hidden}
   .thumb svg{width:58%;max-width:270px;height:auto;max-height:84%}
+  .thumb img.cover-img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated;transition:transform .28s ease}
+  .game:hover .thumb img.cover-img{transform:scale(1.03)}
   .t-exam{background:radial-gradient(circle at 26% 18%,#1d3054,#0b101d 72%)}
   .t-merge{background:radial-gradient(circle at 72% 16%,#2f2554,#100e1d 72%)}
   .t-nyang{background:radial-gradient(circle at 48% 12%,#173448,#0a121d 72%)}
@@ -324,21 +326,8 @@ html[lang="ja"] main *,html[lang="zh-Hans"] main *{overflow-wrap:anywhere}
 <p class="sec-lead" data-i18n="k23">모두 웹으로 공개되어 있어 링크만 누르면 플레이할 수 있습니다. 모바일에서는 홈 화면에 추가해 앱처럼 쓸 수 있는 게임도 있습니다.</p>
 <div class="games">
 <article class="game">
-<div aria-hidden="true" class="thumb t-exam">
-<svg fill="none" viewbox="0 0 240 150">
-<rect fill="#f7f3e8" height="120" rx="8" transform="rotate(-4 108 76)" width="112" x="52" y="16"></rect>
-<rect fill="#b9b2a0" height="7" rx="3.5" transform="rotate(-4 108 76)" width="60" x="66" y="34"></rect>
-<rect fill="#d6cfbb" height="5" rx="2.5" transform="rotate(-4 108 76)" width="84" x="66" y="50"></rect>
-<rect fill="#d6cfbb" height="5" rx="2.5" transform="rotate(-4 108 76)" width="76" x="66" y="62"></rect>
-<rect fill="#d6cfbb" height="5" rx="2.5" transform="rotate(-4 108 76)" width="80" x="66" y="74"></rect>
-<rect fill="#d6cfbb" height="5" rx="2.5" transform="rotate(-4 108 76)" width="52" x="66" y="86"></rect>
-<circle cx="166" cy="98" fill="#0b101d" fill-opacity=".55" r="30"></circle>
-<circle cx="166" cy="98" r="27" stroke="#4deec0" stroke-width="4"></circle>
-<path d="M186 118 L204 136" stroke="#4deec0" stroke-linecap="round" stroke-width="8"></path>
-<path d="M156 99 l7 8 l14 -18" stroke="#4deec0" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"></path>
-<circle cx="40" cy="34" fill="#ffb45f" r="4"></circle>
-<circle cx="206" cy="40" fill="#4deec0" fill-opacity=".7" r="3"></circle>
-</svg>
+<div class="thumb t-exam">
+<img alt="제7시험장: 신호를 찾아라 픽셀아트 커버" class="cover-img" loading="lazy" src="assets/covers/exam-hall-7.webp"/>
 </div>
 <div class="game-body">
 <div class="tags" data-i18n="k24"><span class="tag">수능 감독관 추리</span><span class="badge">Google Play 준비 중</span></div>
@@ -355,21 +344,8 @@ html[lang="ja"] main *,html[lang="zh-Hans"] main *{overflow-wrap:anywhere}
 </div>
 </article>
 <article class="game">
-<div aria-hidden="true" class="thumb t-merge">
-<svg fill="none" viewbox="0 0 240 150">
-<path d="M44 128 Q120 18 198 112" stroke="#4deec0" stroke-dasharray="6 7" stroke-opacity=".55" stroke-width="2.4"></path>
-<circle cx="52" cy="118" fill="#2b2450" r="17" stroke="#9d8ff0" stroke-width="3"></circle>
-<path d="M45 112 l-2 -8 l7 4 Z M59 112 l2 -8 l-7 4 Z" fill="#9d8ff0"></path>
-<circle cx="52" cy="119" fill="#9d8ff0" r="2"></circle><circle cx="55" cy="119" fill="#9d8ff0" r="2"></circle>
-<circle cx="150" cy="70" fill="#3a2f66" r="23" stroke="#4deec0" stroke-width="3"></circle>
-<path d="M140 58 l-3 -11 l10 5 Z M160 58 l3 -11 l-10 5 Z" fill="#4deec0"></path>
-<circle cx="143" cy="70" fill="#4deec0" r="3"></circle><circle cx="157" cy="70" fill="#4deec0" r="3"></circle>
-<path d="M196 116 l14 -34" stroke="#ffb45f" stroke-linecap="round" stroke-width="3"></path>
-<path d="M203 96 l10 6" stroke="#ffb45f" stroke-linecap="round" stroke-width="3"></path>
-<circle cx="198" cy="112" fill="#ffb45f" fill-opacity=".22" r="10" stroke="#ffb45f" stroke-width="2.4"></circle>
-<circle cx="92" cy="42" fill="#4deec0" fill-opacity=".75" r="3.5"></circle>
-<circle cx="212" cy="52" fill="#ffb45f" fill-opacity=".7" r="3"></circle>
-</svg>
+<div class="thumb t-merge">
+<img alt="고양이 머지 퍼즐 v2 픽셀아트 커버" class="cover-img" loading="lazy" src="assets/covers/nyang-merge.webp"/>
 </div>
 <div class="game-body">
 <div class="tags" data-i18n="k31"><span class="tag">캐주얼 퍼즐</span><span class="badge">웹 공개</span></div>
@@ -387,19 +363,8 @@ html[lang="ja"] main *,html[lang="zh-Hans"] main *{overflow-wrap:anywhere}
 </div>
 </article>
 <article class="game">
-<div aria-hidden="true" class="thumb t-nyang">
-<svg fill="none" viewbox="0 0 240 150">
-<path d="M78 42 h84 l-8 88 a10 10 0 0 1 -10 9 h-48 a10 10 0 0 1 -10 -9 Z" fill="#4deec0" fill-opacity=".10" stroke="#4deec0" stroke-opacity=".7" stroke-width="3"></path>
-<path d="M58 42 h124" stroke="#4deec0" stroke-linecap="round" stroke-opacity=".85" stroke-width="4"></path>
-<ellipse cx="120" cy="96" fill="#171331" rx="22" ry="19" stroke="#4deec0" stroke-width="2.6"></ellipse>
-<path d="M106 84 l-4 -14 l12 6 Z M134 84 l4 -14 l-12 6 Z" fill="#171331" stroke="#4deec0" stroke-linejoin="round" stroke-width="2.6"></path>
-<circle cx="113" cy="94" fill="#4deec0" r="3"></circle><circle cx="127" cy="94" fill="#4deec0" r="3"></circle>
-<path d="M117 104 q3 3 6 0" stroke="#ffb45f" stroke-linecap="round" stroke-width="2.4"></path>
-<circle cx="78" cy="72" fill="#4deec0" fill-opacity=".7" r="3"></circle>
-<circle cx="164" cy="60" fill="#ffb45f" fill-opacity=".8" r="4"></circle>
-<circle cx="176" cy="108" fill="#4deec0" fill-opacity=".6" r="2.6"></circle>
-<path d="M42 96 l6 -6 M210 84 l-6 -6" stroke="#ffb45f" stroke-linecap="round" stroke-opacity=".8" stroke-width="2.6"></path>
-</svg>
+<div class="thumb t-nyang">
+<img alt="냥글라스 픽셀아트 커버" class="cover-img" loading="lazy" src="assets/covers/nyangglass.webp"/>
 </div>
 <div class="game-body">
 <div class="tags" data-i18n="k39"><span class="tag">고양이 수집형</span><span class="badge badge-dev">개발 중</span></div>
@@ -499,6 +464,10 @@ html[lang="ja"] main *,html[lang="zh-Hans"] main *{overflow-wrap:anywhere}
 <a class="chan" href="https://radarcat.tistory.com/" rel="noopener" target="_blank">
 <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 4h18M12 4v16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"></path><path d="M12 4h6.4a3.6 3.6 0 0 1 0 7.2H12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>
 <span class="chan-txt"><b>Tistory</b><span>radarcat.tistory.com</span></span>
+</a>
+<a class="chan" href="https://buymeacoffee.com/radarcat" rel="noopener" target="_blank">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5 7h11v7a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V7Z" fill="none" stroke="currentColor" stroke-width="1.8"></path><path d="M16 9h2.2a2.3 2.3 0 0 1 0 4.6H16" fill="none" stroke="currentColor" stroke-width="1.8"></path><path d="M8 3.5c0 1.2 1 1.6 1 2.7M12 3.5c0 1.2 1 1.6 1 2.7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"></path></svg>
+<span class="chan-txt"><b>Buy Me a Coffee</b><span>buymeacoffee.com/radarcat</span></span>
 </a>
 <a class="chan chan-mail" href="mailto:minsu920109@gmail.com">
 <svg aria-hidden="true" viewbox="0 0 24 24"><rect fill="none" height="14.4" rx="3" stroke="currentColor" stroke-width="1.8" width="18.8" x="2.6" y="4.8"></rect><path d="M3.6 6.6 12 13l8.4-6.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>
