@@ -3164,19 +3164,6 @@ if(lang!=='ko'){
     return x - Math.floor(x);
   }
 
-  /* ───────── 도트 텍스처 (패턴은 한 번만 만든다) ───────── */
-  var PAT_CACHE = {};
-  function dotPattern(ctx, key, w, points, color) {
-    if (PAT_CACHE[key]) return PAT_CACHE[key];
-    var c = document.createElement('canvas');
-    c.width = w; c.height = w;
-    var x = c.getContext('2d');
-    x.fillStyle = color;
-    for (var i = 0; i < points.length; i++) x.fillRect(points[i][0], points[i][1], 1, 1);
-    PAT_CACHE[key] = ctx.createPattern(c, 'repeat');
-    return PAT_CACHE[key];
-  }
-
   /* ───────── 픽셀 서체 — 작게 그려 정수배로 키운다 ───────── */
   var PIX_TEXT = {};
   var PIX_UP = 3;
@@ -3316,6 +3303,39 @@ if(lang!=='ko'){
     if (rs.shake > 0) rs.shake = Math.max(0, rs.shake - dt * 26);
   }
 
+  /* ───────── 벽면 도트 텍스처 (한 번만 만들어 재사용) ───────── */
+  var WALL_TEX = { key: '', c: null };
+  function wallTexture(world) {
+    var key = world.width + 'x' + world.gameOverLine;
+    if (WALL_TEX.key === key && WALL_TEX.c) return WALL_TEX.c;
+    var h = Math.ceil(world.gameOverLine);
+    var c = document.createElement('canvas');
+    c.width = world.width; c.height = h;
+    var x = c.getContext('2d');
+    // 벽지 세로 줄무늬
+    x.fillStyle = 'rgba(138,107,224,0.075)';
+    for (var sx = 0; sx < world.width; sx += 32) x.fillRect(sx, 0, 14, h);
+    // 도트 격자
+    var dot = x.createPattern((function () {
+      var t = document.createElement('canvas'); t.width = 16; t.height = 16;
+      var tx = t.getContext('2d');
+      tx.fillStyle = 'rgba(110,84,160,0.16)';
+      tx.fillRect(1, 1, 1, 1); tx.fillRect(9, 9, 1, 1);
+      return t;
+    })(), 'repeat');
+    if (dot) { x.fillStyle = dot; x.fillRect(0, 0, world.width, h); }
+    // 아래로 갈수록 사라져 플레이 영역과 자연스럽게 이어지게
+    x.globalCompositeOperation = 'destination-in';
+    var g = x.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, 'rgba(0,0,0,1)');
+    g.addColorStop(0.58, 'rgba(0,0,0,0.9)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = g;
+    x.fillRect(0, 0, c.width, c.height);
+    WALL_TEX.key = key; WALL_TEX.c = c;
+    return c;
+  }
+
   /* ───────── 배경 ───────── */
   function drawBackdrop(ctx, world, t) {
     var g = ctx.createLinearGradient(0, 0, 0, world.height);
@@ -3326,19 +3346,8 @@ if(lang!=='ko'){
     // 화면 흔들림으로 가장자리가 비지 않도록 여유있게 칠한다
     ctx.fillRect(-40, -40, world.width + 80, world.height + 80);
 
-    // 벽지 세로 줄무늬 — 위험선 위쪽 벽면에만 (플레이 영역은 깨끗하게)
-    ctx.save();
-    ctx.globalAlpha = 0.075;
-    ctx.fillStyle = '#8A6BE0';
-    for (var sx = 0; sx < world.width; sx += 32) ctx.fillRect(sx, 0, 14, world.gameOverLine);
-    ctx.restore();
-
-    // 미세 도트 격자 — 벽면 텍스처
-    ctx.save();
-    ctx.globalAlpha = 0.5;
-    ctx.fillStyle = dotPattern(ctx, 'dots16', 16, [[1, 1], [9, 9]], 'rgba(110,84,160,0.12)');
-    ctx.fillRect(0, 0, world.width, world.gameOverLine);
-    ctx.restore();
+    // 벽면 도트 텍스처 — 위험선 위쪽에만 깔리고 아래로 부드럽게 사라진다
+    ctx.drawImage(wallTexture(world), 0, 0);
 
     // 배경 발도장
     for (var i = 0; i < DECOR.length; i++) {
