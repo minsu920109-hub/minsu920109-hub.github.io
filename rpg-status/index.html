@@ -57,6 +57,15 @@
     margin: 0 auto;
     padding: 14px 12px calc(38px + env(safe-area-inset-bottom));
   }
+  .hud-clock {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;
+    background: var(--panel); border: 2px solid var(--border);
+    border-radius: 8px; padding: 8px 12px; margin-bottom: 10px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  }
+  .hud-day { color: var(--accent); font-weight: 800; }
+  .hud-phase { color: var(--mp); font-weight: 700; }
+  .hud-reset { color: var(--exp); font-weight: 700; }
   .roster-bar {
     display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px;
   }
@@ -90,13 +99,16 @@
     align-items: center;
   }
   .avatar {
-    width: 74px; height: 74px;
+    width: 80px; height: 80px;
     border: 2px solid var(--border-bright);
     border-radius: 8px;
-    background: linear-gradient(145deg, #272b54, #14162c);
+    background: #14162c;
     display: flex; align-items: center; justify-content: center;
-    font-size: 32px;
     position: relative;
+  }
+  .avatar img {
+    width: 100%; height: 100%; object-fit: cover; border-radius: 6px;
+    image-rendering: pixelated;
   }
   .lv-badge {
     position: absolute; bottom: -8px; right: -6px;
@@ -228,6 +240,13 @@
 </head>
 <body>
 <div class="wrap">
+  <!-- 게임 HUD 실시간 시계 -->
+  <div class="hud-clock" id="hud-clock">
+    <span class="hud-day" id="hud-day">DAY 27 · 03:56:00</span>
+    <span class="hud-phase" id="hud-phase">🌙 NIGHT RAID · 야간 공장</span>
+    <span class="hud-reset" id="hud-reset">⚡ 04:00 RESET T-00:04:00</span>
+  </div>
+
   <!-- 어벤저스 캐릭터 선택 바 -->
   <div class="roster-bar" id="roster-bar">
     <button class="roster-btn active" data-hero="minsu">👑 김민수 (총사령관)</button>
@@ -330,28 +349,28 @@
           <div class="skill-head"><span class="skill-title">🔒 마지막 5% 잠금 (BMAC KYC)</span><span class="skill-lv">우선도 1</span></div>
           <p class="skill-body">Buy Me a Coffee 신원확인(신분증+셀카) 완료 후 샵 3종 즉시 공개 전환.</p>
         </div>
-        <a class="cast-btn" href="#skill" onclick="alert('피클 앱 미니앱에서 누르면 프라이데이가 바로 실행해요!');return false;" data-prompt="BMAC 신원확인 마쳤으니 공개 상태랑 상품 3종 바로 확인해 줘">스킬 발동하기</a>
+        <a class="cast-btn" href="#skill" onclick="return false;" title="피클 앱 미니앱에서 바로 실행할 수 있어요!" data-prompt="BMAC 신원확인 마쳤으니 공개 상태랑 상품 3종 바로 확인해 줘">스킬 발동하기</a>
       </div>
       <div class="skill-card">
         <div>
           <div class="skill-head"><span class="skill-title">🩺 연말 체력 회복 (국가건강검진)</span><span class="skill-lv">HP +25</span></div>
           <p class="skill-body">2026-12-31 마감 무료 국가건강검진 안산 근처 병원 조회 및 예약.</p>
         </div>
-        <a class="cast-btn" href="#skill" onclick="alert('피클 앱 미니앱에서 누르면 프라이데이가 바로 실행해요!');return false;" data-prompt="안산 근처 2026년 국가건강검진 가능한 병원 찾아서 예약 잡아 줘">스킬 발동하기</a>
+        <a class="cast-btn" href="#skill" onclick="return false;" title="피클 앱 미니앱에서 바로 실행할 수 있어요!" data-prompt="안산 근처 2026년 국가건강검진 가능한 병원 찾아서 예약 잡아 줘">스킬 발동하기</a>
       </div>
       <div class="skill-card">
         <div>
           <div class="skill-head"><span class="skill-title">📱 고정비 컷 (아이즈모바일 450원)</span><span class="skill-lv">고정비 절감</span></div>
           <p class="skill-body">보류 중인 노트10 세컨폰 아이즈모바일 450원 요금제 가입 마저 진행.</p>
         </div>
-        <a class="cast-btn" href="#skill" onclick="alert('피클 앱 미니앱에서 누르면 프라이데이가 바로 실행해요!');return false;" data-prompt="아이즈모바일 450원 알뜰폰 요금제 가입 다시 이어서 하자">스킬 발동하기</a>
+        <a class="cast-btn" href="#skill" onclick="return false;" title="피클 앱 미니앱에서 바로 실행할 수 있어요!" data-prompt="아이즈모바일 450원 알뜰폰 요금제 가입 다시 이어서 하자">스킬 발동하기</a>
       </div>
       <div class="skill-card">
         <div>
           <div class="skill-head"><span class="skill-title">🌙 새벽 1시 어벤저스 바통 터치</span><span class="skill-lv">수면 보호</span></div>
           <p class="skill-body">밤 작업은 자비스·에디스·프라이데이에 넘기고 아침 07:19 한 장 브리핑 받기.</p>
         </div>
-        <a class="cast-btn" href="#skill" onclick="alert('피클 앱 미니앱에서 누르면 프라이데이가 바로 실행해요!');return false;" data-prompt="오늘 밤 작업 어벤저스한테 맡기고 아침 07:19 브리핑으로 정리해 줘">스킬 발동하기</a>
+        <a class="cast-btn" href="#skill" onclick="return false;" title="피클 앱 미니앱에서 바로 실행할 수 있어요!" data-prompt="오늘 밤 작업 어벤저스한테 맡기고 아침 07:19 브리핑으로 정리해 줘">스킬 발동하기</a>
       </div>
     </div>
 
@@ -368,9 +387,9 @@
 <script>
 const HEROES = {
   minsu: {
-    icon: "👑", lv: "LV.34",
-    name: "김민수 (레이더캣 / Radarcat)",
-    cls: "멀티트랙 솔로 빌더 · 의원실 실무 & 인디게임·AI 자동화",
+    icon: "assets/hero_minsu.webp", lv: "LV.34",
+    name: "김민수 (대표이사 · CEO)",
+    cls: "총사령관 · 멀티트랙 솔로 빌더 · 최종 의사결정",
     title: "★ 칭호: 상위 1~3% 실행 엔진 · 어벤저스 총사령관",
     bars: [["HP", 32], ["MP", 88], ["EXP", 65]],
     sub: "타인 대비 객관적 티어 (2026-12-07)",
@@ -382,9 +401,9 @@ const HEROES = {
     ]
   },
   friday: {
-    icon: "🟣", lv: "LV.28",
-    name: "프라이데이 (ㅅ / 피클 메인)",
-    cls: "전담 비서 · 상업 총괄 · 검수 & 아침 브리핑",
+    icon: "assets/hero_friday.webp", lv: "LV.28",
+    name: "프라이데이 (비서실장 · Chief of Staff)",
+    cls: "전담 비서 · 상업 총괄 · 검수 & 아침 07:19 브리핑",
     title: "★ 칭호: 레이더캣 상업화 지휘관",
     bars: [["TOKEN", 61], ["SYNC", 96], ["TRUST", 92]],
     sub: "민수 님 전담 비서 · 기억·판단·웹 실행 특화",
@@ -396,8 +415,8 @@ const HEROES = {
     ]
   },
   jarvis: {
-    icon: "🤖", lv: "LV.31",
-    name: "자비스 (Jarvis · 실무 AI)",
+    icon: "assets/hero_jarvis.webp", lv: "LV.31",
+    name: "자비스 (개발이사 · CTO)",
     cls: "실무 총괄 · 코드 빌드 · 서명 · 프라이데이 부재 시 최종 대행",
     title: "★ 칭호: 24H 무중단 공병단장",
     bars: [["UPTIME", 99], ["BUILD", 95], ["QUEUE", 80]],
@@ -410,8 +429,8 @@ const HEROES = {
     ]
   },
   edith: {
-    icon: "⚡", lv: "LV.25",
-    name: "에디스 (EDITH / 개인PC RTX 3080)",
+    icon: "assets/hero_edith.webp", lv: "LV.25",
+    name: "에디스 (야간생산팀장 · RTX 3080)",
     cls: "무과금 로컬 LLM 4종 · 야간 렌더 & 이미지 공장",
     title: "★ 칭호: 밤샘 RTX 3080 발전소",
     bars: [["VRAM", 89], ["COST", 100], ["NIGHT", 85]],
@@ -424,9 +443,9 @@ const HEROES = {
     ]
   },
   trio: {
-    icon: "🛡️", lv: "LV.22",
-    name: "토니 · 완다 · 비전 (특수 지원대)",
-    cls: "GPT(토니) · Gemini(완다) · Claude(비전/우수AI)",
+    icon: "assets/hero_trio.webp", lv: "LV.22",
+    name: "비전(수석) · 완다(대리) · 토니(인턴)",
+    cls: "특수 지원팀 · Claude(비전/화이트비전) · Gemini(완다) · GPT(토니)",
     title: "★ 칭호: 목적별 특수 타격대",
     bars: [["TONY", 75], ["WANDA", 82], ["VISION", 90]],
     sub: "각 AI 플랫폼 강점별 교차 검증·초기화 비축",
@@ -438,9 +457,9 @@ const HEROES = {
     ]
   },
   infra: {
-    icon: "🏛️", lv: "LV.24",
-    name: "콜슨 · 헬리캐리어 · 아이언 리전 (인프라 & 봇 군단)",
-    cls: "상시PC(콜슨) · 미니PC(헬리캐리어) · 자동화 봇 군단(아이언 리전)",
+    icon: "assets/hero_infra.webp", lv: "LV.24",
+    name: "콜슨(소장) · 헬리캐리어(사옥) · 리전(사원)",
+    cls: "인프라 본부 · 상시PC(콜슨) · 미니PC(헬리캐리어) · 봇 군단(리전)",
     title: "★ 칭호: 24시간 무중단 물리 기지 & 드론 부대",
     bars: [["COULSON", 95], ["HELI", 40], ["LEGION", 88]],
     sub: "자비스와 별개의 물리 서버·봇 군단",
@@ -458,7 +477,7 @@ let currentHero = "minsu";
 function renderHero(key) {
   currentHero = key;
   const h = HEROES[key];
-  document.getElementById("hero-icon").innerHTML = `${h.icon}<span class="lv-badge">${h.lv}</span>`;
+  document.getElementById("hero-icon").innerHTML = `<img src="${h.icon}" alt="${h.name}"><span class="lv-badge">${h.lv}</span>`;
   document.getElementById("hero-name").textContent = h.name;
   document.getElementById("hero-class").textContent = h.cls;
   document.getElementById("hero-title").textContent = h.title;
@@ -529,6 +548,31 @@ document.querySelectorAll(".quest-item input").forEach(cb => {
     recalc();
   });
 });
+
+function updateHudClock() {
+  const now = new Date();
+  const kst = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Seoul" }));
+  const start = new Date("2026-11-11T00:00:00");
+  const dayNum = Math.max(1, Math.floor((kst - start) / 86400000) + 1);
+  const pad = n => String(n).padStart(2, "0");
+  const h = kst.getHours(), m = kst.getMinutes(), s = kst.getSeconds();
+  document.getElementById("hud-day").textContent = `DAY ${dayNum} · ${pad(h)}:${pad(m)}:${pad(s)}`;
+
+  let phase = "⚔️ MAIN QUEST · 본업/실행";
+  if (h >= 1 && h < 6) phase = "🌙 NIGHT RAID · 야간 공장";
+  else if (h >= 6 && h < 9) phase = "🌅 DAWN BRIEFING · 07:19 준비";
+  else if (h >= 18 || h < 1) phase = "🔥 SIDE QUEST · 상업/개발";
+  document.getElementById("hud-phase").textContent = phase;
+
+  const nextReset = new Date(kst);
+  nextReset.setHours(4, 0, 0, 0);
+  if (kst >= nextReset) nextReset.setDate(nextReset.getDate() + 1);
+  const diff = Math.max(0, Math.floor((nextReset - kst) / 1000));
+  const rh = Math.floor(diff / 3600), rm = Math.floor((diff % 3600) / 60), rs = diff % 60;
+  document.getElementById("hud-reset").textContent = `⚡ 04:00 RESET T-${pad(rh)}:${pad(rm)}:${pad(rs)}`;
+}
+updateHudClock();
+setInterval(updateHudClock, 1000);
 
 renderHero("minsu");
 </script>
