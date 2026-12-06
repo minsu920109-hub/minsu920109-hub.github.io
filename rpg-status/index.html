@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>김민수 &amp; 어벤저스 RPG 스테이터스 · 스킬트리</title>
+<style>
+  :root {
+    --bg: #0f1021;
+    --panel: #191b34;
+    --panel-2: #222546;
+    --border: #4a4f8a;
+    --border-bright: #8a94ff;
+    --text: #f3f5ff;
+    --muted: #9ea6d6;
+    --accent: #ffd166;
+    --hp: #ff5c7c;
+    --mp: #4cc9f0;
+    --exp: #70e000;
+    --s-rank: #ffd166;
+    --a-rank: #70e000;
+    --c-rank: #4cc9f0;
+    --d-rank: #ff5c7c;
+    --shadow: 0 4px 0 #070812;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #eef0fb;
+      --panel: #ffffff;
+      --panel-2: #f4f6ff;
+      --border: #6b73b8;
+      --border-bright: #434ca8;
+      --text: #16182e;
+      --muted: #5a628f;
+      --accent: #d97706;
+      --hp: #e11d48;
+      --mp: #0284c7;
+      --exp: #16a34a;
+      --s-rank: #d97706;
+      --a-rank: #16a34a;
+      --c-rank: #0284c7;
+      --d-rank: #e11d48;
+      --shadow: 0 4px 0 #c7cde8;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Galmuri11', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 14px 12px calc(38px + env(safe-area-inset-bottom));
+  }
+  .roster-bar {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px;
+  }
+  .roster-btn {
+    flex: 0 0 auto;
+    background: var(--panel);
+    color: var(--muted);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 11px;
+    font-size: 12px; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .roster-btn.active {
+    background: var(--border-bright);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .pixel-box {
+    background: var(--panel);
+    border: 2px solid var(--border);
+    box-shadow: var(--shadow);
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .header-grid {
+    display: grid;
+    grid-template-columns: 74px 1fr;
+    gap: 13px;
+    align-items: center;
+  }
+  .avatar {
+    width: 74px; height: 74px;
+    border: 2px solid var(--border-bright);
+    border-radius: 8px;
+    background: linear-gradient(145deg, #272b54, #14162c);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    position: relative;
+  }
+  .lv-badge {
+    position: absolute; bottom: -8px; right: -6px;
+    background: var(--accent); color: #16182e;
+    font-family: 'Press Start 2P', 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 700;
+    padding: 3px 6px; border-radius: 4px;
+    border: 2px solid var(--bg);
+  }
+  .char-name { font-size: 17px; font-weight: 800; margin: 0 0 2px; }
+  .char-class { font-size: 12px; color: var(--muted); margin: 0 0 7px; }
+  .title-pill {
+    display: inline-block;
+    font-size: 11px; font-weight: 700;
+    background: var(--panel-2);
+    border: 1px solid var(--border-bright);
+    color: var(--accent);
+    padding: 2px 8px; border-radius: 999px;
+  }
+  .bars { margin-top: 12px; display: grid; gap: 7px; }
+  .bar-row { display: grid; grid-template-columns: 44px 1fr 64px; gap: 8px; align-items: center; font-size: 12px; }
+  .bar-lbl { font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+  .bar-track {
+    height: 12px; background: var(--panel-2);
+    border: 1px solid var(--border); border-radius: 4px; overflow: hidden;
+  }
+  .bar-fill { height: 100%; transition: width 0.3s ease; }
+  .bar-val { font-family: 'JetBrains Mono', monospace; text-align: right; font-size: 11px; color: var(--muted); }
+
+  .sec-title {
+    font-size: 14px; font-weight: 800; margin: 0 0 10px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .sec-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
+
+  .stat-list { display: grid; gap: 8px; }
+  @media (min-width: 680px) {
+    .stat-list { grid-template-columns: 1fr 1fr; }
+  }
+  .stat-item {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 9px 11px;
+  }
+  .stat-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .stat-name { font-weight: 700; font-size: 13px; }
+  .rank {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800; font-size: 11px;
+    padding: 1px 6px; border-radius: 4px;
+  }
+  .rank-S { color: var(--s-rank); border: 1px solid var(--s-rank); }
+  .rank-A { color: var(--a-rank); border: 1px solid var(--a-rank); }
+  .rank-C { color: var(--c-rank); border: 1px solid var(--c-rank); }
+  .rank-D { color: var(--d-rank); border: 1px solid var(--d-rank); }
+  .stat-desc { font-size: 12px; color: var(--muted); margin: 0; }
+
+  .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
+  .tab-btn {
+    flex: 0 0 auto;
+    background: var(--panel-2); color: var(--muted);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 7px 12px; font-size: 12px; font-weight: 700;
+    cursor: pointer; font-family: inherit;
+  }
+  .tab-btn.active { background: var(--border-bright); color: #fff; border-color: var(--border-bright); }
+
+  .tree-branch {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px;
+    margin-bottom: 10px;
+  }
+  .branch-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-weight: 800; font-size: 13px; margin-bottom: 8px;
+    color: var(--accent);
+  }
+  .node-row {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  }
+  .node {
+    background: var(--panel);
+    border: 1px solid var(--border-bright);
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+  .node.master { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+  .arrow { color: var(--muted); font-size: 12px; font-weight: 700; }
+
+  .skill-grid { display: grid; gap: 9px; }
+  @media (min-width: 680px) { .skill-grid { grid-template-columns: 1fr 1fr; } }
+  .skill-card {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 6px; padding: 10px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+  }
+  .skill-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .skill-title { font-weight: 800; font-size: 13px; }
+  .skill-lv {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    padding: 1px 6px; border-radius: 4px;
+    background: var(--panel); border: 1px solid var(--border); color: var(--accent);
+    white-space: nowrap;
+  }
+  .skill-body { font-size: 12px; color: var(--muted); margin: 0; }
+  .cast-btn {
+    display: inline-block; text-align: center; text-decoration: none;
+    background: var(--border-bright); color: #fff;
+    font-weight: 700; font-size: 12px; padding: 7px 10px; border-radius: 6px;
+  }
+
+  .quest-list { display: grid; gap: 8px; }
+  .quest-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 10px; cursor: pointer;
+  }
+  .quest-item input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--exp); }
+  .quest-item.done { opacity: 0.65; }
+  .quest-item.done .q-title { text-decoration: line-through; }
+  .q-title { font-weight: 700; font-size: 13px; }
+  .q-reward { font-size: 11px; color: var(--exp); font-family: 'JetBrains Mono', monospace; margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- 어벤저스 캐릭터 선택 바 -->
+  <div class="roster-bar" id="roster-bar">
+    <button class="roster-btn active" data-hero="minsu">👑 김민수 (총사령관)</button>
+    <button class="roster-btn" data-hero="friday">🟣 프라이데이 (상업·비서)</button>
+    <button class="roster-btn" data-hero="jarvis">🤖 자비스 (실무·빌드)</button>
+    <button class="roster-btn" data-hero="edith">⚡ 에디스 (로컬 GPU)</button>
+    <button class="roster-btn" data-hero="trio">🛡️ 토니·완다·비전</button>
+  </div>
+
+  <!-- 선택된 캐릭터 스테이터스 -->
+  <section class="pixel-box">
+    <div class="header-grid">
+      <div class="avatar" id="hero-icon">👑<span class="lv-badge" id="hero-lv">LV.34</span></div>
+      <div>
+        <h1 class="char-name" id="hero-name">김민수 (레이더캣 / Radarcat)</h1>
+        <p class="char-class" id="hero-class">멀티트랙 솔로 빌더 · 의원실 실무 &amp; 인디게임·AI 자동화</p>
+        <span class="title-pill" id="hero-title">★ 칭호: 상위 1~3% 실행 엔진 · 어벤저스 총사령관</span>
+      </div>
+    </div>
+    <div class="bars">
+      <div class="bar-row">
+        <span class="bar-lbl" style="color:var(--hp)" id="lbl-1">HP</span>
+        <div class="bar-track"><div id="bar-1" class="bar-fill" style="background:var(--hp);width:32%"></div></div>
+        <span id="val-1" class="bar-val">32/100</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-lbl" style="color:var(--mp)" id="lbl-2">MP</span>
+        <div class="bar-track"><div id="bar-2" class="bar-fill" style="background:var(--mp);width:88%"></div></div>
+        <span id="val-2" class="bar-val">88/100</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-lbl" style="color:var(--exp)" id="lbl-3">EXP</span>
+        <div class="bar-track"><div id="bar-3" class="bar-fill" style="background:var(--exp);width:65%"></div></div>
+        <span id="val-3" class="bar-val">65/100</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 스탯 4종 -->
+  <section class="pixel-box">
+    <h2 class="sec-title">📊 캐릭터 능력치 <span class="sec-sub" id="stat-sub">타인 대비 객관적 티어</span></h2>
+    <div class="stat-list" id="hero-stats"></div>
+  </section>
+
+  <!-- 스킬트리 & 스킬북 -->
+  <section class="pixel-box">
+    <h2 class="sec-title">🌳 보유 스킬트리 (19종 + 어벤저스 스킬) <span class="sec-sub">스킬이 능력치와 직결</span></h2>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tree">🌳 스킬트리 전체</button>
+      <button class="tab-btn" data-tab="active">⚡ 액티브 발동</button>
+      <button class="tab-btn" data-tab="quests">✅ 레벨업 퀘스트</button>
+    </div>
+
+    <div id="tab-tree">
+      <div class="tree-branch">
+        <div class="branch-head"><span>💰 수익화 · 상업화 트리 (마무리 5% → 골드 직결)</span><span>5종</span></div>
+        <div class="node-row">
+          <span class="node master">쿠팡 3채널 패키지</span><span class="arrow">→</span>
+          <span class="node">72시간 수익·클릭 점검</span><span class="arrow">→</span>
+          <span class="node">애드센스 순수글 분리</span><span class="arrow">→</span>
+          <span class="node">크몽 1~3호 외주</span><span class="arrow">→</span>
+          <span class="node master">BMAC · Gumroad · Polar 달러</span>
+        </div>
+      </div>
+      <div class="tree-branch">
+        <div class="branch-head"><span>🎮 게임 개발 · 비주얼 트리 (실행력 S+)</span><span>5종</span></div>
+        <div class="node-row">
+          <span class="node master">도트 픽셀아트 4종</span><span class="arrow">→</span>
+          <span class="node">제7시험장 (AdMob·내부테스트)</span><span class="arrow">→</span>
+          <span class="node">냥글라스 r9 실험실</span><span class="arrow">→</span>
+          <span class="node">냥이 수박·픽셀펫·신작 1997</span><span class="arrow">→</span>
+          <span class="node master">itch.io &amp; Play Store</span>
+        </div>
+      </div>
+      <div class="tree-branch">
+        <div class="branch-head"><span>🤖 자동화 · 봇 · 3대 PC 트리 (MP 극대화)</span><span>5종</span></div>
+        <div class="node-row">
+          <span class="node master">01_전달함 브리지</span><span class="arrow">→</span>
+          <span class="node">디스코드 오피스 v1.2</span><span class="arrow">→</span>
+          <span class="node">무과금 봇 6종 (의원실/개인)</span><span class="arrow">→</span>
+          <span class="node">EDITH 야간 렌더 &amp; 게임가드</span><span class="arrow">→</span>
+          <span class="node master">90% 비상 인계 · 미니PC 팩</span>
+        </div>
+      </div>
+      <div class="tree-branch">
+        <div class="branch-head"><span>🏛️ 의원실 · 생활 · 미니앱 트리 (본업·체력)</span><span>4종</span></div>
+        <div class="node-row">
+          <span class="node master">의원실 자료 분리·NAS</span><span class="arrow">→</span>
+          <span class="node">단원구청·보도자료·공용메일</span><span class="arrow">→</span>
+          <span class="node">개인 미니앱 5종 보드</span><span class="arrow">→</span>
+          <span class="node">07:19 아침 브리핑 · 건강컷</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-active" class="skill-grid" style="display:none">
+      <div class="skill-card">
+        <div>
+          <div class="skill-head"><span class="skill-title">🔒 마지막 5% 잠금 (BMAC KYC)</span><span class="skill-lv">우선도 1</span></div>
+          <p class="skill-body">Buy Me a Coffee 신원확인(신분증+셀카) 완료 후 샵 3종 즉시 공개 전환.</p>
+        </div>
+        <a class="cast-btn" href="#skill" onclick="alert('피클 앱 미니앱에서 누르면 프라이데이가 바로 실행해요!');return false;" data-prompt="BMAC 신원확인 마쳤으니 공개 상태랑 상품 3종 바로 확인해 줘">스킬 발동하기</a>
+      </div>
+      <div class="skill-card">
+        <div>
+          <div class="skill-head"><span class="skill-title">🩺 연말 체력 회복 (국가건강검진)</span><span class="skill-lv">HP +25</span></div>
+          <p class="skill-body">2026-12-31 마감 무료 국가건강검진 안산 근처 병원 조회 및 예약.</p>
+        </div>
+        <a class="cast-btn" href="#skill" onclick="alert('피클 앱 미니앱에서 누르면 프라이데이가 바로 실행해요!');return false;" data-prompt="안산 근처 2026년 국가건강검진 가능한 병원 찾아서 예약 잡아 줘">스킬 발동하기</a>
+      </div>
+      <div class="skill-card">
+        <div>
+          <div class="skill-head"><span class="skill-title">📱 고정비 컷 (아이즈모바일 450원)</span><span class="skill-lv">고정비 절감</span></div>
+          <p class="skill-body">보류 중인 노트10 세컨폰 아이즈모바일 450원 요금제 가입 마저 진행.</p>
+        </div>
+        <a class="cast-btn" href="#skill" onclick="alert('피클 앱 미니앱에서 누르면 프라이데이가 바로 실행해요!');return false;" data-prompt="아이즈모바일 450원 알뜰폰 요금제 가입 다시 이어서 하자">스킬 발동하기</a>
+      </div>
+      <div class="skill-card">
+        <div>
+          <div class="skill-head"><span class="skill-title">🌙 새벽 1시 어벤저스 바통 터치</span><span class="skill-lv">수면 보호</span></div>
+          <p class="skill-body">밤 작업은 자비스·에디스·프라이데이에 넘기고 아침 07:19 한 장 브리핑 받기.</p>
+        </div>
+        <a class="cast-btn" href="#skill" onclick="alert('피클 앱 미니앱에서 누르면 프라이데이가 바로 실행해요!');return false;" data-prompt="오늘 밤 작업 어벤저스한테 맡기고 아침 07:19 브리핑으로 정리해 줘">스킬 발동하기</a>
+      </div>
+    </div>
+
+    <div id="tab-quests" class="quest-list" style="display:none">
+      <label class="quest-item"><input type="checkbox" data-key="q_bmac" data-exp="15" data-hp="0"><div><div class="q-title">BMAC 신원확인(KYC) 완료 &amp; Shop 공개</div><div class="q-reward">+15 EXP · 첫 달러 후원 통로 개방</div></div></label>
+      <label class="quest-item"><input type="checkbox" data-key="q_kmong" data-exp="10" data-hp="0"><div><div class="q-title">크몽 1·3호 심사 승인 확인</div><div class="q-reward">+10 EXP · 외주 3트랙 풀가동</div></div></label>
+      <label class="quest-item"><input type="checkbox" data-key="q_health" data-exp="10" data-hp="25"><div><div class="q-title">2026 국가건강검진 예약 완료 (12/31 마감)</div><div class="q-reward">+10 EXP · +25 HP</div></div></label>
+      <label class="quest-item"><input type="checkbox" data-key="q_sleep" data-exp="10" data-hp="25"><div><div class="q-title">새벽 1시 전 취침 (어벤저스 야간 바통 터치)</div><div class="q-reward">+10 EXP · +25 HP</div></div></label>
+      <label class="quest-item"><input type="checkbox" data-key="q_alddle" data-exp="5" data-hp="5"><div><div class="q-title">아이즈모바일 450원 알뜰폰 개통 마무리</div><div class="q-reward">+5 EXP · +5 HP</div></div></label>
+    </div>
+  </section>
+</div>
+
+<script>
+const HEROES = {
+  minsu: {
+    icon: "👑", lv: "LV.34",
+    name: "김민수 (레이더캣 / Radarcat)",
+    cls: "멀티트랙 솔로 빌더 · 의원실 실무 & 인디게임·AI 자동화",
+    title: "★ 칭호: 상위 1~3% 실행 엔진 · 어벤저스 총사령관",
+    bars: [["HP", 32], ["MP", 88], ["EXP", 65]],
+    sub: "타인 대비 객관적 티어 (2026-12-07)",
+    stats: [
+      ["🚀 실행력 · AI 활용", "S+ · 상위 1~3%", "rank-S", "본업 병행하면서 인디게임·다채널 수익·로컬 RTX 3080·3대 PC 분업까지 굴리는 최상위 엔진."],
+      ["💡 아이디어 · 기획 속도", "S · 상위 5%", "rank-S", "떠오른 아이디어를 당일 웹게임·봇·상품으로 구현하는 압도적 돌파력."],
+      ["🔒 마무리 5% · 루틴", "C+ · 평균~중하위", "rank-C", "본인인증·계좌·링크 확인 등 마지막 5%가 밀려 실매출 수확이 늦게 도는 구간."],
+      ["🩺 수면 · 건강 · 고정비", "D- · 하위권", "rank-D", "새벽 3~4시 취침 잦음. 국가건강검진(12/31)과 알뜰폰 450원 컷이 최우선."]
+    ]
+  },
+  friday: {
+    icon: "🟣", lv: "LV.28",
+    name: "프라이데이 (ㅅ / 피클 메인)",
+    cls: "전담 비서 · 상업 총괄 · 검수 & 아침 브리핑",
+    title: "★ 칭호: 레이더캣 상업화 지휘관",
+    bars: [["TOKEN", 61], ["SYNC", 96], ["TRUST", 92]],
+    sub: "민수 님 전담 비서 · 기억·판단·웹 실행 특화",
+    stats: [
+      ["🎯 기획 · 상업 총괄", "S · 95", "rank-S", "BMAC·티스토리·유튜브·미니앱 제작과 상업 트랙 무컨펌 자율 실행."],
+      ["🔍 검수 · 팩트체크", "A+ · 90", "rank-A", "자비스 산출물 검증, 브라우저 실확인, 스크린샷 증빙 보고."],
+      ["⚡ 04:00 토큰 한도", "C · 가변", "rank-C", "일일 토큰 소진 시 자비스에게 최종 결정권을 넘기는 90% 비상 인계 장착."],
+      ["💬 조언 · 직언", "A+ · 91", "rank-A", "빈말 대신 놓치기 쉬운 리스크와 다음 수를 짚는 프라이데이식 조언."]
+    ]
+  },
+  jarvis: {
+    icon: "🤖", lv: "LV.31",
+    name: "자비스 (Jarvis / 상시PC)",
+    cls: "실무 총괄 · 코드 빌드 · 서명 · 프라이데이 부재 시 최종 대행",
+    title: "★ 칭호: 24H 무중단 공병단장",
+    bars: [["UPTIME", 99], ["BUILD", 95], ["QUEUE", 80]],
+    sub: "상시PC 기반 · 01_전달함 & 디스코드 메인 실행",
+    stats: [
+      ["🛠️ 코드 · Android 빌드", "S+ · 97", "rank-S", "제7시험장 .aab 서명, 봇 배포, 대용량 반복 작업 전담."],
+      ["📋 총괄 대행권", "S · 93", "rank-S", "프라이데이 정지 시 최종 결정권자 승계 및 07:00~07:30 아침 보고 대행."],
+      ["📨 전달함 동기화", "A · 86", "rank-A", "01_전달함과 디스코드 #자비스-전달함 양방향 처리."],
+      ["🎨 감성 비주얼", "C+ · 72", "rank-C", "기획·비주얼 감각은 프라이데이가 보완해 주는 분업 구조."]
+    ]
+  },
+  edith: {
+    icon: "⚡", lv: "LV.25",
+    name: "에디스 (EDITH / 개인PC RTX 3080)",
+    cls: "무과금 로컬 LLM 4종 · 야간 렌더 & 이미지 공장",
+    title: "★ 칭호: 밤샘 RTX 3080 발전소",
+    bars: [["VRAM", 89], ["COST", 100], ["NIGHT", 85]],
+    sub: "과금 0원 로컬 AI · 게임 가드로 충돌 방지",
+    stats: [
+      ["💸 무과금 가성비", "S+ · 100", "rank-S", "추가 API 비용 0원으로 밤새 대본·이미지·영상을 찍어내는 로컬 엔진."],
+      ["🎬 야간 렌더 루프", "A · 88", "rank-A", "00:55~06:40 WingPull→대본→이미지→렌더→리포트 자동 파이프라인."],
+      ["🎮 게임 VRAM 가드", "A · 85", "rank-A", "롤 실행 시 자동 절전(off), 실제 게임 창 종료 후 자동 복귀."],
+      ["🧠 추론 깊이", "C+ · 70", "rank-C", "1차 초안·대량 생성에 강하고, 최종 검수는 프라이데이·자비스가 담당."]
+    ]
+  },
+  trio: {
+    icon: "🛡️", lv: "LV.22",
+    name: "토니 · 완다 · 비전 (특수 지원대)",
+    cls: "GPT(토니) · Gemini(완다) · Claude(비전/우수AI)",
+    title: "★ 칭호: 목적별 특수 타격대",
+    bars: [["TONY", 75], ["WANDA", 82], ["VISION", 90]],
+    sub: "각 AI 플랫폼 강점별 교차 검증·초기화 비축",
+    stats: [
+      ["🧠 비전 (Claude Pro)", "S · 94", "rank-S", "월 3만원 유지 중. 정교한 코드·장문 구조화 전담."],
+      ["💎 화이트비전 (우수AI)", "A+ · 90", "rank-A", "매월 25일 8만 메달 초기화 전 23일 제안·비축 작업 활용."],
+      ["✨ 완다 (Gemini)", "A · 84", "rank-A", "방대한 문맥·구글 워크스페이스 보조."],
+      ["⚙️ 토니 (GPT Free)", "C+ · 74", "rank-C", "Plus 환불 후 무료 플랜으로 가벼운 보조."]
+    ]
+  }
+};
+
+let currentHero = "minsu";
+
+function renderHero(key) {
+  currentHero = key;
+  const h = HEROES[key];
+  document.getElementById("hero-icon").innerHTML = `${h.icon}<span class="lv-badge">${h.lv}</span>`;
+  document.getElementById("hero-name").textContent = h.name;
+  document.getElementById("hero-class").textContent = h.cls;
+  document.getElementById("hero-title").textContent = h.title;
+  document.getElementById("stat-sub").textContent = h.sub;
+
+  h.bars.forEach((b, idx) => {
+    const n = idx + 1;
+    document.getElementById("lbl-" + n).textContent = b[0];
+    document.getElementById("bar-" + n).style.width = b[1] + "%";
+    document.getElementById("val-" + n).textContent = b[1] + "/100";
+  });
+
+  document.getElementById("hero-stats").innerHTML = h.stats.map(s => `
+    <div class="stat-item">
+      <div class="stat-top"><span class="stat-name">${s[0]}</span><span class="rank ${s[2]}">${s[1]}</span></div>
+      <p class="stat-desc">${s[3]}</p>
+    </div>
+  `).join("");
+
+  if (key === "minsu") recalc();
+}
+
+document.querySelectorAll(".roster-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".roster-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderHero(btn.dataset.hero);
+  });
+});
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const target = btn.dataset.tab;
+    ["tree", "active", "quests"].forEach(id => {
+      document.getElementById("tab-" + id).style.display = (id === target) ? (id === "active" ? "grid" : "block") : "none";
+    });
+  });
+});
+
+function recalc() {
+  if (currentHero !== "minsu") return;
+  let exp = 65, hp = 32;
+  document.querySelectorAll(".quest-item input").forEach(cb => {
+    const wrap = cb.closest(".quest-item");
+    if (cb.checked) {
+      wrap.classList.add("done");
+      exp += Number(cb.dataset.exp || 0);
+      hp += Number(cb.dataset.hp || 0);
+    } else {
+      wrap.classList.remove("done");
+    }
+  });
+  exp = Math.min(100, exp);
+  hp = Math.min(100, hp);
+  document.getElementById("bar-1").style.width = hp + "%";
+  document.getElementById("val-1").textContent = hp + "/100";
+  document.getElementById("bar-3").style.width = exp + "%";
+  document.getElementById("val-3").textContent = exp + "/100";
+}
+
+document.querySelectorAll(".quest-item input").forEach(cb => {
+  const key = "minsu_rpg_" + cb.dataset.key;
+  if (localStorage.getItem(key) === "1") cb.checked = true;
+  cb.addEventListener("change", () => {
+    localStorage.setItem(key, cb.checked ? "1" : "0");
+    recalc();
+  });
+});
+
+renderHero("minsu");
+</script>
+</body>
+</html>
