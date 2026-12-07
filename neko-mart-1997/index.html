@@ -237,7 +237,7 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .new-dex{font-size:11px;color:var(--amber);line-height:1.4;min-height:16px;max-width:94%;word-break:keep-all}
 .res-btns{display:flex;flex-direction:column;gap:6px;width:100%;align-items:center}
 /* 후원 배너가 다시 하기/처음으로 버튼을 가리지 않게 여백 확보 */
-body.bmac-open #result{padding-bottom:160px}
+@media (max-width:1200px){body.bmac-open #result{padding-bottom:160px}}
 
 /* ---------- DEX ---------- */
 #dex{background:#06080d;justify-content:flex-start;padding-top:calc(12px + env(safe-area-inset-top))}
