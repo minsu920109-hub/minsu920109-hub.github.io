@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>RadarCat · 스킬트리</title>
+<style>
+  :root {
+    --bg: #0f1021;
+    --panel: #191b34;
+    --panel-2: #222546;
+    --border: #4a4f8a;
+    --border-bright: #8a94ff;
+    --text: #f3f5ff;
+    --muted: #9ea6d6;
+    --accent: #ffd166;
+    --hp: #ff5c7c;
+    --mp: #4cc9f0;
+    --exp: #70e000;
+    --s-rank: #ffd166;
+    --a-rank: #70e000;
+    --c-rank: #4cc9f0;
+    --d-rank: #ff5c7c;
+    --shadow: 0 4px 0 #070812;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #eef0fb;
+      --panel: #ffffff;
+      --panel-2: #f4f6ff;
+      --border: #6b73b8;
+      --border-bright: #434ca8;
+      --text: #16182e;
+      --muted: #5a628f;
+      --accent: #d97706;
+      --hp: #e11d48;
+      --mp: #0284c7;
+      --exp: #16a34a;
+      --s-rank: #d97706;
+      --a-rank: #16a34a;
+      --c-rank: #0284c7;
+      --d-rank: #e11d48;
+      --shadow: 0 4px 0 #c7cde8;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Galmuri11', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 14px 12px calc(38px + env(safe-area-inset-bottom));
+  }
+  .hud-clock {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;
+    background: var(--panel); border: 2px solid var(--border);
+    border-radius: 8px; padding: 8px 12px; margin-bottom: 10px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  }
+  .hud-day { color: var(--accent); font-weight: 800; }
+  .hud-phase { color: var(--mp); font-weight: 700; }
+  .hud-reset { color: var(--exp); font-weight: 700; }
+  .roster-bar {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px;
+  }
+  .roster-btn {
+    flex: 0 0 auto;
+    background: var(--panel);
+    color: var(--muted);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 11px;
+    font-size: 12px; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .roster-btn.active {
+    background: var(--border-bright);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .pixel-box {
+    background: var(--panel);
+    border: 2px solid var(--border);
+    box-shadow: var(--shadow);
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .header-grid {
+    display: grid;
+    grid-template-columns: 74px 1fr;
+    gap: 13px;
+    align-items: center;
+  }
+  .avatar {
+    width: 80px; height: 80px;
+    border: 2px solid var(--border-bright);
+    border-radius: 8px;
+    background: #14162c;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .avatar img {
+    width: 100%; height: 100%; object-fit: cover; border-radius: 6px;
+    image-rendering: pixelated;
+  }
+  .lv-badge {
+    position: absolute; bottom: -8px; right: -6px;
+    background: var(--accent); color: #16182e;
+    font-family: 'Press Start 2P', 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 700;
+    padding: 3px 6px; border-radius: 4px;
+    border: 2px solid var(--bg);
+  }
+  .char-name { font-size: 17px; font-weight: 800; margin: 0 0 2px; }
+  .char-class { font-size: 12px; color: var(--muted); margin: 0 0 7px; }
+  .title-pill {
+    display: inline-block;
+    font-size: 11px; font-weight: 700;
+    background: var(--panel-2);
+    border: 1px solid var(--border-bright);
+    color: var(--accent);
+    padding: 2px 8px; border-radius: 999px;
+  }
+  .bars { margin-top: 12px; display: grid; gap: 7px; }
+  .bar-row { display: grid; grid-template-columns: 44px 1fr 64px; gap: 8px; align-items: center; font-size: 12px; }
+  .bar-lbl { font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+  .bar-track {
+    height: 12px; background: var(--panel-2);
+    border: 1px solid var(--border); border-radius: 4px; overflow: hidden;
+  }
+  .bar-fill { height: 100%; transition: width 0.3s ease; }
+  .bar-val { font-family: 'JetBrains Mono', monospace; text-align: right; font-size: 11px; color: var(--muted); }
+
+  .sec-title {
+    font-size: 14px; font-weight: 800; margin: 0 0 10px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .sec-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
+
+  .stat-list { display: grid; gap: 8px; }
+  @media (min-width: 680px) {
+    .stat-list { grid-template-columns: 1fr 1fr; }
+  }
+  .stat-item {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 9px 11px;
+  }
+  .stat-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .stat-name { font-weight: 700; font-size: 13px; }
+  .rank {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800; font-size: 11px;
+    padding: 1px 6px; border-radius: 4px;
+  }
+  .rank-S { color: var(--s-rank); border: 1px solid var(--s-rank); }
+  .rank-A { color: var(--a-rank); border: 1px solid var(--a-rank); }
+  .rank-C { color: var(--c-rank); border: 1px solid var(--c-rank); }
+  .rank-D { color: var(--d-rank); border: 1px solid var(--d-rank); }
+  .stat-desc { font-size: 12px; color: var(--muted); margin: 0; }
+
+  .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
+  .tab-btn {
+    flex: 0 0 auto;
+    background: var(--panel-2); color: var(--muted);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 7px 12px; font-size: 12px; font-weight: 700;
+    cursor: pointer; font-family: inherit;
+  }
+  .tab-btn.active { background: var(--border-bright); color: #fff; border-color: var(--border-bright); }
+
+  .tree-branch {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px;
+    margin-bottom: 10px;
+  }
+  .branch-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-weight: 800; font-size: 13px; margin-bottom: 8px;
+    color: var(--accent);
+  }
+  .node-row {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  }
+  .node {
+    background: var(--panel);
+    border: 1px solid var(--border-bright);
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+  .node.master { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+  .arrow { color: var(--muted); font-size: 12px; font-weight: 700; }
+
+  .skill-grid { display: grid; gap: 9px; }
+  @media (min-width: 680px) { .skill-grid { grid-template-columns: 1fr 1fr; } }
+  .skill-card {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 6px; padding: 10px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+  }
+  .skill-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .skill-title { font-weight: 800; font-size: 13px; }
+  .skill-lv {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    padding: 1px 6px; border-radius: 4px;
+    background: var(--panel); border: 1px solid var(--border); color: var(--accent);
+    white-space: nowrap;
+  }
+  .skill-body { font-size: 12px; color: var(--muted); margin: 0; }
+  .cast-btn {
+    display: inline-block; text-align: center; text-decoration: none;
+    background: var(--border-bright); color: #fff;
+    font-weight: 700; font-size: 12px; padding: 7px 10px; border-radius: 6px;
+  }
+
+  .quest-list { display: grid; gap: 8px; }
+  .quest-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 10px; cursor: pointer;
+  }
+  .quest-item input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--exp); }
+  .quest-item.done { opacity: 0.65; }
+  .quest-item.done .q-title { text-decoration: line-through; }
+  .q-title { font-weight: 700; font-size: 13px; }
+  .q-reward { font-size: 11px; color: var(--exp); font-family: 'JetBrains Mono', monospace; margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="pixel-box">
+    <div class="header-grid">
+      <div class="avatar">🐱</div>
+      <div>
+        <h1 class="char-name">RadarCat</h1>
+        <p class="char-class">인디게임 · 웹 · AI 자동화 빌더</p>
+        <span class="title-pill">★ 칭호: 만들면 일단 출시하는 사람</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="pixel-box">
+    <h2 class="sec-title">📊 능력치 <span class="sec-sub">자기 평가</span></h2>
+    <div class="stat-list">
+      <div class="stat-item"><div class="stat-top"><span class="stat-name">🚀 실행력 · AI 활용</span><span class="rank rank-S">S</span></div><p class="stat-desc">아이디어를 당일 웹게임·도구·콘텐츠로 구현하는 속도.</p></div>
+      <div class="stat-item"><div class="stat-top"><span class="stat-name">💡 기획 속도</span><span class="rank rank-S">S</span></div><p class="stat-desc">작게 만들어 빠르게 공개하고 반응을 보며 다듬기.</p></div>
+      <div class="stat-item"><div class="stat-top"><span class="stat-name">🎨 픽셀아트 · 비주얼</span><span class="rank rank-A">A</span></div><p class="stat-desc">도트 스타일 캐릭터와 게임 비주얼 제작.</p></div>
+    </div>
+  </section>
+
+  <section class="pixel-box">
+    <h2 class="sec-title">🌳 스킬트리 <span class="sec-sub">보유 기술</span></h2>
+    <div class="tree-branch">
+      <div class="branch-head"><span>🎮 게임 개발 · 비주얼</span><span>4종</span></div>
+      <div class="node-row">
+        <span class="node master">도트 픽셀아트</span><span class="arrow">→</span>
+        <span class="node">모바일 게임 제작</span><span class="arrow">→</span>
+        <span class="node">웹게임 실험작</span><span class="arrow">→</span>
+        <span class="node master">itch.io &amp; Play Store</span>
+      </div>
+    </div>
+    <div class="tree-branch">
+      <div class="branch-head"><span>🤖 자동화 · AI</span><span>3종</span></div>
+      <div class="node-row">
+        <span class="node master">AI 도구 활용</span><span class="arrow">→</span>
+        <span class="node">로컬 AI 이미지·텍스트 생성</span><span class="arrow">→</span>
+        <span class="node master">업무 자동화 봇</span>
+      </div>
+    </div>
+    <div class="tree-branch">
+      <div class="branch-head"><span>💰 콘텐츠 · 수익화</span><span>3종</span></div>
+      <div class="node-row">
+        <span class="node master">블로그 · 제휴 콘텐츠</span><span class="arrow">→</span>
+        <span class="node">디지털 상품 제작</span><span class="arrow">→</span>
+        <span class="node master">게임 유튜브 채널</span>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>
