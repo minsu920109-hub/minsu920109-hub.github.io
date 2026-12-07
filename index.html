@@ -120,7 +120,7 @@
   .thumb{position:relative;aspect-ratio:16/9;display:grid;place-items:center;border-bottom:1px solid var(--line);overflow:hidden}
   .thumb svg{width:58%;max-width:270px;height:auto;max-height:84%}
   .thumb img.cover-img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated;transition:transform .28s ease}
-  .thumb img.cover-img.fit-contain{object-fit:contain}
+  .thumb img.cover-img.fit-contain{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
   .game:hover .thumb img.cover-img{transform:scale(1.03)}
   .t-exam{background:radial-gradient(circle at 26% 18%,#1d3054,#0b101d 72%)}
   .t-merge{background:radial-gradient(circle at 72% 16%,#2f2554,#100e1d 72%)}
