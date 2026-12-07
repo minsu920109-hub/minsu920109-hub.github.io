@@ -7,6 +7,7 @@
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" fill="%230b0d14"/><rect x="3" y="5" width="10" height="8" fill="%23f2d06b"/><rect x="4" y="2" width="2" height="3" fill="%23f2d06b"/><rect x="10" y="2" width="2" height="3" fill="%23f2d06b"/><rect x="5" y="7" width="2" height="2" fill="%2314161f"/><rect x="9" y="7" width="2" height="2" fill="%2314161f"/></svg>' />
 <meta name="description" content="냥이 편의점 야간알바 1997 — 90년대 감성 고양이 편의점 카운터 게임. 유통기한을 가려내고 거스름돈을 맞춰라!" />
 <title>냥이 편의점 야간알바 1997 · NEKO MART 1997</title>
+<script src="../components/bmac-banner.js" defer></script>
 <style>
 /* ===== 냥이 편의점 야간알바 1997 ===== */
 :root{
@@ -235,6 +236,8 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .res-cell .v.g{color:var(--green)} .res-cell .v.p{color:var(--pink)} .res-cell .v.a{color:var(--amber)}
 .new-dex{font-size:11px;color:var(--amber);line-height:1.4;min-height:16px;max-width:94%;word-break:keep-all}
 .res-btns{display:flex;flex-direction:column;gap:6px;width:100%;align-items:center}
+/* 후원 배너가 다시 하기/처음으로 버튼을 가리지 않게 여백 확보 */
+body.bmac-open #result{padding-bottom:160px}
 
 /* ---------- DEX ---------- */
 #dex{background:#06080d;justify-content:flex-start;padding-top:calc(12px + env(safe-area-inset-top))}
@@ -1278,8 +1281,10 @@ function finishSecret(o){
 }
 
 /* ---------- 화면 ---------- */
-function show(id){ ['title','result','dex'].forEach(function(x){ $('#'+x).hidden=(x!==id); }); }
-function hideAll(){ ['title','result','dex'].forEach(function(x){ $('#'+x).hidden=true; }); }
+function show(id){ ['title','result','dex'].forEach(function(x){ $('#'+x).hidden=(x!==id); });
+  try{ if(window.RadarcatBMAC){ if(id==='result') window.RadarcatBMAC.show('neko-result'); else window.RadarcatBMAC.hide(); } }catch(e){} }
+function hideAll(){ ['title','result','dex'].forEach(function(x){ $('#'+x).hidden=true; });
+  try{ if(window.RadarcatBMAC) window.RadarcatBMAC.hide(); }catch(e){} }
 
 function startShift(){
   Sound.init(); Sound.resume(); Sound.startBgm(); Sound.sfx('start');

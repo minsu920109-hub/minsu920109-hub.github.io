@@ -16,8 +16,52 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='48'%3E%F0%9F%90%B1%3C/text%3E%3C/svg%3E" />
     <script type="module" crossorigin src="./assets/index-DR41oKmn.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-D-qlT9Vn.css">
+    <script src="../components/bmac-banner.js" defer></script>
+    <style>
+      /* 후원 배너가 초월 달성 창을 가리지 않도록 작은 화면에서만 여백 */
+      @media (max-height: 560px) {
+        body.bmac-open #winOverlay .win-panel { margin-bottom: 140px; }
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      /* 결과 상태(초월 달성 창·게임 오버)에서만 후원 배너 표시 */
+      (function () {
+        'use strict';
+        function whenReady(fn) {
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
+          else fn();
+        }
+        whenReady(function () {
+          var tries = 0;
+          (function bind() {
+            var api = window.RadarcatBMAC;
+            var win = document.getElementById('winOverlay');
+            var msg = document.getElementById('msg');
+            if ((!win || !msg || !api) && tries++ < 40) { setTimeout(bind, 250); return; }
+            if (!api || !win || !msg) return;
+
+            function winOpen() {
+              return !!win.style.display && win.style.display !== 'none';
+            }
+            function over() {
+              return /게임 오버/.test(msg.textContent || '');
+            }
+            function sync() {
+              var key = winOpen() ? 'nyang-win' : (over() ? 'nyang-over' : '');
+              if (key) api.show(key); else api.hide();
+            }
+
+            if (window.MutationObserver) {
+              new MutationObserver(sync).observe(win, { attributes: true, attributeFilter: ['style'] });
+              new MutationObserver(sync).observe(msg, { childList: true, characterData: true, subtree: true });
+            }
+            sync();
+          })();
+        });
+      })();
+    </script>
   </body>
 </html>

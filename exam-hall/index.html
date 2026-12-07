@@ -13,6 +13,7 @@
 <meta name="theme-color" content="#0a0e16">
 <meta name="description" content="관찰 기록과 등록·제출표를 비교해 가상 부정 기기를 찾아내는 오프라인 추리 게임">
 <title>제7시험장: 신호를 찾아라</title>
+<script src="../components/bmac-banner.js" defer></script>
 <style>
 :root{
   --bg:#0a0e16;
@@ -332,6 +333,8 @@ h1,h2,h3,h4,p{margin:0}
 /* ---------- summary / final ---------- */
 .overlay-screen{align-items:center;justify-content:center;padding:22px 16px calc(22px + var(--safe-b))}
 .report{width:100%;max-width:520px}
+/* 후원 배너가 결과 화면 하단을 가리지 않도록 마지막 내용에 여백 확보 */
+body.bmac-open #scr-final .report{padding-bottom:150px}
 .rep-head{text-align:center;margin-bottom:14px}
 .rep-kicker{font-size:11px;letter-spacing:.2em;color:#8fa3c6}
 .rep-title{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-top:6px}
@@ -3739,6 +3742,13 @@ function toast(msg, kind, title){
    ============================================================ */
 function show(id){
   $$('.screen').forEach(function(s){ s.classList.toggle('active', s.id === id); });
+  /* 결과(최종 성적표) 화면에서만 후원 배너 표시 */
+  try{
+    if(window.RadarcatBMAC){
+      if(id === 'scr-final') window.RadarcatBMAC.show('exam-final');
+      else window.RadarcatBMAC.hide();
+    }
+  }catch(e){}
   window.scrollTo(0,0);
   const heading=document.querySelector('#'+id+' .rep-title')||document.querySelector('#'+id+' h1');if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});}
   const notifications=document.querySelector('#toasts');if(notifications)notifications.innerHTML='';
