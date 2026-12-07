@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>RadarCat · 스킬트리</title>
+<title>RadarCat · 스킬트리 &amp; 어벤저스 파티</title>
 <style>
   :root {
     --bg: #0f1021;
@@ -57,17 +57,16 @@
     margin: 0 auto;
     padding: 14px 12px calc(38px + env(safe-area-inset-bottom));
   }
-  .hud-clock {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;
-    background: var(--panel); border: 2px solid var(--border);
-    border-radius: 8px; padding: 8px 12px; margin-bottom: 10px;
-    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  .roster-head {
+    font-size: 11px; font-weight: 800; color: var(--muted);
+    letter-spacing: 0.04em; margin: 0 2px 6px;
   }
-  .hud-day { color: var(--accent); font-weight: 800; }
-  .hud-phase { color: var(--mp); font-weight: 700; }
-  .hud-reset { color: var(--exp); font-weight: 700; }
   .roster-bar {
-    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px;
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px;
+    min-width: 0;
+  }
+  @media (min-width: 720px) {
+    .roster-bar { flex-wrap: wrap; overflow-x: visible; }
   }
   .roster-btn {
     flex: 0 0 auto;
@@ -78,6 +77,7 @@
     padding: 7px 11px;
     font-size: 12px; font-weight: 800;
     cursor: pointer; font-family: inherit;
+    white-space: nowrap;
   }
   .roster-btn.active {
     background: var(--border-bright);
@@ -129,8 +129,8 @@
     padding: 2px 8px; border-radius: 999px;
   }
   .bars { margin-top: 12px; display: grid; gap: 7px; }
-  .bar-row { display: grid; grid-template-columns: 44px 1fr 64px; gap: 8px; align-items: center; font-size: 12px; }
-  .bar-lbl { font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+  .bar-row { display: grid; grid-template-columns: 58px 1fr 56px; gap: 8px; align-items: center; font-size: 12px; }
+  .bar-lbl { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 11px; }
   .bar-track {
     height: 12px; background: var(--panel-2);
     border: 1px solid var(--border); border-radius: 4px; overflow: hidden;
@@ -140,7 +140,7 @@
 
   .sec-title {
     font-size: 14px; font-weight: 800; margin: 0 0 10px;
-    display: flex; align-items: center; justify-content: space-between;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
   }
   .sec-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
 
@@ -154,28 +154,19 @@
     border-radius: 6px;
     padding: 9px 11px;
   }
-  .stat-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .stat-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 8px; }
   .stat-name { font-weight: 700; font-size: 13px; }
   .rank {
     font-family: 'JetBrains Mono', monospace;
     font-weight: 800; font-size: 11px;
     padding: 1px 6px; border-radius: 4px;
+    white-space: nowrap;
   }
   .rank-S { color: var(--s-rank); border: 1px solid var(--s-rank); }
   .rank-A { color: var(--a-rank); border: 1px solid var(--a-rank); }
   .rank-C { color: var(--c-rank); border: 1px solid var(--c-rank); }
   .rank-D { color: var(--d-rank); border: 1px solid var(--d-rank); }
   .stat-desc { font-size: 12px; color: var(--muted); margin: 0; }
-
-  .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
-  .tab-btn {
-    flex: 0 0 auto;
-    background: var(--panel-2); color: var(--muted);
-    border: 1px solid var(--border); border-radius: 6px;
-    padding: 7px 12px; font-size: 12px; font-weight: 700;
-    cursor: pointer; font-family: inherit;
-  }
-  .tab-btn.active { background: var(--border-bright); color: #fff; border-color: var(--border-bright); }
 
   .tree-branch {
     background: var(--panel-2);
@@ -202,47 +193,14 @@
   .node.master { border-color: var(--accent); color: var(--accent); font-weight: 700; }
   .arrow { color: var(--muted); font-size: 12px; font-weight: 700; }
 
-  .skill-grid { display: grid; gap: 9px; }
-  @media (min-width: 680px) { .skill-grid { grid-template-columns: 1fr 1fr; } }
-  .skill-card {
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-    border-radius: 6px; padding: 10px;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
-  }
-  .skill-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-  .skill-title { font-weight: 800; font-size: 13px; }
-  .skill-lv {
-    font-family: 'JetBrains Mono', monospace; font-size: 11px;
-    padding: 1px 6px; border-radius: 4px;
-    background: var(--panel); border: 1px solid var(--border); color: var(--accent);
-    white-space: nowrap;
-  }
-  .skill-body { font-size: 12px; color: var(--muted); margin: 0; }
-  .cast-btn {
-    display: inline-block; text-align: center; text-decoration: none;
-    background: var(--border-bright); color: #fff;
-    font-weight: 700; font-size: 12px; padding: 7px 10px; border-radius: 6px;
-  }
-
-  .quest-list { display: grid; gap: 8px; }
-  .quest-item {
-    display: flex; align-items: flex-start; gap: 10px;
-    background: var(--panel-2); border: 1px solid var(--border);
-    border-radius: 6px; padding: 10px; cursor: pointer;
-  }
-  .quest-item input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--exp); }
-  .quest-item.done { opacity: 0.65; }
-  .quest-item.done .q-title { text-decoration: line-through; }
-  .q-title { font-weight: 700; font-size: 13px; }
-  .q-reward { font-size: 11px; color: var(--exp); font-family: 'JetBrains Mono', monospace; margin-top: 2px; }
+  .foot { text-align: center; font-size: 11px; color: var(--muted); margin-top: 18px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <section class="pixel-box">
     <div class="header-grid">
-      <div class="avatar">🐱</div>
+      <div class="avatar"><img src="assets/hero_minsu.webp" alt="RadarCat"><span class="lv-badge">LV.34</span></div>
       <div>
         <h1 class="char-name">RadarCat</h1>
         <p class="char-class">인디게임 · 웹 · AI 자동화 빌더</p>
@@ -261,7 +219,52 @@
   </section>
 
   <section class="pixel-box">
-    <h2 class="sec-title">🌳 스킬트리 <span class="sec-sub">보유 기술</span></h2>
+    <h2 class="sec-title">🛡️ 어벤저스 파티 <span class="sec-sub">멤버 13명 · 카드 11장</span></h2>
+    <div class="roster-head">카드를 눌러 멤버를 바꿔 보세요</div>
+    <div class="roster-bar" id="roster-bar">
+      <button class="roster-btn active" data-hero="radarcat">👑 RadarCat (총괄)</button>
+      <button class="roster-btn" data-hero="friday">🟣 프라이데이 (비서실장)</button>
+      <button class="roster-btn" data-hero="jarvis">🤖 자비스 (개발)</button>
+      <button class="roster-btn" data-hero="tony">🟠 토니 (GPT·기획)</button>
+      <button class="roster-btn" data-hero="wanda">🔴 완다 (Gemini·조사)</button>
+      <button class="roster-btn" data-hero="vision">🔵 비전 (Claude·글쓰기)</button>
+      <button class="roster-btn" data-hero="whitevision">⚪ 화이트비전 (심화분석)</button>
+      <button class="roster-btn" data-hero="wong">🖋️ 웡 (초안·대본)</button>
+      <button class="roster-btn" data-hero="edith">⚡ 에디스 (로컬 GPU)</button>
+      <button class="roster-btn" data-hero="luna">🌙 루나 (기획·전략)</button>
+      <button class="roster-btn" data-hero="infra">🏛️ 콜슨·헬리캐리어·리전</button>
+    </div>
+
+    <div class="header-grid" style="align-items:start">
+      <div class="avatar" id="hero-icon"><img src="assets/hero_minsu.webp" alt=""><span class="lv-badge" id="hero-lv">LV.34</span></div>
+      <div>
+        <h1 class="char-name" id="hero-name">RadarCat (대표 빌더)</h1>
+        <p class="char-class" id="hero-class">인디게임 · 웹 · AI 자동화 빌더</p>
+        <span class="title-pill" id="hero-title">★ 칭호: 만들면 일단 출시하는 사람</span>
+      </div>
+    </div>
+    <div class="bars">
+      <div class="bar-row">
+        <span class="bar-lbl" style="color:var(--hp)" id="lbl-1">실행</span>
+        <div class="bar-track"><div id="bar-1" class="bar-fill" style="background:var(--hp);width:93%"></div></div>
+        <span class="bar-val" id="val-1">93/100</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-lbl" style="color:var(--mp)" id="lbl-2">기획</span>
+        <div class="bar-track"><div id="bar-2" class="bar-fill" style="background:var(--mp);width:90%"></div></div>
+        <span class="bar-val" id="val-2">90/100</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-lbl" style="color:var(--exp)" id="lbl-3">완성</span>
+        <div class="bar-track"><div id="bar-3" class="bar-fill" style="background:var(--exp);width:72%"></div></div>
+        <span class="bar-val" id="val-3">72/100</span>
+      </div>
+    </div>
+    <div class="stat-list" id="hero-stats" style="margin-top:12px"></div>
+  </section>
+
+  <section class="pixel-box">
+    <h2 class="sec-title">🌳 스킬트리 <span class="sec-sub">보유 기술 · 13종</span></h2>
     <div class="tree-branch">
       <div class="branch-head"><span>🎮 게임 개발 · 비주얼</span><span>4종</span></div>
       <div class="node-row">
@@ -287,7 +290,195 @@
         <span class="node master">게임 유튜브 채널</span>
       </div>
     </div>
+    <div class="tree-branch">
+      <div class="branch-head"><span>🌙 기획 · 트렌드 (루나 합류)</span><span>3종</span></div>
+      <div class="node-row">
+        <span class="node master">트렌드 스캔</span><span class="arrow">→</span>
+        <span class="node">쇼츠 · 대본</span><span class="arrow">→</span>
+        <span class="node master">채널 성과 리포트</span>
+      </div>
+    </div>
   </section>
+
+  <p class="foot">RadarCat · 2026</p>
 </div>
+
+<script>
+const HEROES = {
+  radarcat: {
+    icon: "assets/hero_minsu.webp", lv: "LV.34",
+    name: "RadarCat (대표 빌더)",
+    cls: "인디게임 · 웹 · AI 자동화 빌더",
+    title: "★ 칭호: 만들면 일단 출시하는 사람",
+    bars: [["실행", 93], ["기획", 90], ["완성", 72]],
+    stats: [
+      ["🚀 실행력 · AI 활용", "S · 93", "rank-S", "아이디어를 당일 웹게임·도구·콘텐츠로 구현하는 속도."],
+      ["💡 기획 속도", "S · 90", "rank-S", "작게 만들어 빠르게 공개하고 반응을 보며 다듬기."],
+      ["🎨 픽셀아트 · 비주얼", "A · 82", "rank-A", "도트 스타일 캐릭터와 게임 비주얼 제작."],
+      ["🔧 완성도 다듬기", "C+ · 72", "rank-C", "출시는 빠르고, 마지막 다듬기는 다음 업데이트로 미루는 편."]
+    ]
+  },
+  friday: {
+    icon: "assets/hero_friday.webp", lv: "LV.28",
+    name: "프라이데이 (비서실장 · Chief of Staff)",
+    cls: "메인 AI 비서 · 총괄 코디네이터 · 상업/행정 총괄",
+    title: "★ 칭호: 레이더캣 상업화 지휘관",
+    bars: [["기획", 95], ["검수", 90], ["조언", 91]],
+    stats: [
+      ["🎯 기획 · 상업 총괄", "S · 95", "rank-S", "게임·블로그·유튜브·미니앱 라인을 묶어 상업 트랙을 지휘."],
+      ["🔍 최종 검수 · 팩트체크", "A+ · 90", "rank-A", "팀 산출물의 최종 검수와 배포 판단을 맡는 마지막 관문."],
+      ["🧩 미니앱 · 자동화 설계", "A · 88", "rank-A", "보드·예약·자동화 설계와 일정/행정 업무를 직접 실행."],
+      ["💬 조언 · 직언", "A+ · 91", "rank-A", "빈말 대신 놓치기 쉬운 리스크와 다음 수를 짚는 조언."]
+    ]
+  },
+  jarvis: {
+    icon: "assets/hero_jarvis.webp", lv: "LV.31",
+    name: "자비스 (개발이사 · CTO)",
+    cls: "실무 총괄 · 코드 빌드 · 배포 · 24시간 파이프라인",
+    title: "★ 칭호: 24H 무중단 공병단장",
+    bars: [["가동", 99], ["빌드", 95], ["대기열", 80]],
+    stats: [
+      ["🛠️ 코드 · Android 빌드", "S+ · 97", "rank-S", "게임 빌드·서명, 웹앱 제작, 봇 배포와 반복 작업 전담."],
+      ["📋 실무 총괄 대행", "S · 93", "rank-S", "배포·검수 파이프라인을 굴리고 아침 보고를 대행."],
+      ["📨 작업 동기화", "A · 86", "rank-A", "여러 채널의 요청을 한 줄로 모아 처리 순서를 정리."],
+      ["🎨 감성 비주얼", "C+ · 72", "rank-C", "기획·비주얼 감각은 프라이데이가 보완하는 분업 구조."]
+    ]
+  },
+  tony: {
+    icon: "assets/tony.webp", lv: "LV.19",
+    name: "토니 (기획 인턴 · GPT)",
+    cls: "아이디어 스파링 · 기획 초안 · 트렌드 브레인스토밍",
+    title: "★ 칭호: 아이디어 스파크 인턴",
+    bars: [["아이디어", 84], ["속도", 80], ["깊이", 62]],
+    stats: [
+      ["🎲 아이디어 발상", "A · 84", "rank-A", "막힌 기획에 다른 각도 3~4개를 던져 주는 발상 담당."],
+      ["⚡ 기획 초안 속도", "A · 80", "rank-A", "기획서·공지문 첫 초안을 빠르게 뽑아 올린다."],
+      ["🧠 깊은 추론", "C+ · 66", "rank-C", "긴 맥락·정밀 판단은 비전·프라이데이에 넘기는 분업."],
+      ["💸 가벼운 가성비", "B · 75", "rank-C", "무료 범위 안에서만 쓰는 가벼운 보조 역할."]
+    ]
+  },
+  wanda: {
+    icon: "assets/wanda.webp", lv: "LV.21",
+    name: "완다 (조사 대리 · Gemini)",
+    cls: "자료 조사 · 멀티모달 보조 · 문서 맥락 정리",
+    title: "★ 칭호: 문맥의 붉은 마녀",
+    bars: [["조사", 88], ["문맥", 90], ["멀티모달", 78]],
+    stats: [
+      ["📚 자료 조사 · 정리", "A+ · 88", "rank-A", "기사·문서를 한 번에 흡수해 요약하고 목록으로 만든다."],
+      ["🌐 방대한 문맥", "S · 90", "rank-S", "긴 문서와 여러 링크를 한 번에 물려 비교하는 문맥 처리."],
+      ["🖼️ 멀티모달", "A · 78", "rank-A", "이미지·영상·표를 읽어 설명하는 보조 역할."],
+      ["✍️ 글 다듬기", "C+ · 70", "rank-C", "최종 문장은 비전·프라이데이가 다듬는 구조."]
+    ]
+  },
+  vision: {
+    icon: "assets/vision.webp", lv: "LV.23",
+    name: "비전 (수석 · Claude)",
+    cls: "고품질 글쓰기 · 코드 구조화 · 장문 편집",
+    title: "★ 칭호: 조용한 수석 설계자",
+    bars: [["글쓰기", 92], ["코드", 90], ["구조", 94]],
+    stats: [
+      ["🧠 고품질 글쓰기", "S · 92", "rank-S", "기획서·연설문·공지문 문장을 정확하게 다듬는 수석."],
+      ["🛠️ 코드 · 구조화", "S · 90", "rank-S", "코드 설계와 장문 구조화를 맡는 개발 보조."],
+      ["📐 장문 편집", "A+ · 88", "rank-A", "긴 문서의 논리 흐름과 일관성을 잡는 편집관."],
+      ["⏳ 하루 한도", "C · 가변", "rank-C", "쓸 수 있는 양이 정해져 있어 큰 작업은 몰아서 배치."]
+    ]
+  },
+  whitevision: {
+    icon: "assets/whitevision.webp", lv: "LV.24",
+    name: "화이트비전 (심화분석)",
+    cls: "심화 분석 · 프리미엄 검토 · 결정 직전 최종 점검",
+    title: "★ 칭호: 프리즘 수정 분석관",
+    bars: [["분석", 91], ["정밀", 93], ["상시성", 60]],
+    stats: [
+      ["💎 심화 분석", "A+ · 91", "rank-A", "복잡한 조건과 리스크를 여러 각도로 뜯어보는 정밀 분석."],
+      ["🔬 프리미엄 검토", "A+ · 93", "rank-A", "중요한 결정 앞에서 대안을 비교해 주는 상위 검토."],
+      ["🗓️ 집중 투입", "C · 60", "rank-C", "월 단위로 한도가 돌아와 큰 판단 앞에 몰아서 투입."],
+      ["⚡ 상시성", "C · 제한", "rank-C", "매일 쓰는 멤버가 아니라 결정적인 순간의 카드."]
+    ]
+  },
+  wong: {
+    icon: "assets/wong.webp", lv: "LV.18",
+    name: "웡 (초안 서기 · DeepSeek)",
+    cls: "가성비 초안 · 대본 · 반복 문구 생산",
+    title: "★ 칭호: 잉크값 없는 서기",
+    bars: [["가성비", 100], ["속도", 88], ["깊이", 68]],
+    stats: [
+      ["💸 가성비", "S+ · 100", "rank-S", "거의 비용 없이 대본·초안을 대량으로 찍어내는 담당."],
+      ["🖋️ 초안 · 대본", "A · 82", "rank-A", "쇼츠 대본·상품 문구의 첫 버전을 빠르게 뽑는다."],
+      ["🔁 반복 생산", "A · 85", "rank-A", "같은 형식의 글을 여러 편으로 늘리는 단순 반복에 강하다."],
+      ["🧠 깊은 추론", "C+ · 66", "rank-C", "정밀 판단은 비전·프라이데이 검수 단계로 넘긴다."]
+    ]
+  },
+  edith: {
+    icon: "assets/hero_edith.webp", lv: "LV.25",
+    name: "에디스 (야간생산팀장)",
+    cls: "로컬 AI · 야간 렌더 & 이미지·영상 공장",
+    title: "★ 칭호: 밤샘 로컬 GPU 발전소",
+    bars: [["가성비", 100], ["생성량", 89], ["야간", 85]],
+    stats: [
+      ["💸 무과금 가성비", "S+ · 100", "rank-S", "추가 API 비용 없이 밤새 대본·비주얼·UI 초안을 뽑는 로컬 엔진."],
+      ["🎨 비주얼 · 이미지 전담", "S · 94", "rank-S", "게임 비주얼·배너·UI 시안 1차 생성 전담."],
+      ["🎮 게임 가드", "A · 85", "rank-A", "게임 실행 중에는 자동으로 쉬고, 끝나면 다시 가동."],
+      ["🧠 추론 깊이", "C+ · 70", "rank-C", "대량 생성에 강하고, 최종 판단은 프라이데이·자비스가 담당."]
+    ]
+  },
+  luna: {
+    icon: "assets/hero_luna.webp", lv: "LV.26",
+    name: "루나 (기획이사 · Strategy Lead)",
+    cls: "기획·트렌드 전략가 · 게임/유튜브/수익화 기획 · 쇼츠 대본",
+    title: "★ 칭호: 달빛 트렌드 레이더",
+    bars: [["기획", 92], ["트렌드", 95], ["대본", 88]],
+    stats: [
+      ["🌙 기획 · 트렌드 분석", "S · 93", "rank-S", "게임·유튜브·수익화 기획과 트렌드 스캔을 전담."],
+      ["✍️ 쇼츠 · 대본", "A+ · 90", "rank-A", "쇼츠 대본·카피를 뽑아 발행 흐름에 바로 투입."],
+      ["📈 채널 성과 리포트", "A · 86", "rank-A", "채널 성과를 정리해 다음 주제와 다음 수로 연결."],
+      ["🆕 합류 첫 주", "B+ · 적응중", "rank-C", "새로 합류한 멤버. 초기 산출물은 프라이데이·자비스가 함께 검수."]
+    ]
+  },
+  infra: {
+    icon: "assets/hero_infra.webp", lv: "LV.24",
+    name: "콜슨 · 헬리캐리어 · 리전 (인프라 본부)",
+    cls: "상시 서버 · 미니PC · 봇 군단",
+    title: "★ 칭호: 24시간 무중단 물리 기지 & 드론 부대",
+    bars: [["서버", 95], ["미니PC", 40], ["봇", 88]],
+    stats: [
+      ["🏛️ 콜슨 (상시 서버)", "S · 95", "rank-S", "24시간 돌아가는 상시 서버. 개인 작업 공간과 분리해 운영."],
+      ["🛸 헬리캐리어 (미니PC)", "A · 준비중", "rank-A", "도착 대기 중인 소형 본부. 개인·상업 작업을 옮겨 받을 예정."],
+      ["🤖 아이언 리전 (봇 군단)", "A+ · 88", "rank-A", "알림·감시·정리 봇들이 24시간 실무를 처리."],
+      ["🔒 공간 분리", "S+ · 98", "rank-S", "업무용과 개인용 작업 공간을 물리적으로 분리해 운영."]
+    ]
+  }
+};
+
+function renderHero(key) {
+  const h = HEROES[key];
+  document.getElementById("hero-icon").innerHTML = `<img src="${h.icon}" alt=""><span class="lv-badge">${h.lv}</span>`;
+  document.getElementById("hero-name").textContent = h.name;
+  document.getElementById("hero-class").textContent = h.cls;
+  document.getElementById("hero-title").textContent = h.title;
+  h.bars.forEach((b, idx) => {
+    const n = idx + 1;
+    document.getElementById("lbl-" + n).textContent = b[0];
+    document.getElementById("bar-" + n).style.width = b[1] + "%";
+    document.getElementById("val-" + n).textContent = b[1] + "/100";
+  });
+  document.getElementById("hero-stats").innerHTML = h.stats.map(s => `
+    <div class="stat-item">
+      <div class="stat-top"><span class="stat-name">${s[0]}</span><span class="rank ${s[2]}">${s[1]}</span></div>
+      <p class="stat-desc">${s[3]}</p>
+    </div>
+  `).join("");
+}
+
+document.querySelectorAll(".roster-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".roster-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderHero(btn.dataset.hero);
+  });
+});
+
+renderHero("radarcat");
+</script>
 </body>
 </html>
