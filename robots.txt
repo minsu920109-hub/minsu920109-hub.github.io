@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 검색엔진
+Sitemap: https://minsu920109-hub.github.io/sitemap.xml
