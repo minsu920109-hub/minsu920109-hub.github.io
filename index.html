@@ -312,6 +312,35 @@
   .arcade-body a span{display:inline-block;transition:transform .16s ease}
   .arcade:hover .arcade-body a span{transform:translateX(3px)}
 
+  /* ── 2026-12-12: 직접 그린 자화상 · 공간 디자인 쇼케이스 ── */
+  .avatar-photo{position:relative;width:78px;height:78px;flex:0 0 auto;border-radius:50%;padding:2px;background:conic-gradient(from 150deg,#4deec0,#8ea6ff 36%,#ffb45f 70%,#4deec0);box-shadow:0 12px 28px rgba(0,0,0,.44)}
+  .avatar-photo img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 32%;border:2px solid #0b0e17;background:#dfeaf5}
+  .profile-credit{margin:-8px 0 16px;font-size:.78rem;color:#8892a9;letter-spacing:0}
+  .works{display:grid;gap:18px}
+  .work{display:grid;grid-template-columns:minmax(0,462px) minmax(0,1fr);border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.016));overflow:hidden;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+  .work:hover{transform:translateY(-3px);border-color:var(--line-2);box-shadow:0 20px 46px rgba(0,0,0,.34)}
+  .work-shot{position:relative;aspect-ratio:4/3;border-right:1px solid var(--line);background:radial-gradient(circle at 50% 42%,rgba(96,62,190,.24),rgba(9,11,20,.96) 78%);overflow:hidden}
+  .work-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .3s ease}
+  .work:hover .work-shot img{transform:scale(1.02)}
+  .work-shot.is-plan{aspect-ratio:1/1}
+  .work-shot.is-draft img{object-fit:contain;padding:12px;transform:none}
+  .work-shot.is-draft::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(140,170,220,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(140,170,220,.07) 1px,transparent 1px);background-size:26px 26px;opacity:.55}
+  .work-body{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:24px 26px;min-width:0}
+  .work-body h3{margin:0;font-size:1.14rem;line-height:1.4;letter-spacing:-.025em}
+  .work-body h3 small{display:block;margin-top:4px;font-size:.76rem;font-weight:700;letter-spacing:.02em;color:var(--muted)}
+  .work-body p{margin:0;font-size:.94rem;color:#b7c0d6}
+  .work-body .bullets{margin-top:2px}
+  .work-note{margin:16px 0 0;font-size:.81rem;line-height:1.7;color:#8b95ac}
+  @media (max-width:900px){
+    .work{grid-template-columns:1fr}
+    .work-shot{border-right:0;border-bottom:1px solid var(--line)}
+  }
+  @media (max-width:560px){
+    .avatar-photo{width:68px;height:68px}
+    .work-body{padding:20px 20px 22px}
+    .profile-credit{font-size:.75rem}
+  }
+
   /* 스크롤 등장 */
   html.has-reveal .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1)}
   html.has-reveal .reveal.in{opacity:1;transform:none}
@@ -629,10 +658,11 @@ html[lang="ja"] main *,html[lang="zh-Hans"] main *{overflow-wrap:anywhere}
 <div class="about-grid">
 <div class="panel reveal">
 <div class="profile-top">
-<span aria-hidden="true" class="avatar"><svg viewbox="0 0 100 100"><path d="M31 45 L27 22 L46 31 Z M69 45 L73 22 L54 31 Z" fill="#4deec0" opacity=".55"></path><ellipse cx="50" cy="56" fill="#171331" rx="26" ry="24" stroke="#4deec0" stroke-width="2.6"></ellipse><ellipse cx="41" cy="54" fill="#4deec0" rx="4.6" ry="7.4"></ellipse><ellipse cx="59" cy="54" fill="#4deec0" rx="4.6" ry="7.4"></ellipse><ellipse cx="41" cy="55" fill="#0a0c14" rx="1.9" ry="4.6"></ellipse><ellipse cx="59" cy="55" fill="#0a0c14" rx="1.9" ry="4.6"></ellipse><path d="M47 66 L53 66 L50 70 Z" fill="#ffb45f"></path></svg></span>
+<span class="avatar-photo"><img alt="김민수가 직접 그린 자화상 일러스트" decoding="async" height="480" loading="lazy" src="assets/creator-illust.webp" width="480"/></span>
 <span class="profile-id"><b>김민수 · RadarCat</b><span data-i18n="k98">1인 개발 · AI 자동화</span></span>
 </div>
 <p class="profile-note" data-i18n="k99">게임은 웹에서 설치 없이, 자동화는 의뢰인 환경 그대로. 두 가지 모두 직접 써 보고 남기는 방식으로 만듭니다.</p>
+<p class="profile-credit" data-i18n="k136">프로필 그림은 직접 그린 자화상 일러스트입니다.</p>
 <ul class="chips" data-i18n="k100"><li>게임 기획·개발</li><li>픽셀아트·UI</li><li>AI 프롬프트 설계</li><li>업무 자동화 · 파이썬·시트</li><li>세무·회계 실무</li><li>디자인·영상 편집</li></ul>
 <div class="now">
 <span class="now-k" data-i18n="k124">지금</span>
@@ -641,6 +671,7 @@ html[lang="ja"] main *,html[lang="zh-Hans"] main *{overflow-wrap:anywhere}
 <div class="profile-links">
 <a class="btn btn-ghost btn-sm" data-i18n="k126" href="#games">게임 둘러보기</a>
 <a class="btn btn-ghost btn-sm" data-i18n="k127" href="#services">AI 외주 보기</a>
+<a class="btn btn-ghost btn-sm" data-i18n="k138" href="#design">공간 디자인 보기</a>
 </div>
 </div>
 <div class="panel reveal">
@@ -654,6 +685,32 @@ html[lang="ja"] main *,html[lang="zh-Hans"] main *{overflow-wrap:anywhere}
 <p class="cred-note" data-i18n="k102">자격명과 발급기관만 공개합니다. 취득 연도·자격번호·개인정보는 올리지 않습니다.</p>
 </div>
 </div>
+</section>
+<section class="section" id="design">
+<span class="kicker">DESIGN · CAD &amp; SPACE</span>
+<h2 data-i18n="k128">게임 밖에서는<br/>공간을 그립니다</h2>
+<p class="sec-lead" data-i18n="k129">평면 배치부터 주방 인테리어 시공 디자인까지, 도면과 마감을 직접 다뤄 왔습니다. 아파트 84B 타입 평면 배치도와 주방 시공 디자인 두 건을 공개합니다.</p>
+<div class="works">
+<article class="work reveal">
+<div class="work-shot is-draft is-plan"><img alt="아파트 84B 타입 평면 배치도 CAD 도면" decoding="async" height="958" loading="lazy" src="assets/portfolio/daebang-84b-plan.webp" width="900"/></div>
+<div class="work-body">
+<div class="tags" data-i18n="k140"><span class="tag">CAD · 평면 배치</span><span class="badge badge-dev">도면</span></div>
+<h3 data-i18n="k130">아파트 84B 타입 평면 배치도 <small>84B type floor plan</small></h3>
+<p data-i18n="k131">전용 84㎡대 3침실·2욕실 타입의 평면 배치. 가구·가전 위치와 빌트인 옵션, 벽체 치수선을 한 장에 정리했습니다.</p>
+<ul class="bullets" data-i18n="k132"><li>평면 배치 · 치수 표기</li><li>빌트인 옵션 검토</li></ul>
+</div>
+</article>
+<article class="work reveal">
+<div class="work-shot"><img alt="주방 인테리어 시공 후 촬영한 실제 주방 공간" decoding="async" height="672" loading="lazy" src="assets/portfolio/kitchen-interior.webp" width="900"/></div>
+<div class="work-body">
+<div class="tags" data-i18n="k141"><span class="tag">인테리어 · 주방</span><span class="badge">시공 완료</span></div>
+<h3 data-i18n="k133">주방 인테리어 시공 디자인 <small>Kitchen build</small></h3>
+<p data-i18n="k134">ㄷ자형 상부장과 후드, 인조대리석 상판과 ㄷ자 아일랜드를 맞춘 주방입니다. 시공을 마친 뒤 촬영한 실제 공간입니다.</p>
+<ul class="bullets" data-i18n="k137"><li>ㄷ자 아일랜드 · 인조대리석</li><li>상부장·후드·조명</li></ul>
+</div>
+</article>
+</div>
+<p class="work-note" data-i18n="k135">도면과 시공 사진에는 고객 주소·이름 같은 개인정보를 넣지 않았습니다.</p>
 </section>
 <section class="section" id="games">
 <span class="kicker">GAMES</span>
@@ -956,6 +1013,7 @@ html[lang="ja"] main *,html[lang="zh-Hans"] main *{overflow-wrap:anywhere}
 <li><a data-i18n="k62" href="index.html">홈</a></li>
 <li><a data-i18n="k91" href="#about">소개·자격</a></li>
 <li><a data-i18n="k92" href="#services">AI 외주</a></li>
+<li><a data-i18n="k139" href="#design">공간 디자인</a></li>
 <li><a data-i18n="k63" href="comment-bot.html">RadarCat 댓글 봇 (Comment Bot)</a></li>
 <li><a data-i18n="k64" href="privacy.html">개인정보처리방침</a></li>
 <li><a data-i18n="k65" href="terms.html">서비스 약관</a></li>
@@ -1097,7 +1155,21 @@ var NX={
  "k124":{"en":"NOW","ja":"\u4eca","vi":"HI\u1ec6N T\u1ea0I","zh":"\u6700\u8fd1","es":"AHORA","pt":"AGORA"},
  "k125":{"en":"<li>Preparing The Seventh Classroom for Google Play</li><li>Running three AI services on Kmong</li><li>Polishing the retro arcade line</li>","ja":"<li>\u7b2c7\u8a66\u9a13\u5834\u306eGoogle Play\u516c\u958b\u6e96\u5099</li><li>Kmong\u3067AI\u30fb\u81ea\u52d5\u5316\u5546\u54c13\u7a2e\u3092\u904b\u55b6</li><li>\u30ec\u30c8\u30ed\u30a2\u30fc\u30b1\u30fc\u30c9\u30e9\u30a4\u30f3\u3092\u7d9a\u3051\u3066\u78e8\u3044\u3066\u3044\u308b</li>","vi":"<li>Chu\u1ea9n b\u1ecb \u0111\u01b0a Ph\u00f2ng thi s\u1ed1 7 l\u00ean Google Play</li><li>V\u1eadn h\u00e0nh 3 d\u1ecbch v\u1ee5 AI tr\u00ean Kmong</li><li>Ti\u1ebfp t\u1ee5c ho\u00e0n thi\u1ec7n d\u00f2ng arcade retro</li>","zh":"<li>\u300a\u7b2c\u4e03\u8003\u573a\u300bGoogle Play \u4e0a\u67b6\u51c6\u5907</li><li>\u8fd0\u8425 Kmong \u4e0a\u7684 3 \u9879 AI \u670d\u52a1</li><li>\u7ee7\u7eed\u6253\u78e8\u590d\u53e4\u8857\u673a\u7cfb\u5217</li>","es":"<li>Preparando Aula de examen n.\u00ba 7 para Google Play</li><li>Gestionando tres servicios de IA en Kmong</li><li>Puliendo la l\u00ednea arcade retro</li>","pt":"<li>Preparando a Sala de prova n\u00ba 7 para o Google Play</li><li>Operando tr\u00eas servi\u00e7os de IA no Kmong</li><li>Polindo a linha arcade retr\u00f4</li>"},
  "k126":{"en":"Browse the games","ja":"\u30b2\u30fc\u30e0\u3092\u898b\u308b","vi":"Xem c\u00e1c game","zh":"\u6d4f\u89c8\u6e38\u620f","es":"Ver los juegos","pt":"Ver os jogos"},
- "k127":{"en":"See AI services","ja":"AI\u5916\u6ce8\u3092\u898b\u308b","vi":"Xem d\u1ecbch v\u1ee5 AI","zh":"\u67e5\u770b AI \u670d\u52a1","es":"Ver los servicios de IA","pt":"Ver os servi\u00e7os de IA"}
+ "k127":{"en":"See AI services","ja":"AI\u5916\u6ce8\u3092\u898b\u308b","vi":"Xem d\u1ecbch v\u1ee5 AI","zh":"\u67e5\u770b AI \u670d\u52a1","es":"Ver los servicios de IA","pt":"Ver os servi\u00e7os de IA"},
+ "k128":{"en":"Outside games,<br>I draw spaces.","ja":"ゲームの外では<br>空間を描きます","vi":"Ngoài game,<br>mình vẽ không gian.","zh":"游戏之外,<br>我也画空间。","es":"Fuera de los juegos,<br>dibujo espacios.","pt":"Fora dos jogos,<br>eu desenho espaços."},
+ "k129":{"en":"From floor-plan layouts to kitchen interior build designs, I have worked with drawings and finishes myself. Here are two of them: an 84B-type apartment floor plan and a kitchen build.","ja":"間取りの配置からキッチンの内装施工デザインまで、図面と仕上げを自分で扱ってきました。84Bタイプの間取り図とキッチン施工デザインの2件を公開します。","vi":"Từ bố trí mặt bằng đến thiết kế thi công nội thất bếp, mình trực tiếp làm với bản vẽ và vật liệu hoàn thiện. Dưới đây là hai sản phẩm: mặt bằng căn hộ 84B và thi công bếp.","zh":"从户型布局到厨房装修施工设计,图纸与饰面都由我亲自处理。这里公开两项:84B 户型平面图和厨房施工设计。","es":"Desde la distribución en planta hasta el diseño de obra de cocinas, he trabajado con planos y acabados. Aquí van dos: el plano de un piso tipo 84B y una cocina.","pt":"Do layout da planta ao projeto de execução de cozinha, trabalhei com desenhos e acabamentos. Aqui vão dois: a planta de um apartamento tipo 84B e uma cozinha."},
+ "k130":{"en":"84B apartment floor plan <small>84B type floor plan</small>","ja":"84Bタイプ 間取り図 <small>84B type floor plan</small>","vi":"Mặt bằng căn hộ 84B <small>84B type floor plan</small>","zh":"84B 户型平面图 <small>84B type floor plan</small>","es":"Plano de piso tipo 84B <small>84B type floor plan</small>","pt":"Planta do apartamento tipo 84B <small>84B type floor plan</small>"},
+ "k131":{"en":"A layout for an 84 m² three-bedroom, two-bath type, with furniture and appliance positions, built-in options and wall dimension lines on one sheet.","ja":"専用84㎡台の3部屋・2バストイレタイプの配置図。家具・家電の位置、ビルトインオプション、壁の寸法線を1枚にまとめました。","vi":"Bố trí cho căn 84 m² với 3 phòng ngủ, 2 phòng tắm, ghi vị trí nội thất, thiết bị, tùy chọn built-in và đường kích thước tường trên một bản vẽ.","zh":"专用面积 84 m² 的三室两卫户型布局,把家具家电位置、嵌入式选配和墙体尺寸线整理在一张图上。","es":"Distribución de un piso tipo 84 m² con tres dormitorios y dos baños, con posiciones de muebles y electrodomésticos, opciones integradas y cotas de muro en una hoja.","pt":"Layout de um apartamento tipo 84 m² com três quartos e dois banheiros, com posições de móveis e eletrodomésticos, opcionais embutidos e cotas de parede em uma folha."},
+ "k132":{"en":"<li>Layout & dimensions</li><li>Built-in options checked</li>","ja":"<li>配置・寸法表記</li><li>ビルトインオプション検討</li>","vi":"<li>Bố trí · ghi kích thước</li><li>Xem xét tùy chọn built-in</li>","zh":"<li>平面布局 · 尺寸标注</li><li>嵌入式选配评估</li>","es":"<li>Distribución y cotas</li><li>Opciones integradas revisadas</li>","pt":"<li>Layout e cotas</li><li>Opcionais embutidos avaliados</li>"},
+ "k133":{"en":"Kitchen interior build <small>Kitchen build</small>","ja":"キッチン内装施工デザイン <small>Kitchen build</small>","vi":"Thiết kế thi công nội thất bếp <small>Kitchen build</small>","zh":"厨房装修施工设计 <small>Kitchen build</small>","es":"Diseño de obra de cocina <small>Kitchen build</small>","pt":"Projeto de execução de cozinha <small>Kitchen build</small>"},
+ "k134":{"en":"A kitchen with U-shaped upper cabinets and a hood, an engineered-stone top and a U-shaped island. This is the finished space after the build.","ja":"コの字型の吊戸棚とフード、人工大理石の天板とコの字アイランドを合わせたキッチン。施工後に撮影した実際の空間です。","vi":"Bếp với tủ trên hình chữ U và máy hút mùi, mặt đá nhân tạo và đảo chữ U. Đây là không gian thực tế sau khi thi công.","zh":"配了 C 形吊柜与抽油烟机、人造石台面和 C 形中岛的厨房。这是施工后实拍的现场。","es":"Una cocina con muebles altos en forma de U y campana, encimera de piedra artificial e isla en U. Es el espacio real tras la obra.","pt":"Uma cozinha com armários superiores em U e coifa, bancada de pedra artificial e ilha em U. É o espaço real depois da obra."},
+ "k135":{"en":"The drawing and the photo carry no personal details such as a client's address or name.","ja":"図面と施工写真には、依頼者の住所・氏名などの個人情報を載せていません。","vi":"Bản vẽ và ảnh thi công không chứa thông tin cá nhân như địa chỉ hay tên khách hàng.","zh":"图纸与施工照片中没有放入客户地址、姓名等个人信息。","es":"El plano y la foto no incluyen datos personales como la dirección o el nombre del cliente.","pt":"O desenho e a foto não trazem dados pessoais como endereço ou nome do cliente."},
+ "k136":{"en":"The profile picture is a self-portrait illustration I drew.","ja":"プロフィール画像は自分で描いた自画像イラストです。","vi":"Ảnh đại diện là tranh tự họa mình tự vẽ.","zh":"头像是我自己画的自画像插画。","es":"La foto de perfil es una ilustración de autorretrato que dibujé yo.","pt":"A foto de perfil é uma ilustração de autorretrato que eu desenhei."},
+ "k137":{"en":"<li>U-shaped island · stone top</li><li>Upper cabinets, hood, lighting</li>","ja":"<li>コの字アイランド・人工大理石</li><li>吊戸棚・フード・照明</li>","vi":"<li>Đảo chữ U · đá nhân tạo</li><li>Tủ trên, máy hút mùi, đèn</li>","zh":"<li>C 形中岛 · 人造石</li><li>吊柜·油烟机·照明</li>","es":"<li>Isla en U · piedra artificial</li><li>Muebles altos, campana, luz</li>","pt":"<li>Ilha em U · pedra artificial</li><li>Armários altos, coifa, luz</li>"},
+ "k138":{"en":"See space design","ja":"空間デザインを見る","vi":"Xem thiết kế không gian","zh":"查看空间设计","es":"Ver diseño de espacios","pt":"Ver design de espaços"},
+ "k139":{"en":"Space design","ja":"空間デザイン","vi":"Thiết kế không gian","zh":"空间设计","es":"Diseño de espacios","pt":"Design de espaços"},
+ "k140":{"en":"<span class=\"tag\">CAD · floor plan</span><span class=\"badge badge-dev\">Drawing</span>","ja":"<span class=\"tag\">CAD · 間取り</span><span class=\"badge badge-dev\">図面</span>","vi":"<span class=\"tag\">CAD · mặt bằng</span><span class=\"badge badge-dev\">Bản vẽ</span>","zh":"<span class=\"tag\">CAD · 平面布局</span><span class=\"badge badge-dev\">图纸</span>","es":"<span class=\"tag\">CAD · planta</span><span class=\"badge badge-dev\">Plano</span>","pt":"<span class=\"tag\">CAD · planta</span><span class=\"badge badge-dev\">Desenho</span>"},
+ "k141":{"en":"<span class=\"tag\">Interior · kitchen</span><span class=\"badge\">Completed</span>","ja":"<span class=\"tag\">内装 · キッチン</span><span class=\"badge\">施工完了</span>","vi":"<span class=\"tag\">Nội thất · bếp</span><span class=\"badge\">Đã hoàn thiện</span>","zh":"<span class=\"tag\">装修 · 厨房</span><span class=\"badge\">已完工</span>","es":"<span class=\"tag\">Interior · cocina</span><span class=\"badge\">Terminado</span>","pt":"<span class=\"tag\">Interior · cozinha</span><span class=\"badge\">Concluído</span>"}
 };
 Object.keys(NX).forEach(function(key){var bag=NX[key];Object.keys(bag).forEach(function(l){if(D.T[l])D.T[l][key]=bag[l];});});
 var KEY='radarcat-lang',cur='ko';
