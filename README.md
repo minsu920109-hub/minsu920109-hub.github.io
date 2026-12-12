@@ -5,7 +5,8 @@
 
 ## 파일
 
-- `index.html` — 스튜디오 홈 (게임 쇼케이스 · 무료 AI 프롬프트 · 채널)
+- `index.html` — 스튜디오 홈 (소개·보유 자격 · 게임 쇼케이스와 레트로 아케이드 · 무료 AI 프롬프트 · 크몽 AI 외주 안내 · 채널)
+- `assets/covers/` — 게임 커버 이미지 (아케이드 4종 타이틀 화면 포함)
 - `comment-bot.html` — RadarCat 댓글 봇 앱 소개 (Google OAuth 앱 `radarcat-comment-bot`의 애플리케이션 홈페이지)
 - `privacy.html` — 개인정보처리방침
 - `terms.html` — 서비스 약관

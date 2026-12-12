@@ -5,10 +5,10 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>RadarCat · 레이더캣 — 1인 인디게임 스튜디오 김민수</title>
-<meta content="레이더캣(RadarCat)은 김민수 1인 인디게임 스튜디오입니다. 수능 감독관 추리 게임 제7시험장, 고양이 머지 퍼즐, 냥글라스를 웹에서 바로 플레이할 수 있고, 실전 AI 프롬프트 4종을 Ko-fi에 무료로 공개합니다." name="description"/>
+<meta content="레이더캣(RadarCat)은 김민수 1인 인디게임 스튜디오입니다. 제7시험장·냥글라스·레트로 아케이드까지 웹게임 9종을 설치 없이 바로 플레이할 수 있고, 회계·세무·IT 자격을 바탕으로 AI 업무 자동화 외주도 합니다." name="description"/>
 <meta content="#0a0c14" name="theme-color"/>
 <meta content="RadarCat · 레이더캣 — 1인 인디게임 스튜디오" property="og:title"/>
-<meta content="수능 감독관 추리 게임 제7시험장, 고양이 머지 퍼즐, 냥글라스. 설치 없이 웹에서 바로 플레이하는 작은 인디게임 스튜디오." property="og:description"/>
+<meta content="제7시험장·냥글라스·레트로 아케이드까지 웹게임 9종을 설치 없이 바로 플레이. 수능 감독관 추리부터 고양이 수집까지, 작은 인디게임 스튜디오." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="ko_KR" property="og:locale"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0c14'/%3E%3Cpath d='M30 44 L26 24 L44 32 Z M70 44 L74 24 L56 32 Z' fill='%234deec0'/%3E%3Cellipse cx='50' cy='56' rx='25' ry='23' fill='%234deec0'/%3E%3Cellipse cx='42' cy='54' rx='4' ry='7' fill='%230a0c14'/%3E%3Cellipse cx='58' cy='54' rx='4' ry='7' fill='%230a0c14'/%3E%3C/svg%3E" rel="icon"/>
@@ -215,6 +215,132 @@
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none!important;transition:none!important}
   }
+
+  /* ══ 2026-12 업그레이드: 소개·자격 · AI 외주 · 아케이드 · 필터 ══ */
+  .scroll-bar{position:fixed;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#4deec0,#9df7dd 52%,#ffb45f);transform:scaleX(0);transform-origin:0 50%;z-index:70;pointer-events:none;transition:transform .1s linear}
+
+  /* 모바일 메뉴 */
+  .menu-btn{display:none;align-items:center;justify-content:center;width:40px;height:40px;flex:0 0 auto;padding:0;margin-left:10px;border-radius:11px;border:1px solid var(--line-2);background:rgba(255,255,255,.04);color:#dfe6f5;cursor:pointer}
+  .menu-btn:hover{background:rgba(77,238,192,.1);border-color:rgba(77,238,192,.5);color:#fff}
+  .menu-bars{display:grid;gap:4px;width:18px}
+  .menu-bars i{display:block;height:2px;border-radius:2px;background:currentColor;transition:transform .2s ease,opacity .2s ease}
+  .menu-btn[aria-expanded="true"] .menu-bars i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] .menu-bars i:nth-child(2){opacity:0}
+  .menu-btn[aria-expanded="true"] .menu-bars i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  .nav-sheet{position:absolute;left:0;right:0;top:100%;padding:8px 18px 18px;background:#0a0c16;border-bottom:1px solid var(--line-2);box-shadow:0 26px 54px rgba(0,0,0,.55)}
+  .nav-sheet[hidden]{display:none}
+  .nav-sheet a{display:flex;align-items:center;justify-content:space-between;padding:13px 4px;font-size:1rem;font-weight:700;color:#dbe3f2;text-decoration:none;border-bottom:1px solid rgba(140,170,220,.1)}
+  .nav-sheet a:last-of-type{border-bottom:0}
+  .nav-sheet a:hover{color:#fff}
+  .sheet-cta{width:100%;margin-top:12px}
+
+  /* 소개 · 자격 */
+  .about-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:stretch}
+  .panel{position:relative;display:flex;flex-direction:column;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.016));padding:26px}
+  .profile-top{display:flex;align-items:center;gap:14px;margin:0 0 16px}
+  .avatar{width:56px;height:56px;flex:0 0 auto;border-radius:16px;display:grid;place-items:center;border:1px solid var(--line-2);background:radial-gradient(circle at 50% 38%,rgba(96,62,190,.55),rgba(14,12,26,.92) 78%)}
+  .avatar svg{width:34px;height:34px}
+  .profile-id b{display:block;font-size:1.12rem;letter-spacing:-.02em}
+  .profile-id span{display:block;font-size:.8rem;font-weight:700;letter-spacing:.03em;color:var(--mint)}
+  .profile-note{margin:0 0 18px;font-size:.95rem;color:#bcc5d9}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+  .chips li{font-size:.82rem;font-weight:700;color:#d7def0;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:999px;padding:6px 12px;transition:transform .16s ease,border-color .16s ease,background .16s ease}
+  .chips li:hover{transform:translateY(-1px);border-color:rgba(77,238,192,.5);background:rgba(77,238,192,.08)}
+  .cred-h{display:flex;align-items:baseline;gap:10px;margin:0 0 16px;font-size:1.02rem;letter-spacing:-.01em}
+  .cred-h span{font-size:.74rem;font-weight:800;letter-spacing:.06em;color:#ffcf9c;border:1px solid rgba(255,180,95,.4);background:rgba(255,180,95,.1);border-radius:999px;padding:2px 9px}
+  .creds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(208px,1fr));grid-auto-rows:1fr;gap:10px;flex:1}
+  .cred{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:15px;border:1px solid var(--line);background:rgba(8,10,18,.5);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease}
+  .cred:hover{transform:translateY(-2px);border-color:rgba(77,238,192,.45);background:rgba(77,238,192,.06);box-shadow:0 14px 30px rgba(0,0,0,.3)}
+  .seal{width:46px;height:46px;flex:0 0 auto;border-radius:13px;display:grid;place-items:center;text-align:center;line-height:1.1;font-weight:800;letter-spacing:-.02em;color:#08120f;background:linear-gradient(160deg,#9df7dd,#35d0a8 72%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+  .seal small{display:block;font-size:.54rem;opacity:.72}
+  .seal b{display:block;font-size:.76rem}
+  .cred-txt b{display:block;font-size:.95rem;letter-spacing:-.01em}
+  .cred-txt span{display:block;font-size:.75rem;color:var(--muted)}
+  .cred-note{margin:14px 0 0;font-size:.78rem;line-height:1.7;color:#8791a8}
+  .now{margin:18px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
+  .now-k{display:inline-block;margin-bottom:8px;font-size:.68rem;font-weight:800;letter-spacing:.16em;color:var(--amber)}
+  .now ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.84rem;color:#b6c0d5}
+  .now li{position:relative;padding-left:13px}
+  .now li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--mint);opacity:.8}
+  .profile-links{display:flex;flex-wrap:wrap;gap:9px;margin:auto 0 0;padding-top:16px}
+
+  /* AI 외주 */
+  .svcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .svc{position:relative;display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.014));overflow:hidden;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+  .svc::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#4deec0,#9df7dd 48%,#ffb45f);opacity:.6}
+  .svc:hover{transform:translateY(-3px);border-color:var(--line-2);box-shadow:0 22px 44px rgba(0,0,0,.34)}
+  .svc-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .svc-price{font-size:.9rem;font-weight:800;color:#ffd6a8;white-space:nowrap}
+  .svc h3{margin:0;font-size:1.06rem;line-height:1.45;letter-spacing:-.025em}
+  .svc h3 small{display:block;margin-top:4px;font-size:.74rem;font-weight:700;letter-spacing:.02em;color:var(--muted)}
+  .svc p{margin:0;font-size:.92rem;color:#b7c0d6}
+  .svc ul{margin:0;padding:0;list-style:none;display:grid;gap:5px;font-size:.83rem;color:var(--muted)}
+  .svc ul li{position:relative;padding-left:13px}
+  .svc ul li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--amber);opacity:.85}
+  .svc .btn{margin-top:auto;align-self:flex-start}
+  .svc-note{margin:18px 0 0;font-size:.82rem;color:#8d97ae}
+  .svc-note a{font-weight:700}
+
+  /* 게임 필터 */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+  .chip-filter{font:inherit;font-size:.86rem;font-weight:800;letter-spacing:-.01em;color:#c2cade;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer;transition:transform .16s ease,color .16s ease,background .16s ease,border-color .16s ease}
+  .chip-filter:hover{color:#fff;border-color:var(--line-2);transform:translateY(-1px)}
+  .chip-filter .n{margin-left:6px;font-size:.72rem;color:var(--muted)}
+  .chip-filter.is-on{color:#04140f;background:linear-gradient(180deg,#63f7cd,#31d0a6);border-color:transparent;box-shadow:0 8px 22px rgba(56,220,180,.22)}
+  .chip-filter.is-on .n{color:rgba(4,20,15,.72)}
+  [data-cat][hidden]{display:none!important}
+
+  /* 레트로 아케이드 */
+  .arcade-block{margin-top:34px}
+  .sub-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 16px}
+  .sub-head h3{margin:0;font-size:1.1rem;letter-spacing:-.02em}
+  .sub-head .year-line{font-size:.72rem;font-weight:800;letter-spacing:.1em;color:#ffcf9c;border:1px solid rgba(255,180,95,.35);background:rgba(255,180,95,.1);border-radius:999px;padding:3px 10px}
+  .sub-head p{margin:0;flex:1 1 300px;font-size:.87rem;color:var(--muted)}
+  .arcades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .arcade{display:flex;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03);overflow:hidden;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+  .arcade:hover{transform:translateY(-2px);border-color:rgba(77,238,192,.42);box-shadow:0 18px 38px rgba(0,0,0,.34)}
+  .cab{position:relative;flex:0 0 96px;background:#07080f;overflow:hidden}
+  .cab img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%;image-rendering:pixelated;transition:transform .3s ease}
+  .arcade:hover .cab img{transform:scale(1.05)}
+  .cab::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;background:repeating-linear-gradient(180deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
+  .arcade-body{display:flex;flex-direction:column;gap:5px;padding:15px 16px;min-width:0}
+  .arcade-body .year{font-size:.69rem;font-weight:800;letter-spacing:.12em;color:var(--mint)}
+  .arcade-body h4{margin:0;font-size:1rem;line-height:1.35;letter-spacing:-.02em}
+  .arcade-body p{margin:0;font-size:.82rem;line-height:1.55;color:#aeb8cd}
+  .arcade-body a{margin-top:auto;padding-top:7px;font-size:.84rem;font-weight:800;color:#8ef0d4;text-decoration:none}
+  .arcade-body a:hover{color:#c9ffee}
+  .arcade-body a span{display:inline-block;transition:transform .16s ease}
+  .arcade:hover .arcade-body a span{transform:translateX(3px)}
+
+  /* 스크롤 등장 */
+  html.has-reveal .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1)}
+  html.has-reveal .reveal.in{opacity:1;transform:none}
+  .site-nav a[aria-current="true"]{color:#fff;border-color:var(--mint)}
+
+  @media (max-width:1024px){
+    .site-nav{display:none}
+    .menu-btn{display:inline-flex}
+  }
+  @media (min-width:981px){
+    .games .game:last-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,1fr);align-items:stretch}
+    .games .game:last-child .thumb{aspect-ratio:auto;min-height:250px;border-bottom:0;border-right:1px solid var(--line)}
+  }
+  @media (max-width:980px){
+    .about-grid{grid-template-columns:1fr}
+    .svcs{grid-template-columns:1fr}
+    .arcades{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .head-cta{display:none}
+    .panel,.svc{padding:20px}
+    .creds{grid-template-columns:1fr}
+    .cab{flex-basis:86px}
+    .filters{gap:6px}
+    .chip-filter{font-size:.8rem;padding:7px 12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html.has-reveal .reveal{opacity:1!important;transform:none!important}
+  }
 </style>
 <style>
 .lang-pick select{background:#141329;color:#eef1f8;border:1px solid rgba(140,170,220,.30);border-radius:10px;padding:6px 8px;font:inherit;font-size:.86rem}
@@ -234,7 +360,7 @@ html[lang="ja"] main *,html[lang="zh-Hans"] main *{overflow-wrap:anywhere}
 <meta property="og:image:alt" content="RadarCat 레이더캣 - 작은 고양이 게임을 혼자 만들어 바로 공개합니다"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="RadarCat · 레이더캣 — 1인 인디게임 스튜디오"/>
-<meta name="twitter:description" content="수능 감독관 추리 게임 제7시험장, 고양이 머지 퍼즐, 냥글라스. 설치 없이 웹에서 바로 플레이."/>
+<meta name="twitter:description" content="제7시험장·냥글라스·레트로 아케이드까지 웹게임 9종을 설치 없이 바로 플레이. 회계·세무·IT 자격 기반 AI 업무 자동화 외주도 합니다."/>
 <meta name="twitter:image" content="https://minsu920109-hub.github.io/assets/og-image.jpg"/>
 <link rel="canonical" href="https://minsu920109-hub.github.io/"/>
 <meta name="theme-color" content="#0a0c14"/>
@@ -260,6 +386,22 @@ html[lang="ja"] main *,html[lang="zh-Hans"] main *{overflow-wrap:anywhere}
         "https://github.com/minsu920109-hub",
         "https://radarcat.tistory.com/",
         "https://ko-fi.com/radarcat"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://minsu920109-hub.github.io/#person",
+      "name": "김민수",
+      "alternateName": "RadarCat",
+      "jobTitle": "1인 인디게임 개발자 · AI 업무 자동화",
+      "url": "https://minsu920109-hub.github.io/",
+      "worksFor": { "@id": "https://minsu920109-hub.github.io/#org" },
+      "knowsAbout": ["인디게임 개발", "픽셀아트", "AI 프롬프트 엔지니어링", "업무 자동화", "세무·회계 실무"],
+      "hasCredential": [
+        { "@type": "EducationalOccupationalCredential", "credentialCategory": "certification", "name": "전산세무 1급", "recognizedBy": { "@type": "Organization", "name": "한국세무사회" } },
+        { "@type": "EducationalOccupationalCredential", "credentialCategory": "certification", "name": "전산세무 2급", "recognizedBy": { "@type": "Organization", "name": "한국세무사회" } },
+        { "@type": "EducationalOccupationalCredential", "credentialCategory": "certification", "name": "전산회계 1급", "recognizedBy": { "@type": "Organization", "name": "한국세무사회" } },
+        { "@type": "EducationalOccupationalCredential", "credentialCategory": "certification", "name": "정보기기운용기능사", "recognizedBy": { "@type": "Organization", "name": "한국산업인력공단" } }
       ]
     },
     {
@@ -320,6 +462,30 @@ html[lang="ja"] main *,html[lang="zh-Hans"] main *{overflow-wrap:anywhere}
       "operatingSystem": "Web",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
       "publisher": { "@id": "https://minsu920109-hub.github.io/#org" }
+    },
+    {
+      "@type": "Service",
+      "name": "회의와 보고서 정리 AI 프롬프트 5종",
+      "serviceType": "AI 프롬프트 자료",
+      "provider": { "@id": "https://minsu920109-hub.github.io/#person" },
+      "url": "https://kmong.com/gig/887255",
+      "offers": { "@type": "Offer", "price": "9000", "priceCurrency": "KRW", "url": "https://kmong.com/gig/887255" }
+    },
+    {
+      "@type": "Service",
+      "name": "업무용 AI 비서 구축 및 반복 업무 자동화",
+      "serviceType": "AI 업무 자동화 구축",
+      "provider": { "@id": "https://minsu920109-hub.github.io/#person" },
+      "url": "https://kmong.com/gig/887341",
+      "offers": { "@type": "Offer", "price": "99000", "priceCurrency": "KRW", "url": "https://kmong.com/gig/887341" }
+    },
+    {
+      "@type": "Service",
+      "name": "AI 수익화 스킬팩 계정부터 첫 발행까지",
+      "serviceType": "AI 프롬프트 자료",
+      "provider": { "@id": "https://minsu920109-hub.github.io/#person" },
+      "url": "https://kmong.com/gig/890320",
+      "offers": { "@type": "Offer", "price": "19000", "priceCurrency": "KRW", "url": "https://kmong.com/gig/890320" }
     }
   ]
 }
@@ -327,6 +493,7 @@ html[lang="ja"] main *,html[lang="zh-Hans"] main *{overflow-wrap:anywhere}
 </head>
 <body>
 <a class="skip" data-i18n="k01" href="#main">본문으로 건너뛰기</a>
+<div aria-hidden="true" class="scroll-bar" id="scrollBar"></div>
 <header class="site-head">
 <div class="head-in">
 <a aria-label="레이더캣 홈" class="brand" data-i18n-aria="레이더캣 홈" href="index.html">
@@ -342,13 +509,28 @@ html[lang="ja"] main *,html[lang="zh-Hans"] main *{overflow-wrap:anywhere}
 <span class="brand-txt" data-i18n="k02"><b>RadarCat</b><span>레이더캣</span></span>
 </a>
 <nav aria-label="주요 메뉴" class="site-nav" data-i18n-aria="주요 메뉴">
+<a data-i18n="k91" href="#about">소개·자격</a>
 <a data-i18n="k03" href="#games">게임</a>
 <a data-i18n="k04" href="#prompts">무료 프롬프트</a>
+<a data-i18n="k92" href="#services">AI 외주</a>
 <a data-i18n="k05" href="#channels">채널</a>
 <a data-i18n="k67" href="#support">후원</a>
 <a data-i18n="k06" href="comment-bot.html">댓글 봇</a>
 </nav>
 <div class="lang-pick"><label class="sr-only" for="lang-sel">Language</label><select aria-label="Language" id="lang-sel"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="vi">Tiếng Việt</option><option value="zh">简体中文</option><option value="es">Español</option><option value="pt">Português</option></select></div><a class="btn btn-primary btn-sm head-cta" data-i18n="k07" href="https://minsu920109-hub.github.io/exam-hall/" rel="noopener" target="_blank">🎮 제7시험장</a>
+<button aria-controls="navSheet" aria-expanded="false" aria-label="메뉴 열기" class="menu-btn" data-i18n-aria="메뉴 열기" id="menuBtn" type="button"><span aria-hidden="true" class="menu-bars"><i></i><i></i><i></i></span></button>
+</div>
+<div class="nav-sheet" hidden="" id="navSheet">
+<nav aria-label="모바일 메뉴" data-i18n-aria="모바일 메뉴">
+<a data-i18n="k91" href="#about">소개·자격</a>
+<a data-i18n="k03" href="#games">게임</a>
+<a data-i18n="k04" href="#prompts">무료 프롬프트</a>
+<a data-i18n="k92" href="#services">AI 외주</a>
+<a data-i18n="k05" href="#channels">채널</a>
+<a data-i18n="k67" href="#support">후원</a>
+<a data-i18n="k06" href="comment-bot.html">댓글 봇</a>
+</nav>
+<a class="btn btn-primary sheet-cta" data-i18n="k07" href="https://minsu920109-hub.github.io/exam-hall/" rel="noopener" target="_blank">🎮 제7시험장</a>
 </div>
 </header>
 <main id="main">
@@ -435,17 +617,58 @@ html[lang="ja"] main *,html[lang="zh-Hans"] main *{overflow-wrap:anywhere}
 </div>
 </section>
 <ul aria-label="레이더캣 숫자로 보기" class="stats" data-i18n-aria="레이더캣 숫자로 보기">
-<li class="stat" data-i18n="k18"><b><i>5</i>종</b><span>웹에서 바로 하는 게임</span></li>
-<li class="stat" data-i18n="k19"><b><i>10</i>종</b><span>머지 퍼즐 고양이 도감</span></li>
-<li class="stat" data-i18n="k20"><b><i>4</i>종</b><span>무료 실전 AI 프롬프트</span></li>
+<li class="stat" data-i18n="k93"><b><i>9</i>종</b><span>웹에서 바로 하는 게임</span></li>
+<li class="stat" data-i18n="k94"><b><i>4</i>종</b><span>보유 실무 자격</span></li>
+<li class="stat" data-i18n="k95"><b><i>3</i>종</b><span>크몽 AI·자동화 상품</span></li>
 <li class="stat" data-i18n="k21"><b>1<i>인</i></b><span>기획부터 배포까지</span></li>
 </ul>
+<section class="section" id="about">
+<span class="kicker">CREATOR · CREDENTIALS</span>
+<h2 data-i18n="k96">게임을 만들고,<br/>반복 업무를 줄입니다</h2>
+<p class="sec-lead" data-i18n="k97">레이더캣은 김민수 1인 스튜디오입니다. 기획·코드·픽셀아트·사운드까지 직접 만들고, 회계·세무와 IT 운영 자격으로 실무를 같이 봅니다. 게임과 AI 업무 자동화를 같은 손으로 만드는 이유입니다.</p>
+<div class="about-grid">
+<div class="panel reveal">
+<div class="profile-top">
+<span aria-hidden="true" class="avatar"><svg viewbox="0 0 100 100"><path d="M31 45 L27 22 L46 31 Z M69 45 L73 22 L54 31 Z" fill="#4deec0" opacity=".55"></path><ellipse cx="50" cy="56" fill="#171331" rx="26" ry="24" stroke="#4deec0" stroke-width="2.6"></ellipse><ellipse cx="41" cy="54" fill="#4deec0" rx="4.6" ry="7.4"></ellipse><ellipse cx="59" cy="54" fill="#4deec0" rx="4.6" ry="7.4"></ellipse><ellipse cx="41" cy="55" fill="#0a0c14" rx="1.9" ry="4.6"></ellipse><ellipse cx="59" cy="55" fill="#0a0c14" rx="1.9" ry="4.6"></ellipse><path d="M47 66 L53 66 L50 70 Z" fill="#ffb45f"></path></svg></span>
+<span class="profile-id"><b>김민수 · RadarCat</b><span data-i18n="k98">1인 개발 · AI 자동화</span></span>
+</div>
+<p class="profile-note" data-i18n="k99">게임은 웹에서 설치 없이, 자동화는 의뢰인 환경 그대로. 두 가지 모두 직접 써 보고 남기는 방식으로 만듭니다.</p>
+<ul class="chips" data-i18n="k100"><li>게임 기획·개발</li><li>픽셀아트·UI</li><li>AI 프롬프트 설계</li><li>업무 자동화 · 파이썬·시트</li><li>세무·회계 실무</li><li>디자인·영상 편집</li></ul>
+<div class="now">
+<span class="now-k" data-i18n="k124">지금</span>
+<ul data-i18n="k125"><li>제7시험장 Google Play 출시 준비</li><li>크몽 AI·자동화 상품 3종 운영</li><li>레트로 아케이드 라인 계속 다듬는 중</li></ul>
+</div>
+<div class="profile-links">
+<a class="btn btn-ghost btn-sm" data-i18n="k126" href="#games">게임 둘러보기</a>
+<a class="btn btn-ghost btn-sm" data-i18n="k127" href="#services">AI 외주 보기</a>
+</div>
+</div>
+<div class="panel reveal">
+<h3 class="cred-h" data-i18n="k101">보유 자격 <span>4종</span></h3>
+<ul class="creds">
+<li class="cred"><span class="seal" aria-hidden="true"><small>세무</small><b>1급</b></span><span class="cred-txt"><b>전산세무 1급</b><span>한국세무사회</span></span></li>
+<li class="cred"><span class="seal" aria-hidden="true"><small>세무</small><b>2급</b></span><span class="cred-txt"><b>전산세무 2급</b><span>한국세무사회</span></span></li>
+<li class="cred"><span class="seal" aria-hidden="true"><small>회계</small><b>1급</b></span><span class="cred-txt"><b>전산회계 1급</b><span>한국세무사회</span></span></li>
+<li class="cred"><span class="seal" aria-hidden="true"><small>정보기기</small><b>기능사</b></span><span class="cred-txt"><b>정보기기운용기능사</b><span>한국산업인력공단</span></span></li>
+</ul>
+<p class="cred-note" data-i18n="k102">자격명과 발급기관만 공개합니다. 취득 연도·자격번호·개인정보는 올리지 않습니다.</p>
+</div>
+</div>
+</section>
 <section class="section" id="games">
 <span class="kicker">GAMES</span>
 <h2 data-i18n="k22">설치 없이, 지금 바로 하는 게임</h2>
 <p class="sec-lead" data-i18n="k23">모두 웹으로 공개되어 있어 링크만 누르면 플레이할 수 있습니다. 모바일에서는 홈 화면에 추가해 앱처럼 쓸 수 있는 게임도 있습니다.</p>
+<div aria-label="게임 종류로 걸러 보기" class="filters" data-i18n-aria="게임 종류로 걸러 보기" role="group">
+<button aria-pressed="true" class="chip-filter is-on" data-filter="all" type="button"><span data-i18n="k103">전체</span><span class="n">9</span></button>
+<button aria-pressed="false" class="chip-filter" data-filter="mystery" type="button"><span data-i18n="k104">추리</span></button>
+<button aria-pressed="false" class="chip-filter" data-filter="puzzle" type="button"><span data-i18n="k105">퍼즐</span></button>
+<button aria-pressed="false" class="chip-filter" data-filter="sim" type="button"><span data-i18n="k106">시뮬레이션</span></button>
+<button aria-pressed="false" class="chip-filter" data-filter="collect" type="button"><span data-i18n="k107">수집·전투</span></button>
+<button aria-pressed="false" class="chip-filter" data-filter="arcade" type="button"><span data-i18n="k108">아케이드</span></button>
+</div>
 <div class="games">
-<article class="game">
+<article class="game" data-cat="mystery">
 <div class="thumb t-exam">
 <img alt="제7시험장: 신호를 찾아라 픽셀아트 커버" class="cover-img" loading="lazy" src="assets/covers/exam-hall-7.webp"/>
 </div>
@@ -463,7 +686,7 @@ html[lang="ja"] main *,html[lang="zh-Hans"] main *{overflow-wrap:anywhere}
 </div>
 </div>
 </article>
-<article class="game">
+<article class="game" data-cat="sim">
 <div class="thumb t-mart">
 <img alt="냥이 편의점 야간알바 1997 픽셀아트 커버" class="cover-img fit-contain" loading="lazy" src="assets/covers/neko-mart-1997.webp"/>
 </div>
@@ -482,7 +705,7 @@ html[lang="ja"] main *,html[lang="zh-Hans"] main *{overflow-wrap:anywhere}
 </div>
 </div>
 </article>
-<article class="game">
+<article class="game" data-cat="puzzle">
 <div class="thumb t-merge">
 <img alt="고양이 머지 퍼즐 v2 픽셀아트 커버" class="cover-img" loading="lazy" src="assets/covers/nyang-merge.webp"/>
 </div>
@@ -501,7 +724,7 @@ html[lang="ja"] main *,html[lang="zh-Hans"] main *{overflow-wrap:anywhere}
 </div>
 </div>
 </article>
-<article class="game">
+<article class="game" data-cat="collect">
 <div class="thumb t-nyang">
 <img alt="냥글라스 픽셀아트 커버" class="cover-img" loading="lazy" src="assets/covers/nyangglass.webp"/>
 </div>
@@ -520,7 +743,7 @@ html[lang="ja"] main *,html[lang="zh-Hans"] main *{overflow-wrap:anywhere}
 </div>
 </div>
 </article>
-<article class="game">
+<article class="game" data-cat="mystery">
 <div aria-hidden="true" class="thumb t-contract">
 <svg fill="none" viewbox="0 0 240 150">
 <rect fill="#f8f4e9" height="118" rx="8" transform="rotate(3 108 77)" width="104" x="56" y="18"></rect>
@@ -550,6 +773,51 @@ html[lang="ja"] main *,html[lang="zh-Hans"] main *{overflow-wrap:anywhere}
 </div>
 </div>
 </article>
+</div>
+<div class="arcade-block" data-group="arcade">
+<div class="sub-head">
+<h3 data-i18n="k109">레트로 아케이드 라인</h3>
+<span class="year-line">1994 – 2001</span>
+<p data-i18n="k110">1994년 오락실부터 2001년 피처폰까지, 그 시절 화면을 그대로 흉내 낸 짧은 게임 4종. 모두 설치 없이 웹에서 실행됩니다.</p>
+</div>
+<div class="arcades">
+<article class="arcade" data-cat="arcade">
+<div class="cab"><img alt="네코 브레이커 1994 타이틀 화면" loading="lazy" src="assets/covers/arcade-neko-breaker-1994.webp"/></div>
+<div class="arcade-body">
+<span class="year">1994</span>
+<h4>네코 브레이커 <small>Neko Breaker</small></h4>
+<p data-i18n="k111">고양이 패들 벽돌깨기. 멀티볼·레이저 아이템과 보스 벽돌이 나옵니다.</p>
+<a href="neko-breaker-1994/" rel="noopener" target="_blank"><span data-i18n="k115">플레이</span> <span aria-hidden="true">→</span></a>
+</div>
+</article>
+<article class="arcade" data-cat="arcade">
+<div class="cab"><img alt="붕어빵 1995 타이틀 화면" loading="lazy" src="assets/covers/arcade-bungeoppang-1995.webp"/></div>
+<div class="arcade-body">
+<span class="year">1995</span>
+<h4>붕어빵 1995 <small>Bungeoppang</small></h4>
+<p data-i18n="k112">골목 포장마차 붕어빵 타이쿤. 반죽 붓고 앙금 넣고, 때맞춰 뒤집어 주문을 받습니다.</p>
+<a href="bungeoppang-1995/" rel="noopener" target="_blank"><span data-i18n="k115">플레이</span> <span aria-hidden="true">→</span></a>
+</div>
+</article>
+<article class="arcade" data-cat="arcade">
+<div class="cab"><img alt="문방구 오락기 1998 타이틀 화면" loading="lazy" src="assets/covers/arcade-arcade-1998.webp"/></div>
+<div class="arcade-body">
+<span class="year">1998</span>
+<h4>문방구 오락기 <small>Arcade 1998</small></h4>
+<p data-i18n="k113">100원 오락기 3종. 가위바위보 룰렛, 캡슐 뽑기 도감, 타이밍 캐치.</p>
+<a href="arcade-1998/" rel="noopener" target="_blank"><span data-i18n="k115">플레이</span> <span aria-hidden="true">→</span></a>
+</div>
+</article>
+<article class="arcade" data-cat="arcade">
+<div class="cab"><img alt="던전 2001 타이틀 화면" loading="lazy" src="assets/covers/arcade-mobile-rpg-2001.webp"/></div>
+<div class="arcade-body">
+<span class="year">2001</span>
+<h4>던전 2001 <small>Dungeon 2001</small></h4>
+<p data-i18n="k114">피처폰 한 손 미니 RPG. 자동 공격으로 달리고 스킬·포션 타이밍으로 보스를 잡습니다.</p>
+<a href="mobile-rpg-2001/" rel="noopener" target="_blank"><span data-i18n="k115">플레이</span> <span aria-hidden="true">→</span></a>
+</div>
+</article>
+</div>
 </div>
 </section>
 <section class="section" id="prompts">
@@ -584,6 +852,44 @@ html[lang="ja"] main *,html[lang="zh-Hans"] main *{overflow-wrap:anywhere}
 </div>
 </div>
 </div>
+</section>
+<section class="section" id="services">
+<span class="kicker">KMONG · AI AUTOMATION</span>
+<h2 data-i18n="k116">반복 업무를 줄이는<br/>AI 외주도 합니다</h2>
+<p class="sec-lead" data-i18n="k117">회의·보고서 정리 자료부터 실제로 돌아가는 자동화까지, 크몽에서 세 가지로 받고 있습니다. 주문 전에 메시지로 상담하고 가능 여부와 작업일을 먼저 정합니다.</p>
+<div class="svcs">
+<article class="svc reveal">
+<div class="svc-top"><span class="tag">자료 · 템플릿</span><span class="svc-price">9,000원~</span></div>
+<h3>회의와 보고서 정리 AI 프롬프트 5종<small>Meeting &amp; report prompts</small></h3>
+<p data-i18n="k118">긴 글 요약, 답장 초안, 선택지 비교, 회의 후속 정리, 주간보고 준비를 복사해서 바로 쓰는 프롬프트 5종. 설치도 계정 연결도 필요 없습니다.</p>
+<ul>
+<li>프롬프트 5종 + 사용법</li>
+<li>패키지 9,000 · 19,000 · 29,000원</li>
+</ul>
+<a class="btn btn-ghost btn-sm" data-i18n="k121" href="https://kmong.com/gig/887255" rel="noopener" target="_blank">크몽에서 보기</a>
+</article>
+<article class="svc reveal">
+<div class="svc-top"><span class="tag">IT · 자동화</span><span class="svc-price">99,000원~</span></div>
+<h3>업무용 AI 비서 구축 및 반복 업무 자동화<small>AI assistant &amp; workflow automation</small></h3>
+<p data-i18n="k119">텔레그램·구글 시트·바탕화면 아이콘 중 편한 방식으로 실제 돌아가는 자동화 1종을 만들고, 그림 설명서와 함께 인수인계합니다.</p>
+<ul>
+<li>자동화 1종 + 소스 코드·설명서</li>
+<li>작업 2일~ · 패키지 99,000 · 199,000 · 350,000원</li>
+</ul>
+<a class="btn btn-ghost btn-sm" data-i18n="k121" href="https://kmong.com/gig/887341" rel="noopener" target="_blank">크몽에서 보기</a>
+</article>
+<article class="svc reveal">
+<div class="svc-top"><span class="tag">자료 · 템플릿</span><span class="svc-price">19,000원~</span></div>
+<h3>AI 수익화 스킬팩 — 계정부터 첫 발행까지<small>AI monetization skill pack</small></h3>
+<p data-i18n="k120">부업 시작 순서를 문서 6개와 복붙 프롬프트 4종으로 정리했습니다. 수익을 약속하는 자료가 아니라 매일 같은 형식으로 점검하는 작업 매뉴얼입니다.</p>
+<ul>
+<li>문서 6개 + 프롬프트 4종</li>
+<li>패키지 19,000 · 39,000 · 79,000원</li>
+</ul>
+<a class="btn btn-ghost btn-sm" data-i18n="k121" href="https://kmong.com/gig/890320" rel="noopener" target="_blank">크몽에서 보기</a>
+</article>
+</div>
+<p class="svc-note"><span data-i18n="k122">가격과 패키지, 후기는 크몽 상품 페이지에서 확인할 수 있습니다. 상담은 크몽 메시지나 아래 이메일로 주세요.</span> <a href="https://kmong.com/@%EB%A0%88%EC%9D%B4%EB%8D%94%EC%BA%A3" rel="noopener" target="_blank"><span data-i18n="k123">크몽 프로필 · 레이더캣</span></a></p>
 </section>
 <section class="section" id="support">
 <div class="kofi">
@@ -648,6 +954,8 @@ html[lang="ja"] main *,html[lang="zh-Hans"] main *{overflow-wrap:anywhere}
 <div class="wrap">
 <ul class="f-links">
 <li><a data-i18n="k62" href="index.html">홈</a></li>
+<li><a data-i18n="k91" href="#about">소개·자격</a></li>
+<li><a data-i18n="k92" href="#services">AI 외주</a></li>
 <li><a data-i18n="k63" href="comment-bot.html">RadarCat 댓글 봇 (Comment Bot)</a></li>
 <li><a data-i18n="k64" href="privacy.html">개인정보처리방침</a></li>
 <li><a data-i18n="k65" href="terms.html">서비스 약관</a></li>
@@ -659,7 +967,71 @@ html[lang="ja"] main *,html[lang="zh-Hans"] main *{overflow-wrap:anywhere}
 </footer>
 <script>
 (function(){
-var D={"T": {"en": {"k01": "Skip to main content", "k02": "<b>RadarCat</b><span>레이더캣</span>", "k03": "Games", "k04": "Free prompts", "k05": "Channels", "k06": "Comment bot", "k07": "🎮 The Seventh Classroom", "k08": "<span aria-hidden=\"true\" class=\"dot\"></span>RADARCAT · SOLO INDIE GAME STUDIO", "k09": "Small cat games,<br>made alone,<br><em>released right away.</em>", "k10": "RadarCat is the one-person indie game studio of <b>Minsu Kim</b>. I make everything myself, from design and code to art and sound, and release the games so you can play them <b>on the web, no install</b>: the CSAT-proctor mystery game \"The Seventh Classroom\", a cat merge puzzle, and the collection game \"Nyangglass\". The practical prompts I use every day as an AI creator are free on Ko-fi too.", "k11": "<span aria-hidden=\"true\" class=\"ico\">🎮</span>Play The Seventh Classroom", "k12": "<span aria-hidden=\"true\" class=\"ico\">☕</span>Support on Ko-fi", "k13": "Free to play on the web", "k14": "Mobile and PC", "k15": "Google Play release in preparation", "k16": "10 cats in the album", "k17": "Solo dev · free on the web", "k18": "<b><i>4</i></b><span>games playable on the web</span>", "k19": "<b><i>10</i></b><span>cats in the merge puzzle album</span>", "k20": "<b><i>4</i></b><span>free practical AI prompts</span>", "k21": "<b>1<i> person</i></b><span>from planning to release</span>", "k22": "Games you can play right now, no install", "k23": "All of them are on the web, so one tap on the link starts the game. Some can be added to your phone's home screen and used like an app.", "k24": "<span class=\"tag\">CSAT proctor mystery</span><span class=\"badge\">Google Play coming</span>", "k25": "The Seventh Classroom: Find the Signal", "k26": "Play an exam proctor and find the signals of cheating with AI devices. Go through periods 1 to 3 and uncover the truth with 26 cases and 4 tools.", "k27": "3 periods · 26 cases", "k28": "4 tools", "k29": "PWA install supported", "k30": "Play now", "k31": "<span class=\"tag\">Casual puzzle</span><span class=\"badge\">Live on the web</span>", "k32": "Cat Merge Puzzle v2 <small>Nyang Watermelon Merge v2</small>", "k33": "A merge puzzle where you combine identical cats into bigger ones. Aim the angle by dragging, drop the cat, and it bounces off the walls before landing somewhere else. It also has an album, achievements and items.", "k34": "Angle aiming", "k35": "Wall bounces", "k36": "10 albums · 9 achievements", "k37": "3 items", "k38": "Play now", "k39": "<span class=\"tag\">Cat collection</span><span class=\"badge\">Live on the web</span>", "k40": "Nyangglass <small>NyangGlass</small>", "k41": "An indie game about collecting and raising cats. It is a solo project, polished by automated tests every night. News goes to YouTube and Instagram first.", "k42": "Collect · Album", "k43": "Improving with automated tests", "k44": "Play now", "k45": "<span class=\"tag\">3-minute mystery</span><span class=\"badge\">Live on the web</span>", "k46": "Contract Check Room: The Trap in the Fine Print", "k47": "A short mystery web game where you compare clauses of a fictional contract with verbal promises to find the trap. It is a 100% original game and not legal advice.", "k48": "3-minute play", "k49": "Clause cross-check mystery", "k50": "Play now", "k51": "KO-FI · FREE DOWNLOAD", "k52": "4 practical AI prompts<br>to cut daily worries", "k53": "These prompts are designed so the AI does not invent deadlines that do not exist or promises you never made. They are plain text files that need no account link and no install, and they are free on Ko-fi.", "k54": "<span aria-hidden=\"true\" class=\"ico\">☕</span>Get it free on Ko-fi", "k55": "You can also support with an amount of your choice. Support goes to the next game and server costs.", "k56": "<span class=\"n\">#01 Note cleanup</span> <b>Tidy notes without inventing deadlines or owners</b> <span>Splits the draft into confirmed items / to-dos / done / needs checking / suggested order.</span>", "k57": "<span class=\"n\">#02 Long chat or email</span> <b>Pull out the key points and to-dos in 10 seconds</b> <span>A one-sentence summary, up to 5 key points with evidence, and what is decided versus what to confirm.</span>", "k58": "<span class=\"n\">#03 Decline, ask, apologize</span> <b>2 to 4 sentence replies in your own tone</b> <span>It does not accept the other person's demands on its own and does not make up reasons to apologize.</span>", "k59": "<span class=\"n\">#04 Savings, subscriptions, contracts</span> <b>A comparison table with no missing terms</b> <span>Penalties, discount end dates and minimum terms, side by side for each option.</span>", "k60": "Channels & contact", "k61": "New game news and dev notes go to the channels below. For collaboration or questions, email me.", "k62": "Home", "k63": "RadarCat Comment Bot", "k64": "Privacy Policy", "k65": "Terms of Service", "k66": "© 2026 RadarCat (Minsu Kim)"}, "ja": {"k01": "本文へスキップ", "k02": "<b>RadarCat</b><span>レーダーキャット</span>", "k03": "ゲーム", "k04": "無料プロンプト", "k05": "チャンネル", "k06": "コメントボット", "k07": "🎮 第7試験場", "k08": "<span aria-hidden=\"true\" class=\"dot\"></span>RADARCAT · 1人インディーゲームスタジオ", "k09": "小さな猫のゲームを<br>ひとりで作って、<br><em>すぐ公開します。</em>", "k10": "RadarCat(レーダーキャット)は<b>キム・ミンス</b>の1人インディーゲームスタジオです。企画からコード、絵、音まで自分で作り、大学入試の試験監督ミステリー『第7試験場』、猫のマージパズル、コレクションゲーム『ニャングラス』を<b>インストール不要でWebから</b>遊べるように公開しています。AIクリエイターとして毎日使っている実用プロンプトもKo-fiで無料公開中です。", "k11": "<span aria-hidden=\"true\" class=\"ico\">🎮</span>第7試験場をすぐ遊ぶ", "k12": "<span aria-hidden=\"true\" class=\"ico\">☕</span>Ko-fiで応援する", "k13": "Webで無料プレイ", "k14": "モバイル・PC対応", "k15": "Google Play公開準備中", "k16": "猫図鑑10種", "k17": "1人開発 · Web無料", "k18": "<b><i>4</i>本</b><span>Webですぐ遊べるゲーム</span>", "k19": "<b><i>10</i>種</b><span>マージパズルの猫図鑑</span>", "k20": "<b><i>4</i>種</b><span>無料の実用AIプロンプト</span>", "k21": "<b>1<i>人</i></b><span>企画から公開まで</span>", "k22": "インストール不要、いますぐ遊べるゲーム", "k23": "すべてWebで公開しているので、リンクを押すだけで遊べます。モバイルではホーム画面に追加してアプリのように使えるゲームもあります。", "k24": "<span class=\"tag\">試験監督ミステリー</span><span class=\"badge\">Google Play準備中</span>", "k25": "第7試験場:信号を見つけろ", "k26": "試験監督になって、AI機器による不正の信号を見つけ出すミステリーゲーム。1〜3時限を進めながら、26の事件と4つの道具で真実を見極めます。", "k27": "3時限 · 26事件", "k28": "道具4種", "k29": "PWAインストール対応", "k30": "いますぐ遊ぶ", "k31": "<span class=\"tag\">カジュアルパズル</span><span class=\"badge\">Web公開</span>", "k32": "猫マージパズル v2 <small>ニャンスイカマージ v2</small>", "k33": "同じ猫を合わせて、より大きな猫を作るマージパズル。ドラッグで角度を狙って落とすと、壁に跳ね返って別の場所に落ちます。図鑑、実績、アイテムも付いています。", "k34": "角度ねらい", "k35": "壁バウンド", "k36": "図鑑10種 · 実績9種", "k37": "アイテム3種", "k38": "いますぐ遊ぶ", "k39": "<span class=\"tag\">猫コレクション</span><span class=\"badge\">Web公開</span>", "k40": "ニャングラス <small>NyangGlass</small>", "k41": "猫を集めて育てるコレクション型インディーゲーム。1人で開発中で、毎晩の自動テストで磨いています。最新情報はYouTubeとInstagramに先に投稿します。", "k42": "収集 · 図鑑", "k43": "自動テストで改善中", "k44": "いますぐ遊ぶ", "k45": "<span class=\"tag\">3分ミステリー</span><span class=\"badge\">Web公開</span>", "k46": "契約書判読室:小さな文字の罠", "k47": "架空の契約書の条項と口約束を照らし合わせて罠を見つける、短い推理Webゲーム。100%創作のゲームで、実際の法律相談ではありません。", "k48": "3分プレイ", "k49": "条項照合ミステリー", "k50": "いますぐ遊ぶ", "k51": "KO-FI · 無料配布", "k52": "日々の悩みを減らす<br>実用AIプロンプト4種", "k53": "AIが存在しない締め切りを作ったり、自分がしていない約束を作ったりしないように設計したプロンプトです。アカウント連携もインストールも不要なテキストファイルで、Ko-fiで無料配布しています。", "k54": "<span aria-hidden=\"true\" class=\"ico\">☕</span>Ko-fiで無料で受け取る", "k55": "お好きな金額での支援も受け付けています。支援金は次のゲーム開発とサーバー費用に使います。", "k56": "<span class=\"n\">#01 メモ整理</span> <b>メモにない締め切りや担当者を作らない整理</b> <span>確認済みの内容 / やること / 完了したこと / 要確認 / 提案する順番に下書きを分けます。</span>", "k57": "<span class=\"n\">#02 長文のチャット・メール</span> <b>10秒で要点とやることだけを抜き出す</b> <span>1文の要約、根拠付きの要点を最大5つ、決まったことと確認することを区別します。</span>", "k58": "<span class=\"n\">#03 断り・お願い・お詫びの返信</span> <b>自分の口調を保った2〜4文の返信</b> <span>相手の要求を勝手に受け入れず、ないお詫びの理由も作りません。</span>", "k59": "<span class=\"n\">#04 積立・サブスク・契約</span> <b>条件の抜けがない比較表</b> <span>違約金・割引終了日・最低維持期間まで、候補ごとに並べて整理します。</span>", "k60": "チャンネル & 連絡先", "k61": "新作ゲームの情報や開発記録は下のチャンネルに投稿します。協業・お問い合わせはメールでお願いします。", "k62": "ホーム", "k63": "RadarCat コメントボット (Comment Bot)", "k64": "プライバシーポリシー", "k65": "利用規約", "k66": "© 2026 RadarCat (キム・ミンス)"}, "vi": {"k01": "Chuyển đến nội dung chính", "k02": "<b>RadarCat</b><span>레이더캣</span>", "k03": "Trò chơi", "k04": "Prompt miễn phí", "k05": "Kênh", "k06": "Bot bình luận", "k07": "🎮 Phòng thi số 7", "k08": "<span aria-hidden=\"true\" class=\"dot\"></span>RADARCAT · STUDIO GAME INDIE MỘT NGƯỜI", "k09": "Làm game mèo nhỏ<br>một mình,<br><em>và phát hành ngay.</em>", "k10": "RadarCat là studio game indie một người của <b>Kim Minsu</b>. Mình tự làm tất cả, từ ý tưởng, mã nguồn, hình ảnh đến âm thanh, và phát hành để bạn chơi <b>ngay trên web, không cần cài đặt</b>: game trinh thám giám thị kỳ thi đại học \"Phòng thi số 7\", game xếp hình ghép mèo và game sưu tập \"Nyangglass\". Những prompt thực dụng mình dùng mỗi ngày với vai trò nhà sáng tạo AI cũng được đăng miễn phí trên Ko-fi.", "k11": "<span aria-hidden=\"true\" class=\"ico\">🎮</span>Chơi Phòng thi số 7 ngay", "k12": "<span aria-hidden=\"true\" class=\"ico\">☕</span>Ủng hộ trên Ko-fi", "k13": "Chơi miễn phí trên web", "k14": "Hỗ trợ di động và PC", "k15": "Đang chuẩn bị ra mắt trên Google Play", "k16": "10 chú mèo trong sổ sưu tập", "k17": "Làm một mình · miễn phí trên web", "k18": "<b><i>4</i></b><span>game chơi ngay trên web</span>", "k19": "<b><i>10</i></b><span>mèo trong sổ sưu tập game ghép</span>", "k20": "<b><i>4</i></b><span>prompt AI thực dụng miễn phí</span>", "k21": "<b>1<i> người</i></b><span>từ lên ý tưởng đến phát hành</span>", "k22": "Game chơi ngay, không cần cài đặt", "k23": "Tất cả đều có trên web nên chỉ cần bấm liên kết là chơi được. Một số game còn có thể thêm vào màn hình chính trên điện thoại để dùng như ứng dụng.", "k24": "<span class=\"tag\">Trinh thám giám thị thi</span><span class=\"badge\">Sắp lên Google Play</span>", "k25": "Phòng thi số 7: Tìm ra tín hiệu", "k26": "Vào vai giám thị phòng thi và tìm ra tín hiệu gian lận bằng thiết bị AI. Qua các tiết 1 đến 3, phân định sự thật với 26 vụ việc và 4 dụng cụ.", "k27": "3 tiết · 26 vụ việc", "k28": "4 dụng cụ", "k29": "Hỗ trợ cài đặt PWA", "k30": "Chơi ngay", "k31": "<span class=\"tag\">Giải đố thư giãn</span><span class=\"badge\">Đã có trên web</span>", "k32": "Game ghép mèo v2 <small>Mèo dưa hấu ghép v2</small>", "k33": "Game xếp hình ghép các chú mèo giống nhau thành chú mèo lớn hơn. Kéo để ngắm góc rồi thả, mèo sẽ nảy vào tường và rơi xuống chỗ khác. Có cả sổ sưu tập, thành tựu và vật phẩm.", "k34": "Ngắm góc", "k35": "Nảy tường", "k36": "10 mục sổ · 9 thành tựu", "k37": "3 vật phẩm", "k38": "Chơi ngay", "k39": "<span class=\"tag\">Sưu tập mèo</span><span class=\"badge\">Đã có trên web</span>", "k40": "Nyangglass <small>NyangGlass</small>", "k41": "Game indie sưu tập và nuôi mèo. Đang được làm bởi một người và được trau chuốt bằng kiểm thử tự động mỗi đêm. Tin mới sẽ đăng trên YouTube và Instagram trước.", "k42": "Sưu tập · Sổ mèo", "k43": "Đang cải thiện bằng kiểm thử tự động", "k44": "Chơi ngay", "k45": "<span class=\"tag\">Trinh thám 3 phút</span><span class=\"badge\">Đã có trên web</span>", "k46": "Phòng đọc hợp đồng: Cái bẫy trong chữ nhỏ", "k47": "Web game trinh thám ngắn: đối chiếu các điều khoản của một hợp đồng hư cấu với lời hứa miệng để tìm ra cái bẫy. Đây là game sáng tác 100% và không phải tư vấn pháp lý thực tế.", "k48": "Chơi 3 phút", "k49": "Đối chiếu điều khoản", "k50": "Chơi ngay", "k51": "KO-FI · PHÁT HÀNH MIỄN PHÍ", "k52": "4 prompt AI thực dụng<br>giúp bớt lo toan hằng ngày", "k53": "Đây là các prompt được thiết kế để AI không bịa ra thời hạn không có hay lời hứa bạn chưa từng hứa. Chỉ là tệp văn bản, không cần liên kết tài khoản hay cài đặt, và được phát miễn phí trên Ko-fi.", "k54": "<span aria-hidden=\"true\" class=\"ico\">☕</span>Nhận miễn phí trên Ko-fi", "k55": "Bạn cũng có thể ủng hộ với số tiền tùy ý. Tiền ủng hộ dùng cho việc làm game tiếp theo và chi phí máy chủ.", "k56": "<span class=\"n\">#01 Sắp xếp ghi chú</span> <b>Sắp xếp mà không bịa ra hạn chót hay người phụ trách</b> <span>Chia bản nháp thành: nội dung đã xác nhận / việc cần làm / việc đã xong / cần kiểm tra / thứ tự đề xuất.</span>", "k57": "<span class=\"n\">#02 Tin nhắn, email dài</span> <b>Rút ra ý chính và việc cần làm trong 10 giây</b> <span>Tóm tắt một câu, tối đa 5 ý chính kèm căn cứ, phân biệt điều đã quyết và điều cần xác nhận.</span>", "k58": "<span class=\"n\">#03 Từ chối, nhờ vả, xin lỗi</span> <b>Câu trả lời 2 đến 4 câu giữ đúng giọng của bạn</b> <span>Không tự ý chấp nhận yêu cầu của đối phương và không bịa lý do xin lỗi.</span>", "k59": "<span class=\"n\">#04 Tiết kiệm, đăng ký, hợp đồng</span> <b>Bảng so sánh không sót điều kiện</b> <span>Phí phạt, ngày kết thúc ưu đãi, thời hạn tối thiểu được xếp cạnh nhau cho từng lựa chọn.</span>", "k60": "Kênh & liên hệ", "k61": "Tin game mới và nhật ký phát triển được đăng trên các kênh bên dưới. Hợp tác hoặc thắc mắc, vui lòng gửi email.", "k62": "Trang chủ", "k63": "RadarCat Comment Bot (Bot bình luận)", "k64": "Chính sách quyền riêng tư", "k65": "Điều khoản dịch vụ", "k66": "© 2026 RadarCat (Kim Minsu)"}, "zh": {"k01": "跳到正文", "k02": "<b>RadarCat</b><span>레이더캣</span>", "k03": "游戏", "k04": "免费提示词", "k05": "频道", "k06": "评论机器人", "k07": "🎮 第七考场", "k08": "<span aria-hidden=\"true\" class=\"dot\"></span>RADARCAT · 个人独立游戏工作室", "k09": "一个人做小猫游戏,<br>做好就<br><em>马上发布。</em>", "k10": "RadarCat(레이더캣)是<b>金民秀</b>的个人独立游戏工作室。从策划、代码到美术和音效都由我自己完成,并发布成<b>无需安装、直接在网页上</b>就能玩的游戏:高考监考推理游戏《第七考场》、猫咪合成益智游戏,以及收集类游戏《Nyangglass》。我作为 AI 创作者每天使用的实用提示词,也在 Ko-fi 免费提供。", "k11": "<span aria-hidden=\"true\" class=\"ico\">🎮</span>立即玩《第七考场》", "k12": "<span aria-hidden=\"true\" class=\"ico\">☕</span>在 Ko-fi 支持我", "k13": "网页免费游玩", "k14": "支持手机和电脑", "k15": "Google Play 上架准备中", "k16": "10 种猫咪图鉴", "k17": "个人开发 · 网页免费", "k18": "<b><i>4</i>款</b><span>网页直接玩的游戏</span>", "k19": "<b><i>10</i>种</b><span>合成益智猫咪图鉴</span>", "k20": "<b><i>4</i>个</b><span>免费实用 AI 提示词</span>", "k21": "<b>1<i>人</i></b><span>从策划到发布</span>", "k22": "无需安装,现在就能玩的游戏", "k23": "全部都在网页上公开,点开链接就能玩。部分游戏在手机上还可以添加到主屏幕,像应用一样使用。", "k24": "<span class=\"tag\">监考推理</span><span class=\"badge\">Google Play 准备中</span>", "k25": "第七考场:找出信号", "k26": "扮演考场监考老师,找出利用 AI 设备作弊的信号。度过第 1 到第 3 节考试,用 26 个事件和 4 种工具查明真相。", "k27": "3 节考试 · 26 个事件", "k28": "4 种工具", "k29": "支持 PWA 安装", "k30": "立即游玩", "k31": "<span class=\"tag\">休闲益智</span><span class=\"badge\">网页已上线</span>", "k32": "猫咪合成益智 v2 <small>喵喵西瓜合成 v2</small>", "k33": "把相同的猫咪合成更大的猫咪的合成益智游戏。拖动瞄准角度后放下,猫咪会在墙上弹开,落到别的位置。还有图鉴、成就和道具。", "k34": "角度瞄准", "k35": "墙面反弹", "k36": "图鉴 10 种 · 成就 9 个", "k37": "道具 3 种", "k38": "立即游玩", "k39": "<span class=\"tag\">猫咪收集</span><span class=\"badge\">网页已上线</span>", "k40": "Nyangglass <small>NyangGlass</small>", "k41": "收集并养育猫咪的独立收集类游戏。目前由一个人开发,每晚用自动测试打磨。新消息会先发布在 YouTube 和 Instagram。", "k42": "收集 · 图鉴", "k43": "正通过自动测试改进", "k44": "立即游玩", "k45": "<span class=\"tag\">3 分钟推理</span><span class=\"badge\">网页已上线</span>", "k46": "合同判读室:小字里的陷阱", "k47": "把虚构合同的条款和口头承诺对照,找出陷阱的短篇推理网页游戏。游戏内容 100% 原创,不构成实际法律咨询。", "k48": "3 分钟游玩", "k49": "条款对照推理", "k50": "立即游玩", "k51": "KO-FI · 免费发放", "k52": "减少日常烦恼的<br>4 个实用 AI 提示词", "k53": "这些提示词的设计目的是让 AI 不会编造不存在的截止日期,也不会编造你没有做过的承诺。它们是无需绑定账号、无需安装的文本文件,在 Ko-fi 免费发放。", "k54": "<span aria-hidden=\"true\" class=\"ico\">☕</span>在 Ko-fi 免费获取", "k55": "也可以按自己想要的金额支持。支持金用于下一款游戏的开发和服务器费用。", "k56": "<span class=\"n\">#01 整理备忘</span> <b>不编造备忘里没有的截止日期和负责人</b> <span>把草稿分成:已确认内容 / 待办 / 已完成 / 需确认 / 建议顺序。</span>", "k57": "<span class=\"n\">#02 长消息、长邮件</span> <b>10 秒提取要点和待办</b> <span>一句话摘要、最多 5 条附依据的要点,区分已决定的事和需要确认的事。</span>", "k58": "<span class=\"n\">#03 拒绝、请求、道歉回复</span> <b>保持你说话风格的 2 到 4 句回复</b> <span>不会擅自接受对方的要求,也不会编造不存在的道歉理由。</span>", "k59": "<span class=\"n\">#04 储蓄、订阅、合同</span> <b>不遗漏条件的对比表</b> <span>违约金、优惠截止日期、最短持有期限,按候选项并排整理。</span>", "k60": "频道与联系方式", "k61": "新游戏消息和开发记录会发布在下面的频道。合作或咨询请发邮件。", "k62": "首页", "k63": "RadarCat 评论机器人 (Comment Bot)", "k64": "隐私政策", "k65": "服务条款", "k66": "© 2026 RadarCat (金民秀)"}, "es": {"k01": "Saltar al contenido principal", "k02": "<b>RadarCat</b><span>레이더캣</span>", "k03": "Juegos", "k04": "Prompts gratis", "k05": "Canales", "k06": "Bot de comentarios", "k07": "🎮 Aula de examen n.º 7", "k08": "<span aria-hidden=\"true\" class=\"dot\"></span>RADARCAT · ESTUDIO INDIE DE UNA SOLA PERSONA", "k09": "Pequeños juegos de gatos,<br>hechos en solitario,<br><em>publicados enseguida.</em>", "k10": "RadarCat es el estudio indie de una sola persona de <b>Minsu Kim</b>. Lo hago todo yo, desde el diseño y el código hasta el arte y el sonido, y lo publico para que juegues <b>en la web, sin instalar nada</b>: el juego de misterio de vigilante de examen \"Aula de examen n.º 7\", un puzle de fusionar gatos y el juego de colección \"Nyangglass\". Los prompts prácticos que uso cada día como creador con IA también están gratis en Ko-fi.", "k11": "<span aria-hidden=\"true\" class=\"ico\">🎮</span>Jugar al Aula de examen n.º 7", "k12": "<span aria-hidden=\"true\" class=\"ico\">☕</span>Apoyar en Ko-fi", "k13": "Gratis en la web", "k14": "Móvil y PC", "k15": "Google Play: en preparación", "k16": "Álbum de 10 gatos", "k17": "Desarrollo en solitario · gratis en la web", "k18": "<b><i>4</i></b><span>juegos para jugar en la web</span>", "k19": "<b><i>10</i></b><span>gatos en el álbum del puzle</span>", "k20": "<b><i>4</i></b><span>prompts de IA prácticos y gratis</span>", "k21": "<b>1<i> persona</i></b><span>de la idea a la publicación</span>", "k22": "Juegos para jugar ahora mismo, sin instalar", "k23": "Todos están en la web, así que basta con tocar el enlace para jugar. En el móvil, algunos se pueden añadir a la pantalla de inicio y usar como una app.", "k24": "<span class=\"tag\">Misterio de examen</span><span class=\"badge\">Google Play en preparación</span>", "k25": "Aula de examen n.º 7: encuentra la señal", "k26": "Hazte vigilante de examen y encuentra las señales de trampa con dispositivos de IA. Pasa por las horas 1 a 3 y descubre la verdad con 26 casos y 4 herramientas.", "k27": "3 horas · 26 casos", "k28": "4 herramientas", "k29": "Instalación como PWA", "k30": "Jugar ahora", "k31": "<span class=\"tag\">Puzle casual</span><span class=\"badge\">Disponible en la web</span>", "k32": "Puzle de fusionar gatos v2 <small>Gatos y sandías v2</small>", "k33": "Un puzle de fusionar gatos iguales para crear gatos más grandes. Apunta el ángulo arrastrando y suelta: el gato rebota en las paredes y cae en otro sitio. Incluye álbum, logros y objetos.", "k34": "Apuntar el ángulo", "k35": "Rebotes en la pared", "k36": "Álbum de 10 · 9 logros", "k37": "3 objetos", "k38": "Jugar ahora", "k39": "<span class=\"tag\">Colección de gatos</span><span class=\"badge\">Disponible en la web</span>", "k40": "Nyangglass <small>NyangGlass</small>", "k41": "Un juego indie para coleccionar y criar gatos. Lo desarrollo en solitario y lo pulo con pruebas automáticas cada noche. Las novedades salen primero en YouTube e Instagram.", "k42": "Colección · Álbum", "k43": "Mejorando con pruebas automáticas", "k44": "Jugar ahora", "k45": "<span class=\"tag\">Misterio en 3 minutos</span><span class=\"badge\">Disponible en la web</span>", "k46": "Sala de contratos: la trampa de la letra pequeña", "k47": "Un juego web corto de misterio en el que comparas las cláusulas de un contrato ficticio con promesas verbales para encontrar la trampa. Es un juego 100 % original y no es asesoría legal real.", "k48": "Partida de 3 minutos", "k49": "Misterio de cotejo de cláusulas", "k50": "Jugar ahora", "k51": "KO-FI · DESCARGA GRATIS", "k52": "4 prompts de IA prácticos<br>para quitarte preocupaciones", "k53": "Son prompts diseñados para que la IA no invente plazos que no existen ni promesas que no hiciste. Son archivos de texto que no necesitan vincular cuentas ni instalar nada, y se descargan gratis en Ko-fi.", "k54": "<span aria-hidden=\"true\" class=\"ico\">☕</span>Conseguirlo gratis en Ko-fi", "k55": "También puedes apoyar con la cantidad que quieras. El apoyo se destina al próximo juego y a los costes del servidor.", "k56": "<span class=\"n\">#01 Ordenar notas</span> <b>Ordena tus notas sin inventar plazos ni responsables</b> <span>Divide el borrador en: confirmado / tareas / hecho / por comprobar / orden sugerido.</span>", "k57": "<span class=\"n\">#02 Chats y correos largos</span> <b>Saca lo esencial y las tareas en 10 segundos</b> <span>Resumen en una frase, hasta 5 puntos clave con su fundamento, y distingue lo decidido de lo que hay que confirmar.</span>", "k58": "<span class=\"n\">#03 Rechazar, pedir, disculparse</span> <b>Respuestas de 2 a 4 frases con tu propio tono</b> <span>No acepta por su cuenta lo que pide la otra persona ni inventa motivos para disculparse.</span>", "k59": "<span class=\"n\">#04 Ahorro, suscripciones, contratos</span> <b>Una tabla comparativa sin condiciones olvidadas</b> <span>Penalizaciones, fecha de fin del descuento y permanencia mínima, lado a lado para cada opción.</span>", "k60": "Canales y contacto", "k61": "Las novedades de nuevos juegos y los apuntes del desarrollo se publican en los canales de abajo. Para colaborar o preguntar, escríbeme por correo.", "k62": "Inicio", "k63": "Bot de comentarios de RadarCat (Comment Bot)", "k64": "Política de privacidad", "k65": "Términos del servicio", "k66": "© 2026 RadarCat (Minsu Kim)"}, "pt": {"k01": "Pular para o conteúdo principal", "k02": "<b>RadarCat</b><span>레이더캣</span>", "k03": "Jogos", "k04": "Prompts grátis", "k05": "Canais", "k06": "Bot de comentários", "k07": "🎮 Sala de prova nº 7", "k08": "<span aria-hidden=\"true\" class=\"dot\"></span>RADARCAT · ESTÚDIO INDIE DE UMA PESSOA SÓ", "k09": "Pequenos jogos de gatos,<br>feitos sozinho,<br><em>publicados na hora.</em>", "k10": "A RadarCat é o estúdio indie de uma pessoa só de <b>Minsu Kim</b>. Faço tudo sozinho, do design e do código à arte e ao som, e publico para você jogar <b>na web, sem instalar nada</b>: o jogo de mistério de fiscal de prova \"Sala de prova nº 7\", um quebra-cabeça de unir gatos e o jogo de coleção \"Nyangglass\". Os prompts práticos que uso todo dia como criador com IA também estão de graça no Ko-fi.", "k11": "<span aria-hidden=\"true\" class=\"ico\">🎮</span>Jogar Sala de prova nº 7", "k12": "<span aria-hidden=\"true\" class=\"ico\">☕</span>Apoiar no Ko-fi", "k13": "Grátis na web", "k14": "Celular e PC", "k15": "Google Play: em preparação", "k16": "Álbum com 10 gatos", "k17": "Desenvolvimento solo · grátis na web", "k18": "<b><i>4</i></b><span>jogos para jogar na web</span>", "k19": "<b><i>10</i></b><span>gatos no álbum do quebra-cabeça</span>", "k20": "<b><i>4</i></b><span>prompts de IA práticos e grátis</span>", "k21": "<b>1<i> pessoa</i></b><span>do planejamento à publicação</span>", "k22": "Jogos para jogar agora, sem instalar", "k23": "Todos estão na web, então basta tocar no link para jogar. No celular, alguns podem ser adicionados à tela inicial e usados como um app.", "k24": "<span class=\"tag\">Mistério de fiscal de prova</span><span class=\"badge\">Google Play em preparação</span>", "k25": "Sala de prova nº 7: encontre o sinal", "k26": "Seja o fiscal da prova e encontre os sinais de cola com dispositivos de IA. Passe pelos períodos 1 a 3 e descubra a verdade com 26 casos e 4 ferramentas.", "k27": "3 períodos · 26 casos", "k28": "4 ferramentas", "k29": "Instalação como PWA", "k30": "Jogar agora", "k31": "<span class=\"tag\">Quebra-cabeça casual</span><span class=\"badge\">Disponível na web</span>", "k32": "Quebra-cabeça de unir gatos v2 <small>Gatos e melancias v2</small>", "k33": "Um quebra-cabeça de unir gatos iguais para formar gatos maiores. Mire o ângulo arrastando e solte: o gato quica nas paredes e cai em outro lugar. Tem álbum, conquistas e itens.", "k34": "Mira por ângulo", "k35": "Quicadas na parede", "k36": "Álbum de 10 · 9 conquistas", "k37": "3 itens", "k38": "Jogar agora", "k39": "<span class=\"tag\">Coleção de gatos</span><span class=\"badge\">Disponível na web</span>", "k40": "Nyangglass <small>NyangGlass</small>", "k41": "Um jogo indie de coletar e criar gatos. Está sendo feito por uma pessoa só e polido com testes automáticos toda noite. As novidades saem primeiro no YouTube e no Instagram.", "k42": "Coleção · Álbum", "k43": "Melhorando com testes automáticos", "k44": "Jogar agora", "k45": "<span class=\"tag\">Mistério de 3 minutos</span><span class=\"badge\">Disponível na web</span>", "k46": "Sala de contratos: a armadilha das letras miúdas", "k47": "Um jogo web curto de mistério em que você compara as cláusulas de um contrato fictício com promessas verbais para achar a armadilha. É um jogo 100% original e não é aconselhamento jurídico real.", "k48": "Partida de 3 minutos", "k49": "Mistério de conferência de cláusulas", "k50": "Jogar agora", "k51": "KO-FI · DOWNLOAD GRÁTIS", "k52": "4 prompts de IA práticos<br>para aliviar as preocupações do dia a dia", "k53": "São prompts feitos para que a IA não invente prazos que não existem nem promessas que você não fez. São arquivos de texto que não exigem vincular conta nem instalar nada, e estão de graça no Ko-fi.", "k54": "<span aria-hidden=\"true\" class=\"ico\">☕</span>Baixar grátis no Ko-fi", "k55": "Você também pode apoiar com o valor que quiser. O apoio vai para o próximo jogo e para os custos do servidor.", "k56": "<span class=\"n\">#01 Organizar anotações</span> <b>Organiza sem inventar prazos nem responsáveis que não estão na anotação</b> <span>Divide o rascunho em: confirmado / tarefas / concluído / precisa conferir / ordem sugerida.</span>", "k57": "<span class=\"n\">#02 Chats e e-mails longos</span> <b>Tire o essencial e as tarefas em 10 segundos</b> <span>Resumo em uma frase, até 5 pontos-chave com a base de cada um, separando o que foi decidido do que precisa ser confirmado.</span>", "k58": "<span class=\"n\">#03 Recusar, pedir, pedir desculpas</span> <b>Respostas de 2 a 4 frases no seu jeito de falar</b> <span>Não aceita por conta própria o que a outra pessoa pede e não inventa motivos para pedir desculpas.</span>", "k59": "<span class=\"n\">#04 Poupança, assinaturas, contratos</span> <b>Uma tabela comparativa sem condições esquecidas</b> <span>Multas, data de fim do desconto e prazo mínimo, lado a lado para cada opção.</span>", "k60": "Canais e contato", "k61": "Novidades de novos jogos e anotações do desenvolvimento saem nos canais abaixo. Para parcerias ou dúvidas, mande um e-mail.", "k62": "Início", "k63": "Bot de comentários da RadarCat (Comment Bot)", "k64": "Política de Privacidade", "k65": "Termos de Serviço", "k66": "© 2026 RadarCat (Minsu Kim)"}}, "A": {"레이더캣 홈": {"en": "RadarCat home", "ja": "レーダーキャット ホーム", "vi": "Trang chủ RadarCat", "zh": "RadarCat 首页", "es": "Inicio de RadarCat", "pt": "Início da RadarCat"}, "주요 메뉴": {"en": "Main menu", "ja": "メインメニュー", "vi": "Menu chính", "zh": "主菜单", "es": "Menú principal", "pt": "Menu principal"}, "레이더 신호를 두른 고양이 마스코트": {"en": "Cat mascot wrapped in radar signals", "ja": "レーダー信号をまとった猫のマスコット", "vi": "Linh vật mèo bao quanh bởi tín hiệu radar", "zh": "被雷达信号环绕的猫咪吉祥物", "es": "Mascota gato rodeada de señales de radar", "pt": "Mascote gato cercado por sinais de radar"}, "레이더캣 숫자로 보기": {"en": "RadarCat in numbers", "ja": "数字で見るレーダーキャット", "vi": "RadarCat qua các con số", "zh": "数字看 RadarCat", "es": "RadarCat en cifras", "pt": "RadarCat em números"}}, "META": {"title": {"ko": "RadarCat · 레이더캣 — 1인 인디게임 스튜디오 김민수", "en": "RadarCat · Solo indie game studio by Minsu Kim", "ja": "RadarCat · キム・ミンスの1人インディーゲームスタジオ", "vi": "RadarCat · Studio game indie một người của Kim Minsu", "zh": "RadarCat · 金民秀的个人独立游戏工作室", "es": "RadarCat · Estudio indie de una persona de Minsu Kim", "pt": "RadarCat · Estúdio indie de uma pessoa só de Minsu Kim"}, "description": {"ko": "레이더캣(RadarCat)은 김민수 1인 인디게임 스튜디오입니다. 수능 감독관 추리 게임 제7시험장, 고양이 머지 퍼즐, 냥글라스를 웹에서 바로 플레이할 수 있고, 실전 AI 프롬프트 4종을 Ko-fi에 무료로 공개합니다.", "en": "RadarCat is the one-person indie game studio of Minsu Kim. Play the CSAT-proctor mystery \"The Seventh Classroom\", a cat merge puzzle and Nyangglass right on the web, and get 4 practical AI prompts free on Ko-fi.", "ja": "RadarCat(レーダーキャット)はキム・ミンスの1人インディーゲームスタジオです。試験監督ミステリー『第7試験場』、猫のマージパズル、ニャングラスをWebですぐ遊べ、実用AIプロンプト4種をKo-fiで無料公開しています。", "vi": "RadarCat là studio game indie một người của Kim Minsu. Chơi ngay trên web game trinh thám \"Phòng thi số 7\", game ghép mèo và Nyangglass, và nhận miễn phí 4 prompt AI thực dụng trên Ko-fi.", "zh": "RadarCat 是金民秀的个人独立游戏工作室。可直接在网页上玩监考推理游戏《第七考场》、猫咪合成益智游戏和 Nyangglass,并在 Ko-fi 免费获取 4 个实用 AI 提示词。", "es": "RadarCat es el estudio indie de una persona de Minsu Kim. Juega en la web al misterio \"Aula de examen n.º 7\", al puzle de gatos y a Nyangglass, y consigue 4 prompts de IA prácticos gratis en Ko-fi.", "pt": "A RadarCat é o estúdio indie de uma pessoa só de Minsu Kim. Jogue na web o mistério \"Sala de prova nº 7\", o quebra-cabeça de gatos e o Nyangglass, e baixe 4 prompts de IA práticos grátis no Ko-fi."}}, "LANGS": {"ko": "ko", "en": "en", "ja": "ja", "vi": "vi", "zh": "zh-Hans", "es": "es", "pt": "pt-BR"}};
+  var doc=document.documentElement;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── 모바일 메뉴 ── */
+  var btn=document.getElementById('menuBtn'),sheet=document.getElementById('navSheet');
+  function setNav(open){if(!sheet||!btn)return;sheet.hidden=!open;btn.setAttribute('aria-expanded',open?'true':'false');}
+  if(btn&&sheet){
+    btn.addEventListener('click',function(){setNav(sheet.hidden);});
+    sheet.addEventListener('click',function(e){if(e.target.closest('a'))setNav(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')setNav(false);});
+    document.addEventListener('click',function(e){if(sheet.hidden)return;if(btn.contains(e.target)||sheet.contains(e.target))return;setNav(false);});
+    window.addEventListener('resize',function(){if(window.innerWidth>1024)setNav(false);});
+  }
+
+  /* ── 게임 필터 ── */
+  var fbtns=[].slice.call(document.querySelectorAll('.chip-filter'));
+  var cards=[].slice.call(document.querySelectorAll('#games [data-cat]'));
+  var groups=[].slice.call(document.querySelectorAll('#games [data-group]'));
+  fbtns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var f=b.getAttribute('data-filter');
+      fbtns.forEach(function(x){var on=x===b;x.classList.toggle('is-on',on);x.setAttribute('aria-pressed',on?'true':'false');});
+      cards.forEach(function(c){
+        var cats=(c.getAttribute('data-cat')||'').split(/\s+/);
+        c.hidden=!(f==='all'||cats.indexOf(f)>-1);
+      });
+      groups.forEach(function(g){
+        var any=[].slice.call(g.querySelectorAll('[data-cat]')).some(function(c){return !c.hidden;});
+        g.hidden=!any;
+      });
+    });
+  });
+
+  /* ── 진행 바 · 현재 섹션 표시 ── */
+  var bar=document.getElementById('scrollBar');
+  var navLinks=[].slice.call(document.querySelectorAll('.site-nav a[href^="#"]'));
+  var sections=navLinks.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  var ticking=false;
+  function onScroll(){
+    ticking=false;
+    var h=doc.scrollHeight-window.innerHeight;
+    var p=h>0?Math.min(1,Math.max(0,window.scrollY/h)):0;
+    if(bar)bar.style.transform='scaleX('+p+')';
+    var cur=-1;
+    sections.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=150)cur=i;});
+    navLinks.forEach(function(a,i){if(i===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+  }
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
+  window.addEventListener('resize',onScroll,{passive:true});
+  onScroll();
+
+  /* ── 스크롤 등장 ── */
+  var items=[].slice.call(document.querySelectorAll('.reveal'));
+  if(!reduce&&'IntersectionObserver' in window&&items.length){
+    doc.classList.add('has-reveal');
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    items.forEach(function(el){io.observe(el);});
+  }
+})();
+</script>
+<script>
+(function(){
+var D={"T": {"en": {"k01": "Skip to main content", "k02": "<b>RadarCat</b><span>레이더캣</span>", "k03": "Games", "k04": "Free prompts", "k05": "Channels", "k06": "Comment bot", "k07": "🎮 The Seventh Classroom", "k08": "<span aria-hidden=\"true\" class=\"dot\"></span>RADARCAT · SOLO INDIE GAME STUDIO", "k09": "Small cat games,<br>made alone,<br><em>released right away.</em>", "k10": "RadarCat is the one-person indie game studio of <b>Minsu Kim</b>. I make everything myself, from design and code to art and sound, and release the games so you can play them <b>on the web, no install</b>: the CSAT-proctor mystery game \"The Seventh Classroom\", a cat merge puzzle, and the collection game \"Nyangglass\". The practical prompts I use every day as an AI creator are free on Ko-fi too.", "k11": "<span aria-hidden=\"true\" class=\"ico\">🎮</span>Play The Seventh Classroom", "k12": "<span aria-hidden=\"true\" class=\"ico\">☕</span>Support on Ko-fi", "k13": "Free to play on the web", "k14": "Mobile and PC", "k15": "Google Play release in preparation", "k16": "10 cats in the album", "k17": "Solo dev · free on the web", "k18": "<b><i>4</i></b><span>games playable on the web</span>", "k19": "<b><i>10</i></b><span>cats in the merge puzzle album</span>", "k20": "<b><i>4</i></b><span>free practical AI prompts</span>", "k21": "<b>1<i> person</i></b><span>from planning to release</span>", "k22": "Games you can play right now, no install", "k23": "All of them are on the web, so one tap on the link starts the game. Some can be added to your phone's home screen and used like an app.", "k24": "<span class=\"tag\">CSAT proctor mystery</span><span class=\"badge\">Google Play coming</span>", "k25": "The Seventh Classroom: Find the Signal", "k26": "Play an exam proctor and find the signals of cheating with AI devices. Go through periods 1 to 3 and uncover the truth with 26 cases and 4 tools.", "k27": "3 periods · 26 cases", "k28": "4 tools", "k29": "PWA install supported", "k30": "Play now", "k31": "<span class=\"tag\">Casual puzzle</span><span class=\"badge\">Live on the web</span>", "k32": "Cat Merge Puzzle v2 <small>Nyang Watermelon Merge v2</small>", "k33": "A merge puzzle where you combine identical cats into bigger ones. Aim the angle by dragging, drop the cat, and it bounces off the walls before landing somewhere else. It also has an album, achievements and items.", "k34": "Angle aiming", "k35": "Wall bounces", "k36": "10 albums · 9 achievements", "k37": "3 items", "k38": "Play now", "k39": "<span class=\"tag\">Cat collection</span><span class=\"badge\">Live on the web</span>", "k40": "Nyangglass <small>NyangGlass</small>", "k41": "An indie game about collecting and raising cats. It is a solo project, polished by automated tests every night. News goes to YouTube and Instagram first.", "k42": "Collect · Album", "k43": "Improving with automated tests", "k44": "Play now", "k45": "<span class=\"tag\">3-minute mystery</span><span class=\"badge\">Live on the web</span>", "k46": "Contract Check Room: The Trap in the Fine Print", "k47": "A short mystery web game where you compare clauses of a fictional contract with verbal promises to find the trap. It is a 100% original game and not legal advice.", "k48": "3-minute play", "k49": "Clause cross-check mystery", "k50": "Play now", "k51": "KO-FI · FREE DOWNLOAD", "k52": "4 practical AI prompts<br>to cut daily worries", "k53": "These prompts are designed so the AI does not invent deadlines that do not exist or promises you never made. They are plain text files that need no account link and no install, and they are free on Ko-fi.", "k54": "<span aria-hidden=\"true\" class=\"ico\">☕</span>Get it free on Ko-fi", "k55": "You can also support with an amount of your choice. Support goes to the next game and server costs.", "k56": "<span class=\"n\">#01 Note cleanup</span> <b>Tidy notes without inventing deadlines or owners</b> <span>Splits the draft into confirmed items / to-dos / done / needs checking / suggested order.</span>", "k57": "<span class=\"n\">#02 Long chat or email</span> <b>Pull out the key points and to-dos in 10 seconds</b> <span>A one-sentence summary, up to 5 key points with evidence, and what is decided versus what to confirm.</span>", "k58": "<span class=\"n\">#03 Decline, ask, apologize</span> <b>2 to 4 sentence replies in your own tone</b> <span>It does not accept the other person's demands on its own and does not make up reasons to apologize.</span>", "k59": "<span class=\"n\">#04 Savings, subscriptions, contracts</span> <b>A comparison table with no missing terms</b> <span>Penalties, discount end dates and minimum terms, side by side for each option.</span>", "k60": "Channels & contact", "k61": "New game news and dev notes go to the channels below. For collaboration or questions, email me.", "k62": "Home", "k63": "RadarCat Comment Bot", "k64": "Privacy Policy", "k65": "Terms of Service", "k66": "© 2026 RadarCat (Minsu Kim)"}, "ja": {"k01": "本文へスキップ", "k02": "<b>RadarCat</b><span>レーダーキャット</span>", "k03": "ゲーム", "k04": "無料プロンプト", "k05": "チャンネル", "k06": "コメントボット", "k07": "🎮 第7試験場", "k08": "<span aria-hidden=\"true\" class=\"dot\"></span>RADARCAT · 1人インディーゲームスタジオ", "k09": "小さな猫のゲームを<br>ひとりで作って、<br><em>すぐ公開します。</em>", "k10": "RadarCat(レーダーキャット)は<b>キム・ミンス</b>の1人インディーゲームスタジオです。企画からコード、絵、音まで自分で作り、大学入試の試験監督ミステリー『第7試験場』、猫のマージパズル、コレクションゲーム『ニャングラス』を<b>インストール不要でWebから</b>遊べるように公開しています。AIクリエイターとして毎日使っている実用プロンプトもKo-fiで無料公開中です。", "k11": "<span aria-hidden=\"true\" class=\"ico\">🎮</span>第7試験場をすぐ遊ぶ", "k12": "<span aria-hidden=\"true\" class=\"ico\">☕</span>Ko-fiで応援する", "k13": "Webで無料プレイ", "k14": "モバイル・PC対応", "k15": "Google Play公開準備中", "k16": "猫図鑑10種", "k17": "1人開発 · Web無料", "k18": "<b><i>4</i>本</b><span>Webですぐ遊べるゲーム</span>", "k19": "<b><i>10</i>種</b><span>マージパズルの猫図鑑</span>", "k20": "<b><i>4</i>種</b><span>無料の実用AIプロンプト</span>", "k21": "<b>1<i>人</i></b><span>企画から公開まで</span>", "k22": "インストール不要、いますぐ遊べるゲーム", "k23": "すべてWebで公開しているので、リンクを押すだけで遊べます。モバイルではホーム画面に追加してアプリのように使えるゲームもあります。", "k24": "<span class=\"tag\">試験監督ミステリー</span><span class=\"badge\">Google Play準備中</span>", "k25": "第7試験場:信号を見つけろ", "k26": "試験監督になって、AI機器による不正の信号を見つけ出すミステリーゲーム。1〜3時限を進めながら、26の事件と4つの道具で真実を見極めます。", "k27": "3時限 · 26事件", "k28": "道具4種", "k29": "PWAインストール対応", "k30": "いますぐ遊ぶ", "k31": "<span class=\"tag\">カジュアルパズル</span><span class=\"badge\">Web公開</span>", "k32": "猫マージパズル v2 <small>ニャンスイカマージ v2</small>", "k33": "同じ猫を合わせて、より大きな猫を作るマージパズル。ドラッグで角度を狙って落とすと、壁に跳ね返って別の場所に落ちます。図鑑、実績、アイテムも付いています。", "k34": "角度ねらい", "k35": "壁バウンド", "k36": "図鑑10種 · 実績9種", "k37": "アイテム3種", "k38": "いますぐ遊ぶ", "k39": "<span class=\"tag\">猫コレクション</span><span class=\"badge\">Web公開</span>", "k40": "ニャングラス <small>NyangGlass</small>", "k41": "猫を集めて育てるコレクション型インディーゲーム。1人で開発中で、毎晩の自動テストで磨いています。最新情報はYouTubeとInstagramに先に投稿します。", "k42": "収集 · 図鑑", "k43": "自動テストで改善中", "k44": "いますぐ遊ぶ", "k45": "<span class=\"tag\">3分ミステリー</span><span class=\"badge\">Web公開</span>", "k46": "契約書判読室:小さな文字の罠", "k47": "架空の契約書の条項と口約束を照らし合わせて罠を見つける、短い推理Webゲーム。100%創作のゲームで、実際の法律相談ではありません。", "k48": "3分プレイ", "k49": "条項照合ミステリー", "k50": "いますぐ遊ぶ", "k51": "KO-FI · 無料配布", "k52": "日々の悩みを減らす<br>実用AIプロンプト4種", "k53": "AIが存在しない締め切りを作ったり、自分がしていない約束を作ったりしないように設計したプロンプトです。アカウント連携もインストールも不要なテキストファイルで、Ko-fiで無料配布しています。", "k54": "<span aria-hidden=\"true\" class=\"ico\">☕</span>Ko-fiで無料で受け取る", "k55": "お好きな金額での支援も受け付けています。支援金は次のゲーム開発とサーバー費用に使います。", "k56": "<span class=\"n\">#01 メモ整理</span> <b>メモにない締め切りや担当者を作らない整理</b> <span>確認済みの内容 / やること / 完了したこと / 要確認 / 提案する順番に下書きを分けます。</span>", "k57": "<span class=\"n\">#02 長文のチャット・メール</span> <b>10秒で要点とやることだけを抜き出す</b> <span>1文の要約、根拠付きの要点を最大5つ、決まったことと確認することを区別します。</span>", "k58": "<span class=\"n\">#03 断り・お願い・お詫びの返信</span> <b>自分の口調を保った2〜4文の返信</b> <span>相手の要求を勝手に受け入れず、ないお詫びの理由も作りません。</span>", "k59": "<span class=\"n\">#04 積立・サブスク・契約</span> <b>条件の抜けがない比較表</b> <span>違約金・割引終了日・最低維持期間まで、候補ごとに並べて整理します。</span>", "k60": "チャンネル & 連絡先", "k61": "新作ゲームの情報や開発記録は下のチャンネルに投稿します。協業・お問い合わせはメールでお願いします。", "k62": "ホーム", "k63": "RadarCat コメントボット (Comment Bot)", "k64": "プライバシーポリシー", "k65": "利用規約", "k66": "© 2026 RadarCat (キム・ミンス)"}, "vi": {"k01": "Chuyển đến nội dung chính", "k02": "<b>RadarCat</b><span>레이더캣</span>", "k03": "Trò chơi", "k04": "Prompt miễn phí", "k05": "Kênh", "k06": "Bot bình luận", "k07": "🎮 Phòng thi số 7", "k08": "<span aria-hidden=\"true\" class=\"dot\"></span>RADARCAT · STUDIO GAME INDIE MỘT NGƯỜI", "k09": "Làm game mèo nhỏ<br>một mình,<br><em>và phát hành ngay.</em>", "k10": "RadarCat là studio game indie một người của <b>Kim Minsu</b>. Mình tự làm tất cả, từ ý tưởng, mã nguồn, hình ảnh đến âm thanh, và phát hành để bạn chơi <b>ngay trên web, không cần cài đặt</b>: game trinh thám giám thị kỳ thi đại học \"Phòng thi số 7\", game xếp hình ghép mèo và game sưu tập \"Nyangglass\". Những prompt thực dụng mình dùng mỗi ngày với vai trò nhà sáng tạo AI cũng được đăng miễn phí trên Ko-fi.", "k11": "<span aria-hidden=\"true\" class=\"ico\">🎮</span>Chơi Phòng thi số 7 ngay", "k12": "<span aria-hidden=\"true\" class=\"ico\">☕</span>Ủng hộ trên Ko-fi", "k13": "Chơi miễn phí trên web", "k14": "Hỗ trợ di động và PC", "k15": "Đang chuẩn bị ra mắt trên Google Play", "k16": "10 chú mèo trong sổ sưu tập", "k17": "Làm một mình · miễn phí trên web", "k18": "<b><i>4</i></b><span>game chơi ngay trên web</span>", "k19": "<b><i>10</i></b><span>mèo trong sổ sưu tập game ghép</span>", "k20": "<b><i>4</i></b><span>prompt AI thực dụng miễn phí</span>", "k21": "<b>1<i> người</i></b><span>từ lên ý tưởng đến phát hành</span>", "k22": "Game chơi ngay, không cần cài đặt", "k23": "Tất cả đều có trên web nên chỉ cần bấm liên kết là chơi được. Một số game còn có thể thêm vào màn hình chính trên điện thoại để dùng như ứng dụng.", "k24": "<span class=\"tag\">Trinh thám giám thị thi</span><span class=\"badge\">Sắp lên Google Play</span>", "k25": "Phòng thi số 7: Tìm ra tín hiệu", "k26": "Vào vai giám thị phòng thi và tìm ra tín hiệu gian lận bằng thiết bị AI. Qua các tiết 1 đến 3, phân định sự thật với 26 vụ việc và 4 dụng cụ.", "k27": "3 tiết · 26 vụ việc", "k28": "4 dụng cụ", "k29": "Hỗ trợ cài đặt PWA", "k30": "Chơi ngay", "k31": "<span class=\"tag\">Giải đố thư giãn</span><span class=\"badge\">Đã có trên web</span>", "k32": "Game ghép mèo v2 <small>Mèo dưa hấu ghép v2</small>", "k33": "Game xếp hình ghép các chú mèo giống nhau thành chú mèo lớn hơn. Kéo để ngắm góc rồi thả, mèo sẽ nảy vào tường và rơi xuống chỗ khác. Có cả sổ sưu tập, thành tựu và vật phẩm.", "k34": "Ngắm góc", "k35": "Nảy tường", "k36": "10 mục sổ · 9 thành tựu", "k37": "3 vật phẩm", "k38": "Chơi ngay", "k39": "<span class=\"tag\">Sưu tập mèo</span><span class=\"badge\">Đã có trên web</span>", "k40": "Nyangglass <small>NyangGlass</small>", "k41": "Game indie sưu tập và nuôi mèo. Đang được làm bởi một người và được trau chuốt bằng kiểm thử tự động mỗi đêm. Tin mới sẽ đăng trên YouTube và Instagram trước.", "k42": "Sưu tập · Sổ mèo", "k43": "Đang cải thiện bằng kiểm thử tự động", "k44": "Chơi ngay", "k45": "<span class=\"tag\">Trinh thám 3 phút</span><span class=\"badge\">Đã có trên web</span>", "k46": "Phòng đọc hợp đồng: Cái bẫy trong chữ nhỏ", "k47": "Web game trinh thám ngắn: đối chiếu các điều khoản của một hợp đồng hư cấu với lời hứa miệng để tìm ra cái bẫy. Đây là game sáng tác 100% và không phải tư vấn pháp lý thực tế.", "k48": "Chơi 3 phút", "k49": "Đối chiếu điều khoản", "k50": "Chơi ngay", "k51": "KO-FI · PHÁT HÀNH MIỄN PHÍ", "k52": "4 prompt AI thực dụng<br>giúp bớt lo toan hằng ngày", "k53": "Đây là các prompt được thiết kế để AI không bịa ra thời hạn không có hay lời hứa bạn chưa từng hứa. Chỉ là tệp văn bản, không cần liên kết tài khoản hay cài đặt, và được phát miễn phí trên Ko-fi.", "k54": "<span aria-hidden=\"true\" class=\"ico\">☕</span>Nhận miễn phí trên Ko-fi", "k55": "Bạn cũng có thể ủng hộ với số tiền tùy ý. Tiền ủng hộ dùng cho việc làm game tiếp theo và chi phí máy chủ.", "k56": "<span class=\"n\">#01 Sắp xếp ghi chú</span> <b>Sắp xếp mà không bịa ra hạn chót hay người phụ trách</b> <span>Chia bản nháp thành: nội dung đã xác nhận / việc cần làm / việc đã xong / cần kiểm tra / thứ tự đề xuất.</span>", "k57": "<span class=\"n\">#02 Tin nhắn, email dài</span> <b>Rút ra ý chính và việc cần làm trong 10 giây</b> <span>Tóm tắt một câu, tối đa 5 ý chính kèm căn cứ, phân biệt điều đã quyết và điều cần xác nhận.</span>", "k58": "<span class=\"n\">#03 Từ chối, nhờ vả, xin lỗi</span> <b>Câu trả lời 2 đến 4 câu giữ đúng giọng của bạn</b> <span>Không tự ý chấp nhận yêu cầu của đối phương và không bịa lý do xin lỗi.</span>", "k59": "<span class=\"n\">#04 Tiết kiệm, đăng ký, hợp đồng</span> <b>Bảng so sánh không sót điều kiện</b> <span>Phí phạt, ngày kết thúc ưu đãi, thời hạn tối thiểu được xếp cạnh nhau cho từng lựa chọn.</span>", "k60": "Kênh & liên hệ", "k61": "Tin game mới và nhật ký phát triển được đăng trên các kênh bên dưới. Hợp tác hoặc thắc mắc, vui lòng gửi email.", "k62": "Trang chủ", "k63": "RadarCat Comment Bot (Bot bình luận)", "k64": "Chính sách quyền riêng tư", "k65": "Điều khoản dịch vụ", "k66": "© 2026 RadarCat (Kim Minsu)"}, "zh": {"k01": "跳到正文", "k02": "<b>RadarCat</b><span>레이더캣</span>", "k03": "游戏", "k04": "免费提示词", "k05": "频道", "k06": "评论机器人", "k07": "🎮 第七考场", "k08": "<span aria-hidden=\"true\" class=\"dot\"></span>RADARCAT · 个人独立游戏工作室", "k09": "一个人做小猫游戏,<br>做好就<br><em>马上发布。</em>", "k10": "RadarCat(레이더캣)是<b>金民秀</b>的个人独立游戏工作室。从策划、代码到美术和音效都由我自己完成,并发布成<b>无需安装、直接在网页上</b>就能玩的游戏:高考监考推理游戏《第七考场》、猫咪合成益智游戏,以及收集类游戏《Nyangglass》。我作为 AI 创作者每天使用的实用提示词,也在 Ko-fi 免费提供。", "k11": "<span aria-hidden=\"true\" class=\"ico\">🎮</span>立即玩《第七考场》", "k12": "<span aria-hidden=\"true\" class=\"ico\">☕</span>在 Ko-fi 支持我", "k13": "网页免费游玩", "k14": "支持手机和电脑", "k15": "Google Play 上架准备中", "k16": "10 种猫咪图鉴", "k17": "个人开发 · 网页免费", "k18": "<b><i>4</i>款</b><span>网页直接玩的游戏</span>", "k19": "<b><i>10</i>种</b><span>合成益智猫咪图鉴</span>", "k20": "<b><i>4</i>个</b><span>免费实用 AI 提示词</span>", "k21": "<b>1<i>人</i></b><span>从策划到发布</span>", "k22": "无需安装,现在就能玩的游戏", "k23": "全部都在网页上公开,点开链接就能玩。部分游戏在手机上还可以添加到主屏幕,像应用一样使用。", "k24": "<span class=\"tag\">监考推理</span><span class=\"badge\">Google Play 准备中</span>", "k25": "第七考场:找出信号", "k26": "扮演考场监考老师,找出利用 AI 设备作弊的信号。度过第 1 到第 3 节考试,用 26 个事件和 4 种工具查明真相。", "k27": "3 节考试 · 26 个事件", "k28": "4 种工具", "k29": "支持 PWA 安装", "k30": "立即游玩", "k31": "<span class=\"tag\">休闲益智</span><span class=\"badge\">网页已上线</span>", "k32": "猫咪合成益智 v2 <small>喵喵西瓜合成 v2</small>", "k33": "把相同的猫咪合成更大的猫咪的合成益智游戏。拖动瞄准角度后放下,猫咪会在墙上弹开,落到别的位置。还有图鉴、成就和道具。", "k34": "角度瞄准", "k35": "墙面反弹", "k36": "图鉴 10 种 · 成就 9 个", "k37": "道具 3 种", "k38": "立即游玩", "k39": "<span class=\"tag\">猫咪收集</span><span class=\"badge\">网页已上线</span>", "k40": "Nyangglass <small>NyangGlass</small>", "k41": "收集并养育猫咪的独立收集类游戏。目前由一个人开发,每晚用自动测试打磨。新消息会先发布在 YouTube 和 Instagram。", "k42": "收集 · 图鉴", "k43": "正通过自动测试改进", "k44": "立即游玩", "k45": "<span class=\"tag\">3 分钟推理</span><span class=\"badge\">网页已上线</span>", "k46": "合同判读室:小字里的陷阱", "k47": "把虚构合同的条款和口头承诺对照,找出陷阱的短篇推理网页游戏。游戏内容 100% 原创,不构成实际法律咨询。", "k48": "3 分钟游玩", "k49": "条款对照推理", "k50": "立即游玩", "k51": "KO-FI · 免费发放", "k52": "减少日常烦恼的<br>4 个实用 AI 提示词", "k53": "这些提示词的设计目的是让 AI 不会编造不存在的截止日期,也不会编造你没有做过的承诺。它们是无需绑定账号、无需安装的文本文件,在 Ko-fi 免费发放。", "k54": "<span aria-hidden=\"true\" class=\"ico\">☕</span>在 Ko-fi 免费获取", "k55": "也可以按自己想要的金额支持。支持金用于下一款游戏的开发和服务器费用。", "k56": "<span class=\"n\">#01 整理备忘</span> <b>不编造备忘里没有的截止日期和负责人</b> <span>把草稿分成:已确认内容 / 待办 / 已完成 / 需确认 / 建议顺序。</span>", "k57": "<span class=\"n\">#02 长消息、长邮件</span> <b>10 秒提取要点和待办</b> <span>一句话摘要、最多 5 条附依据的要点,区分已决定的事和需要确认的事。</span>", "k58": "<span class=\"n\">#03 拒绝、请求、道歉回复</span> <b>保持你说话风格的 2 到 4 句回复</b> <span>不会擅自接受对方的要求,也不会编造不存在的道歉理由。</span>", "k59": "<span class=\"n\">#04 储蓄、订阅、合同</span> <b>不遗漏条件的对比表</b> <span>违约金、优惠截止日期、最短持有期限,按候选项并排整理。</span>", "k60": "频道与联系方式", "k61": "新游戏消息和开发记录会发布在下面的频道。合作或咨询请发邮件。", "k62": "首页", "k63": "RadarCat 评论机器人 (Comment Bot)", "k64": "隐私政策", "k65": "服务条款", "k66": "© 2026 RadarCat (金民秀)"}, "es": {"k01": "Saltar al contenido principal", "k02": "<b>RadarCat</b><span>레이더캣</span>", "k03": "Juegos", "k04": "Prompts gratis", "k05": "Canales", "k06": "Bot de comentarios", "k07": "🎮 Aula de examen n.º 7", "k08": "<span aria-hidden=\"true\" class=\"dot\"></span>RADARCAT · ESTUDIO INDIE DE UNA SOLA PERSONA", "k09": "Pequeños juegos de gatos,<br>hechos en solitario,<br><em>publicados enseguida.</em>", "k10": "RadarCat es el estudio indie de una sola persona de <b>Minsu Kim</b>. Lo hago todo yo, desde el diseño y el código hasta el arte y el sonido, y lo publico para que juegues <b>en la web, sin instalar nada</b>: el juego de misterio de vigilante de examen \"Aula de examen n.º 7\", un puzle de fusionar gatos y el juego de colección \"Nyangglass\". Los prompts prácticos que uso cada día como creador con IA también están gratis en Ko-fi.", "k11": "<span aria-hidden=\"true\" class=\"ico\">🎮</span>Jugar al Aula de examen n.º 7", "k12": "<span aria-hidden=\"true\" class=\"ico\">☕</span>Apoyar en Ko-fi", "k13": "Gratis en la web", "k14": "Móvil y PC", "k15": "Google Play: en preparación", "k16": "Álbum de 10 gatos", "k17": "Desarrollo en solitario · gratis en la web", "k18": "<b><i>4</i></b><span>juegos para jugar en la web</span>", "k19": "<b><i>10</i></b><span>gatos en el álbum del puzle</span>", "k20": "<b><i>4</i></b><span>prompts de IA prácticos y gratis</span>", "k21": "<b>1<i> persona</i></b><span>de la idea a la publicación</span>", "k22": "Juegos para jugar ahora mismo, sin instalar", "k23": "Todos están en la web, así que basta con tocar el enlace para jugar. En el móvil, algunos se pueden añadir a la pantalla de inicio y usar como una app.", "k24": "<span class=\"tag\">Misterio de examen</span><span class=\"badge\">Google Play en preparación</span>", "k25": "Aula de examen n.º 7: encuentra la señal", "k26": "Hazte vigilante de examen y encuentra las señales de trampa con dispositivos de IA. Pasa por las horas 1 a 3 y descubre la verdad con 26 casos y 4 herramientas.", "k27": "3 horas · 26 casos", "k28": "4 herramientas", "k29": "Instalación como PWA", "k30": "Jugar ahora", "k31": "<span class=\"tag\">Puzle casual</span><span class=\"badge\">Disponible en la web</span>", "k32": "Puzle de fusionar gatos v2 <small>Gatos y sandías v2</small>", "k33": "Un puzle de fusionar gatos iguales para crear gatos más grandes. Apunta el ángulo arrastrando y suelta: el gato rebota en las paredes y cae en otro sitio. Incluye álbum, logros y objetos.", "k34": "Apuntar el ángulo", "k35": "Rebotes en la pared", "k36": "Álbum de 10 · 9 logros", "k37": "3 objetos", "k38": "Jugar ahora", "k39": "<span class=\"tag\">Colección de gatos</span><span class=\"badge\">Disponible en la web</span>", "k40": "Nyangglass <small>NyangGlass</small>", "k41": "Un juego indie para coleccionar y criar gatos. Lo desarrollo en solitario y lo pulo con pruebas automáticas cada noche. Las novedades salen primero en YouTube e Instagram.", "k42": "Colección · Álbum", "k43": "Mejorando con pruebas automáticas", "k44": "Jugar ahora", "k45": "<span class=\"tag\">Misterio en 3 minutos</span><span class=\"badge\">Disponible en la web</span>", "k46": "Sala de contratos: la trampa de la letra pequeña", "k47": "Un juego web corto de misterio en el que comparas las cláusulas de un contrato ficticio con promesas verbales para encontrar la trampa. Es un juego 100 % original y no es asesoría legal real.", "k48": "Partida de 3 minutos", "k49": "Misterio de cotejo de cláusulas", "k50": "Jugar ahora", "k51": "KO-FI · DESCARGA GRATIS", "k52": "4 prompts de IA prácticos<br>para quitarte preocupaciones", "k53": "Son prompts diseñados para que la IA no invente plazos que no existen ni promesas que no hiciste. Son archivos de texto que no necesitan vincular cuentas ni instalar nada, y se descargan gratis en Ko-fi.", "k54": "<span aria-hidden=\"true\" class=\"ico\">☕</span>Conseguirlo gratis en Ko-fi", "k55": "También puedes apoyar con la cantidad que quieras. El apoyo se destina al próximo juego y a los costes del servidor.", "k56": "<span class=\"n\">#01 Ordenar notas</span> <b>Ordena tus notas sin inventar plazos ni responsables</b> <span>Divide el borrador en: confirmado / tareas / hecho / por comprobar / orden sugerido.</span>", "k57": "<span class=\"n\">#02 Chats y correos largos</span> <b>Saca lo esencial y las tareas en 10 segundos</b> <span>Resumen en una frase, hasta 5 puntos clave con su fundamento, y distingue lo decidido de lo que hay que confirmar.</span>", "k58": "<span class=\"n\">#03 Rechazar, pedir, disculparse</span> <b>Respuestas de 2 a 4 frases con tu propio tono</b> <span>No acepta por su cuenta lo que pide la otra persona ni inventa motivos para disculparse.</span>", "k59": "<span class=\"n\">#04 Ahorro, suscripciones, contratos</span> <b>Una tabla comparativa sin condiciones olvidadas</b> <span>Penalizaciones, fecha de fin del descuento y permanencia mínima, lado a lado para cada opción.</span>", "k60": "Canales y contacto", "k61": "Las novedades de nuevos juegos y los apuntes del desarrollo se publican en los canales de abajo. Para colaborar o preguntar, escríbeme por correo.", "k62": "Inicio", "k63": "Bot de comentarios de RadarCat (Comment Bot)", "k64": "Política de privacidad", "k65": "Términos del servicio", "k66": "© 2026 RadarCat (Minsu Kim)"}, "pt": {"k01": "Pular para o conteúdo principal", "k02": "<b>RadarCat</b><span>레이더캣</span>", "k03": "Jogos", "k04": "Prompts grátis", "k05": "Canais", "k06": "Bot de comentários", "k07": "🎮 Sala de prova nº 7", "k08": "<span aria-hidden=\"true\" class=\"dot\"></span>RADARCAT · ESTÚDIO INDIE DE UMA PESSOA SÓ", "k09": "Pequenos jogos de gatos,<br>feitos sozinho,<br><em>publicados na hora.</em>", "k10": "A RadarCat é o estúdio indie de uma pessoa só de <b>Minsu Kim</b>. Faço tudo sozinho, do design e do código à arte e ao som, e publico para você jogar <b>na web, sem instalar nada</b>: o jogo de mistério de fiscal de prova \"Sala de prova nº 7\", um quebra-cabeça de unir gatos e o jogo de coleção \"Nyangglass\". Os prompts práticos que uso todo dia como criador com IA também estão de graça no Ko-fi.", "k11": "<span aria-hidden=\"true\" class=\"ico\">🎮</span>Jogar Sala de prova nº 7", "k12": "<span aria-hidden=\"true\" class=\"ico\">☕</span>Apoiar no Ko-fi", "k13": "Grátis na web", "k14": "Celular e PC", "k15": "Google Play: em preparação", "k16": "Álbum com 10 gatos", "k17": "Desenvolvimento solo · grátis na web", "k18": "<b><i>4</i></b><span>jogos para jogar na web</span>", "k19": "<b><i>10</i></b><span>gatos no álbum do quebra-cabeça</span>", "k20": "<b><i>4</i></b><span>prompts de IA práticos e grátis</span>", "k21": "<b>1<i> pessoa</i></b><span>do planejamento à publicação</span>", "k22": "Jogos para jogar agora, sem instalar", "k23": "Todos estão na web, então basta tocar no link para jogar. No celular, alguns podem ser adicionados à tela inicial e usados como um app.", "k24": "<span class=\"tag\">Mistério de fiscal de prova</span><span class=\"badge\">Google Play em preparação</span>", "k25": "Sala de prova nº 7: encontre o sinal", "k26": "Seja o fiscal da prova e encontre os sinais de cola com dispositivos de IA. Passe pelos períodos 1 a 3 e descubra a verdade com 26 casos e 4 ferramentas.", "k27": "3 períodos · 26 casos", "k28": "4 ferramentas", "k29": "Instalação como PWA", "k30": "Jogar agora", "k31": "<span class=\"tag\">Quebra-cabeça casual</span><span class=\"badge\">Disponível na web</span>", "k32": "Quebra-cabeça de unir gatos v2 <small>Gatos e melancias v2</small>", "k33": "Um quebra-cabeça de unir gatos iguais para formar gatos maiores. Mire o ângulo arrastando e solte: o gato quica nas paredes e cai em outro lugar. Tem álbum, conquistas e itens.", "k34": "Mira por ângulo", "k35": "Quicadas na parede", "k36": "Álbum de 10 · 9 conquistas", "k37": "3 itens", "k38": "Jogar agora", "k39": "<span class=\"tag\">Coleção de gatos</span><span class=\"badge\">Disponível na web</span>", "k40": "Nyangglass <small>NyangGlass</small>", "k41": "Um jogo indie de coletar e criar gatos. Está sendo feito por uma pessoa só e polido com testes automáticos toda noite. As novidades saem primeiro no YouTube e no Instagram.", "k42": "Coleção · Álbum", "k43": "Melhorando com testes automáticos", "k44": "Jogar agora", "k45": "<span class=\"tag\">Mistério de 3 minutos</span><span class=\"badge\">Disponível na web</span>", "k46": "Sala de contratos: a armadilha das letras miúdas", "k47": "Um jogo web curto de mistério em que você compara as cláusulas de um contrato fictício com promessas verbais para achar a armadilha. É um jogo 100% original e não é aconselhamento jurídico real.", "k48": "Partida de 3 minutos", "k49": "Mistério de conferência de cláusulas", "k50": "Jogar agora", "k51": "KO-FI · DOWNLOAD GRÁTIS", "k52": "4 prompts de IA práticos<br>para aliviar as preocupações do dia a dia", "k53": "São prompts feitos para que a IA não invente prazos que não existem nem promessas que você não fez. São arquivos de texto que não exigem vincular conta nem instalar nada, e estão de graça no Ko-fi.", "k54": "<span aria-hidden=\"true\" class=\"ico\">☕</span>Baixar grátis no Ko-fi", "k55": "Você também pode apoiar com o valor que quiser. O apoio vai para o próximo jogo e para os custos do servidor.", "k56": "<span class=\"n\">#01 Organizar anotações</span> <b>Organiza sem inventar prazos nem responsáveis que não estão na anotação</b> <span>Divide o rascunho em: confirmado / tarefas / concluído / precisa conferir / ordem sugerida.</span>", "k57": "<span class=\"n\">#02 Chats e e-mails longos</span> <b>Tire o essencial e as tarefas em 10 segundos</b> <span>Resumo em uma frase, até 5 pontos-chave com a base de cada um, separando o que foi decidido do que precisa ser confirmado.</span>", "k58": "<span class=\"n\">#03 Recusar, pedir, pedir desculpas</span> <b>Respostas de 2 a 4 frases no seu jeito de falar</b> <span>Não aceita por conta própria o que a outra pessoa pede e não inventa motivos para pedir desculpas.</span>", "k59": "<span class=\"n\">#04 Poupança, assinaturas, contratos</span> <b>Uma tabela comparativa sem condições esquecidas</b> <span>Multas, data de fim do desconto e prazo mínimo, lado a lado para cada opção.</span>", "k60": "Canais e contato", "k61": "Novidades de novos jogos e anotações do desenvolvimento saem nos canais abaixo. Para parcerias ou dúvidas, mande um e-mail.", "k62": "Início", "k63": "Bot de comentários da RadarCat (Comment Bot)", "k64": "Política de Privacidade", "k65": "Termos de Serviço", "k66": "© 2026 RadarCat (Minsu Kim)"}}, "A": {"레이더캣 홈": {"en": "RadarCat home", "ja": "レーダーキャット ホーム", "vi": "Trang chủ RadarCat", "zh": "RadarCat 首页", "es": "Inicio de RadarCat", "pt": "Início da RadarCat"}, "주요 메뉴": {"en": "Main menu", "ja": "メインメニュー", "vi": "Menu chính", "zh": "主菜单", "es": "Menú principal", "pt": "Menu principal"}, "레이더 신호를 두른 고양이 마스코트": {"en": "Cat mascot wrapped in radar signals", "ja": "レーダー信号をまとった猫のマスコット", "vi": "Linh vật mèo bao quanh bởi tín hiệu radar", "zh": "被雷达信号环绕的猫咪吉祥物", "es": "Mascota gato rodeada de señales de radar", "pt": "Mascote gato cercado por sinais de radar"}, "레이더캣 숫자로 보기": {"en": "RadarCat in numbers", "ja": "数字で見るレーダーキャット", "vi": "RadarCat qua các con số", "zh": "数字看 RadarCat", "es": "RadarCat en cifras", "pt": "RadarCat em números"}, "메뉴 열기": {"en": "Open menu", "ja": "メニューを開く", "vi": "Mở menu", "zh": "打开菜单", "es": "Abrir menú", "pt": "Abrir menu"}, "모바일 메뉴": {"en": "Mobile menu", "ja": "モバイルメニュー", "vi": "Menu di động", "zh": "移动菜单", "es": "Menú móvil", "pt": "Menu móvel"}, "게임 종류로 걸러 보기": {"en": "Filter games by type", "ja": "ゲームの種類で絞り込む", "vi": "Lọc game theo thể loại", "zh": "按类型筛选游戏", "es": "Filtrar juegos por tipo", "pt": "Filtrar jogos por tipo"}}, "META": {"title": {"ko": "RadarCat · 레이더캣 — 1인 인디게임 스튜디오 김민수", "en": "RadarCat · Solo indie game studio by Minsu Kim", "ja": "RadarCat · キム・ミンスの1人インディーゲームスタジオ", "vi": "RadarCat · Studio game indie một người của Kim Minsu", "zh": "RadarCat · 金民秀的个人独立游戏工作室", "es": "RadarCat · Estudio indie de una persona de Minsu Kim", "pt": "RadarCat · Estúdio indie de uma pessoa só de Minsu Kim"}, "description": {"ko": "레이더캣(RadarCat)은 김민수 1인 인디게임 스튜디오입니다. 제7시험장·냥글라스·레트로 아케이드까지 웹게임 9종을 설치 없이 바로 플레이할 수 있고, 회계·세무·IT 자격을 바탕으로 AI 업무 자동화 외주도 합니다.", "en": "RadarCat is the one-person indie game studio of Minsu Kim. Nine web games, from the CSAT-proctor mystery to a 1994-style arcade line, run right in the browser, and hands-on accounting, tax and IT certification underpins the AI automation work.", "ja": "RadarCat(レーダーキャット)はキム・ミンスの1人インディーゲームスタジオです。試験監督ミステリー『第7試験場』、猫のマージパズル、ニャングラス、レトロアーケードまでWebゲーム9本をインストール不要で遊べます。", "vi": "RadarCat là studio game indie một người của Kim Minsu. Chơi ngay trên web game trinh thám \"Phòng thi số 7\", game ghép mèo và Nyangglass, và nhận miễn phí 4 prompt AI thực dụng trên Ko-fi.", "zh": "RadarCat 是金民秀的个人独立游戏工作室。可直接在网页上玩监考推理游戏《第七考场》、猫咪合成益智游戏和 Nyangglass,并在 Ko-fi 免费获取 4 个实用 AI 提示词。", "es": "RadarCat es el estudio indie de una persona de Minsu Kim. Juega en la web al misterio \"Aula de examen n.º 7\", al puzle de gatos y a Nyangglass, y consigue 4 prompts de IA prácticos gratis en Ko-fi.", "pt": "A RadarCat é o estúdio indie de uma pessoa só de Minsu Kim. Jogue na web o mistério \"Sala de prova nº 7\", o quebra-cabeça de gatos e o Nyangglass, e baixe 4 prompts de IA práticos grátis no Ko-fi."}}, "LANGS": {"ko": "ko", "en": "en", "ja": "ja", "vi": "vi", "zh": "zh-Hans", "es": "es", "pt": "pt-BR"}};
 var EXT={
  "k18":{"en":"<b><i>5</i></b><span>games playable on the web</span>","ja":"<b><i>5</i>\u672c</b><span>Web\u3067\u3059\u3050\u904a\u3079\u308b\u30b2\u30fc\u30e0</span>","vi":"<b><i>5</i></b><span>game ch\u01a1i ngay tr\u00ean web</span>","zh":"<b><i>5</i>\u6b3e</b><span>\u7f51\u9875\u76f4\u63a5\u73a9\u7684\u6e38\u620f</span>","es":"<b><i>5</i></b><span>juegos para jugar en la web</span>","pt":"<b><i>5</i></b><span>jogos para jogar na web</span>"},
  "k67":{"en":"Support","ja":"\u652f\u63f4","vi":"\u1ee6ng h\u1ed9","zh":"\u652f\u6301","es":"Apoyar","pt":"Apoiar"},
@@ -688,6 +1060,46 @@ var EXT={
  "k90":{"en":"Team battles \u00b7 gear","ja":"\u7de8\u6210\u30d0\u30c8\u30eb\u30fb\u88c5\u5099\u5f37\u5316","vi":"\u0110\u1ed9i h\u00ecnh \u00b7 trang b\u1ecb","zh":"\u7f16\u961f\u6218\u6597 \u00b7 \u88c5\u5907\u5f3a\u5316","es":"Batallas \u00b7 equipo","pt":"Batalhas \u00b7 equipamentos"}
 };
 Object.keys(EXT).forEach(function(key){var bag=EXT[key];Object.keys(bag).forEach(function(l){if(D.T[l])D.T[l][key]=bag[l];});});
+var NX={
+ "k91":{"en":"About","ja":"\u7d39\u4ecb\u30fb\u8cc7\u683c","vi":"Gi\u1edbi thi\u1ec7u & ch\u1ee9ng ch\u1ec9","zh":"\u4ecb\u7ecd\u00b7\u8d44\u683c","es":"Sobre m\u00ed y t\u00edtulos","pt":"Sobre mim e certificados"},
+ "k92":{"en":"AI services","ja":"AI\u5916\u6ce8","vi":"D\u1ecbch v\u1ee5 AI","zh":"AI \u5916\u5305","es":"Servicios de IA","pt":"Servi\u00e7os de IA"},
+ "k93":{"en":"<b><i>9</i></b><span>games playable on the web</span>","ja":"<b><i>9</i>\u672c</b><span>Web\u3067\u3059\u3050\u904a\u3079\u308b\u30b2\u30fc\u30e0</span>","vi":"<b><i>9</i></b><span>game ch\u01a1i ngay tr\u00ean web</span>","zh":"<b><i>9</i>\u6b3e</b><span>\u7f51\u9875\u76f4\u63a5\u73a9\u7684\u6e38\u620f</span>","es":"<b><i>9</i></b><span>juegos para jugar en la web</span>","pt":"<b><i>9</i></b><span>jogos para jogar na web</span>"},
+ "k94":{"en":"<b><i>4</i></b><span>practical certifications</span>","ja":"<b><i>4</i>\u7a2e</b><span>\u5b9f\u52d9\u8cc7\u683c</span>","vi":"<b><i>4</i></b><span>ch\u1ee9ng ch\u1ec9 th\u1ef1c h\u00e0nh</span>","zh":"<b><i>4</i>\u9879</b><span>\u5b9e\u52a1\u8d44\u683c</span>","es":"<b><i>4</i></b><span>t\u00edtulos pr\u00e1cticos</span>","pt":"<b><i>4</i></b><span>certificados pr\u00e1ticos</span>"},
+ "k95":{"en":"<b><i>3</i></b><span>AI services on Kmong</span>","ja":"<b><i>3</i>\u7a2e</b><span>Kmong\u306eAI\u30fb\u81ea\u52d5\u5316\u30b5\u30fc\u30d3\u30b9</span>","vi":"<b><i>3</i></b><span>d\u1ecbch v\u1ee5 AI tr\u00ean Kmong</span>","zh":"<b><i>3</i>\u9879</b><span>Kmong AI \u670d\u52a1</span>","es":"<b><i>3</i></b><span>servicios de IA en Kmong</span>","pt":"<b><i>3</i></b><span>servi\u00e7os de IA no Kmong</span>"},
+ "k96":{"en":"I make games,<br>and cut repetitive work.","ja":"\u30b2\u30fc\u30e0\u3092\u4f5c\u308a\u3001<br>\u7e70\u308a\u8fd4\u3057\u696d\u52d9\u3092\u6e1b\u3089\u3057\u307e\u3059","vi":"L\u00e0m game,<br>v\u00e0 gi\u1ea3m vi\u1ec7c l\u1eb7p l\u1ea1i.","zh":"\u505a\u6e38\u620f,\u4e5f\u51cf\u5c11\u91cd\u590d\u5de5\u4f5c","es":"Hago juegos<br>y reduzco el trabajo repetitivo.","pt":"Fa\u00e7o jogos<br>e reduzo trabalho repetitivo."},
+ "k97":{"en":"RadarCat is the one-person studio of <b>Minsu Kim</b>. I build the whole thing myself \u2014 planning, code, pixel art and sound \u2014 and I bring hands-on accounting, tax and IT operations experience to it. That is why games and AI office automation come from the same pair of hands.","ja":"RadarCat\u306f<b>\u30ad\u30e0\u30fb\u30df\u30f3\u30b9</b>\u306e1\u4eba\u30b9\u30bf\u30b8\u30aa\u3067\u3059\u3002\u4f01\u753b\u30fb\u30b3\u30fc\u30c9\u30fb\u30d4\u30af\u30bb\u30eb\u30a2\u30fc\u30c8\u30fb\u30b5\u30a6\u30f3\u30c9\u307e\u3067\u81ea\u5206\u3067\u4f5c\u308a\u3001\u4f1a\u8a08\u30fb\u7a0e\u52d9\u3068IT\u904b\u7528\u306e\u8cc7\u683c\u3067\u5b9f\u52d9\u3082\u898b\u3066\u304d\u307e\u3057\u305f\u3002\u30b2\u30fc\u30e0\u3068AI\u696d\u52d9\u81ea\u52d5\u5316\u3092\u540c\u3058\u624b\u3067\u4f5c\u3063\u3066\u3044\u308b\u7406\u7531\u3067\u3059\u3002","vi":"RadarCat l\u00e0 studio m\u1ed9t ng\u01b0\u1eddi c\u1ee7a <b>Kim Minsu</b>. M\u00ecnh t\u1ef1 l\u00e0m t\u1eeb \u00fd t\u01b0\u1edfng, m\u00e3 ngu\u1ed3n, pixel art \u0111\u1ebfn \u00e2m thanh, v\u00e0 c\u00f3 kinh nghi\u1ec7m th\u1ef1c t\u1ebf v\u1ec1 k\u1ebf to\u00e1n, thu\u1ebf v\u00e0 v\u1eadn h\u00e0nh h\u1ec7 th\u1ed1ng. V\u00ec v\u1eady game v\u00e0 t\u1ef1 \u0111\u1ed9ng ho\u00e1 c\u00f4ng vi\u1ec7c b\u1eb1ng AI \u0111\u1ec1u t\u1eeb c\u00f9ng m\u1ed9t \u0111\u00f4i tay.","zh":"RadarCat \u662f<b>\u91d1\u6c11\u79c0</b>\u7684\u4e2a\u4eba\u5de5\u4f5c\u5ba4\u3002\u7b56\u5212\u3001\u4ee3\u7801\u3001\u50cf\u7d20\u753b\u548c\u97f3\u6548\u90fd\u7531\u6211\u81ea\u5df1\u5b8c\u6210,\u5e76\u62e5\u6709\u4f1a\u8ba1\u00b7\u7a0e\u52a1\u548c IT \u8fd0\u7ef4\u8d44\u683c\u3002\u6e38\u620f\u4e0e AI \u529e\u516c\u81ea\u52a8\u5316\u51fa\u81ea\u540c\u4e00\u53cc\u624b,\u539f\u56e0\u5c31\u5728\u8fd9\u91cc\u3002","es":"RadarCat es el estudio de una sola persona de <b>Minsu Kim</b>. Hago todo el proceso \u2014planificaci\u00f3n, c\u00f3digo, pixel art y sonido\u2014 y aporto experiencia pr\u00e1ctica en contabilidad, impuestos y sistemas. Por eso los juegos y la automatizaci\u00f3n con IA salen de las mismas manos.","pt":"A RadarCat \u00e9 o est\u00fadio de uma pessoa s\u00f3 de <b>Minsu Kim</b>. Fa\u00e7o tudo \u2014 planejamento, c\u00f3digo, pixel art e som \u2014 e trago experi\u00eancia pr\u00e1tica em contabilidade, impostos e sistemas. \u00c9 por isso que jogos e automa\u00e7\u00e3o de escrit\u00f3rio com IA saem das mesmas m\u00e3os."},
+ "k98":{"en":"Solo dev \u00b7 AI automation","ja":"1\u4eba\u958b\u767a \u00b7 AI\u81ea\u52d5\u5316","vi":"L\u00e0m m\u1ed9t m\u00ecnh \u00b7 t\u1ef1 \u0111\u1ed9ng ho\u00e1 b\u1eb1ng AI","zh":"\u4e2a\u4eba\u5f00\u53d1 \u00b7 AI \u81ea\u52a8\u5316","es":"Desarrollo en solitario \u00b7 automatizaci\u00f3n con IA","pt":"Desenvolvimento solo \u00b7 automa\u00e7\u00e3o com IA"},
+ "k99":{"en":"Games run on the web with nothing to install. Automation is built to fit the client's own environment. Both only ship after I have used them myself.","ja":"\u30b2\u30fc\u30e0\u306fWeb\u3067\u30a4\u30f3\u30b9\u30c8\u30fc\u30eb\u4e0d\u8981\u3002\u81ea\u52d5\u5316\u306f\u4f9d\u983c\u8005\u306e\u74b0\u5883\u306e\u307e\u307e\u3002\u3069\u3061\u3089\u3082\u81ea\u5206\u3067\u4f7f\u3063\u3066\u304b\u3089\u7d0d\u54c1\u3057\u307e\u3059\u3002","vi":"Game ch\u1ea1y tr\u00ean web, kh\u00f4ng c\u1ea7n c\u00e0i \u0111\u1eb7t. T\u1ef1 \u0111\u1ed9ng ho\u00e1 \u0111\u01b0\u1ee3c l\u00e0m theo \u0111\u00fang m\u00f4i tr\u01b0\u1eddng c\u1ee7a ng\u01b0\u1eddi \u0111\u1eb7t. C\u1ea3 hai ch\u1ec9 \u0111\u01b0\u1ee3c giao sau khi m\u00ecnh \u0111\u00e3 d\u00f9ng th\u1eed.","zh":"\u6e38\u620f\u5728\u7f51\u9875\u4e0a\u76f4\u63a5\u73a9,\u65e0\u9700\u5b89\u88c5;\u81ea\u52a8\u5316\u6309\u5bf9\u65b9\u539f\u6709\u73af\u5883\u642d\u5efa\u3002\u4e24\u8005\u90fd\u662f\u6211\u4eb2\u81ea\u7528\u8fc7\u624d\u4ea4\u4ed8\u3002","es":"Los juegos funcionan en la web sin instalar nada. La automatizaci\u00f3n se construye sobre el entorno del cliente. Todo se entrega despu\u00e9s de usarlo yo mismo.","pt":"Os jogos rodam na web sem instalar nada. A automa\u00e7\u00e3o \u00e9 feita no ambiente do pr\u00f3prio cliente. Os dois s\u00f3 s\u00e3o entregues depois de eu usar."},
+ "k100":{"en":"<li>Game design & development</li><li>Pixel art & UI</li><li>Prompt engineering</li><li>Workflow automation \u00b7 Python, Sheets</li><li>Tax & accounting practice</li><li>Design & video editing</li>","ja":"<li>\u30b2\u30fc\u30e0\u4f01\u753b\u30fb\u958b\u767a</li><li>\u30d4\u30af\u30bb\u30eb\u30a2\u30fc\u30c8\u30fbUI</li><li>AI\u30d7\u30ed\u30f3\u30d7\u30c8\u8a2d\u8a08</li><li>\u696d\u52d9\u81ea\u52d5\u5316 \u00b7 Python\u30fb\u30b9\u30d7\u30ec\u30c3\u30c9\u30b7\u30fc\u30c8</li><li>\u7a0e\u52d9\u30fb\u4f1a\u8a08\u5b9f\u52d9</li><li>\u30c7\u30b6\u30a4\u30f3\u30fb\u52d5\u753b\u7de8\u96c6</li>","vi":"<li>Thi\u1ebft k\u1ebf & ph\u00e1t tri\u1ec3n game</li><li>Pixel art & UI</li><li>Thi\u1ebft k\u1ebf prompt</li><li>T\u1ef1 \u0111\u1ed9ng ho\u00e1 \u00b7 Python, b\u1ea3ng t\u00ednh</li><li>Th\u1ef1c h\u00e0nh thu\u1ebf & k\u1ebf to\u00e1n</li><li>Thi\u1ebft k\u1ebf & d\u1ef1ng video</li>","zh":"<li>\u6e38\u620f\u7b56\u5212\u00b7\u5f00\u53d1</li><li>\u50cf\u7d20\u753b\u00b7\u754c\u9762</li><li>AI \u63d0\u793a\u8bcd\u8bbe\u8ba1</li><li>\u529e\u516c\u81ea\u52a8\u5316 \u00b7 Python\u00b7\u8868\u683c</li><li>\u7a0e\u52a1\u00b7\u4f1a\u8ba1\u5b9e\u52a1</li><li>\u8bbe\u8ba1\u00b7\u89c6\u9891\u526a\u8f91</li>","es":"<li>Dise\u00f1o y desarrollo de juegos</li><li>Pixel art y UI</li><li>Dise\u00f1o de prompts</li><li>Automatizaci\u00f3n \u00b7 Python y hojas de c\u00e1lculo</li><li>Pr\u00e1ctica fiscal y contable</li><li>Dise\u00f1o y edici\u00f3n de v\u00eddeo</li>","pt":"<li>Design e desenvolvimento de jogos</li><li>Pixel art e UI</li><li>Design de prompts</li><li>Automa\u00e7\u00e3o \u00b7 Python e planilhas</li><li>Pr\u00e1tica fiscal e cont\u00e1bil</li><li>Design e edi\u00e7\u00e3o de v\u00eddeo</li>"},
+ "k101":{"en":"Certifications <span>4</span>","ja":"\u4fdd\u6709\u8cc7\u683c <span>4\u7a2e</span>","vi":"Ch\u1ee9ng ch\u1ec9 <span>4</span>","zh":"\u6301\u6709\u8d44\u683c <span>4 \u9879</span>","es":"T\u00edtulos <span>4</span>","pt":"Certificados <span>4</span>"},
+ "k102":{"en":"Only the name and the issuing body are published. Years, credential numbers and personal details are not.","ja":"\u8cc7\u683c\u540d\u3068\u767a\u884c\u6a5f\u95a2\u306e\u307f\u516c\u958b\u3057\u3066\u3044\u307e\u3059\u3002\u53d6\u5f97\u5e74\u30fb\u8cc7\u683c\u756a\u53f7\u30fb\u500b\u4eba\u60c5\u5831\u306f\u63b2\u8f09\u3057\u307e\u305b\u3093\u3002","vi":"Ch\u1ec9 c\u00f4ng khai t\u00ean ch\u1ee9ng ch\u1ec9 v\u00e0 n\u01a1i c\u1ea5p. Kh\u00f4ng \u0111\u0103ng n\u0103m c\u1ea5p, s\u1ed1 ch\u1ee9ng ch\u1ec9 hay th\u00f4ng tin c\u00e1 nh\u00e2n.","zh":"\u53ea\u516c\u5f00\u8d44\u683c\u540d\u79f0\u548c\u53d1\u8bc1\u673a\u6784,\u4e0d\u516c\u5f00\u53d6\u5f97\u5e74\u4efd\u3001\u8d44\u683c\u7f16\u53f7\u548c\u4e2a\u4eba\u4fe1\u606f\u3002","es":"Solo se publican el nombre y el organismo emisor. No se publican a\u00f1os, n\u00fameros de t\u00edtulo ni datos personales.","pt":"Publico apenas o nome e a entidade emissora. Anos, n\u00fameros de certificado e dados pessoais n\u00e3o s\u00e3o publicados."},
+ "k103":{"en":"All","ja":"\u3059\u3079\u3066","vi":"T\u1ea5t c\u1ea3","zh":"\u5168\u90e8","es":"Todos","pt":"Todos"},
+ "k104":{"en":"Mystery","ja":"\u63a8\u7406","vi":"Trinh th\u00e1m","zh":"\u63a8\u7406","es":"Misterio","pt":"Mist\u00e9rio"},
+ "k105":{"en":"Puzzle","ja":"\u30d1\u30ba\u30eb","vi":"Gi\u1ea3i \u0111\u1ed1","zh":"\u76ca\u667a","es":"Puzle","pt":"Quebra-cabe\u00e7a"},
+ "k106":{"en":"Simulation","ja":"\u30b7\u30df\u30e5\u30ec\u30fc\u30b7\u30e7\u30f3","vi":"M\u00f4 ph\u1ecfng","zh":"\u6a21\u62df","es":"Simulaci\u00f3n","pt":"Simula\u00e7\u00e3o"},
+ "k107":{"en":"Collect & battle","ja":"\u53ce\u96c6\u30fb\u30d0\u30c8\u30eb","vi":"S\u01b0u t\u1eadp","zh":"\u6536\u96c6\u00b7\u6218\u6597","es":"Colecci\u00f3n","pt":"Cole\u00e7\u00e3o"},
+ "k108":{"en":"Arcade","ja":"\u30a2\u30fc\u30b1\u30fc\u30c9","vi":"Arcade","zh":"\u8857\u673a","es":"Arcade","pt":"Arcade"},
+ "k109":{"en":"Retro arcade line","ja":"\u30ec\u30c8\u30ed\u30a2\u30fc\u30b1\u30fc\u30c9\u30e9\u30a4\u30f3","vi":"D\u00f2ng arcade retro","zh":"\u590d\u53e4\u8857\u673a\u7cfb\u5217","es":"L\u00ednea arcade retro","pt":"Linha arcade retr\u00f4"},
+ "k110":{"en":"Four short games that copy the screens of the era, from the 1994 arcade to the 2001 feature phone. All of them run in the browser, no install.","ja":"1994\u5e74\u306e\u30b2\u30fc\u30e0\u30bb\u30f3\u30bf\u30fc\u304b\u30892001\u5e74\u306e\u30d5\u30a3\u30fc\u30c1\u30e3\u30fc\u30d5\u30a9\u30f3\u307e\u3067\u3001\u5f53\u6642\u306e\u753b\u9762\u3092\u305d\u306e\u307e\u307e\u771f\u4f3c\u305f\u77ed\u3044\u30b2\u30fc\u30e04\u672c\u3002\u3059\u3079\u3066\u30a4\u30f3\u30b9\u30c8\u30fc\u30eb\u4e0d\u8981\u3067Web\u3067\u52d5\u304d\u307e\u3059\u3002","vi":"B\u1ed1n game ng\u1eafn m\u00f4 ph\u1ecfng m\u00e0n h\u00ecnh th\u1eddi \u0111\u00f3, t\u1eeb game center 1994 \u0111\u1ebfn \u0111i\u1ec7n tho\u1ea1i ph\u00edm 2001. T\u1ea5t c\u1ea3 ch\u1ea1y ngay tr\u00ean tr\u00ecnh duy\u1ec7t.","zh":"\u4ece 1994 \u5e74\u7684\u6e38\u620f\u5385\u5230 2001 \u5e74\u7684\u529f\u80fd\u673a,\u7167\u7740\u5f53\u5e74\u753b\u9762\u505a\u7684 4 \u6b3e\u77ed\u6e38\u620f\u3002\u5168\u90e8\u65e0\u9700\u5b89\u88c5,\u5728\u7f51\u9875\u76f4\u63a5\u8fd0\u884c\u3002","es":"Cuatro juegos cortos que imitan las pantallas de la \u00e9poca, del sal\u00f3n recreativo de 1994 al m\u00f3vil de 2001. Todos funcionan en el navegador.","pt":"Quatro jogos curtos que imitam as telas da \u00e9poca, do fliperama de 1994 ao celular de 2001. Todos rodam no navegador."},
+ "k111":{"en":"A cat-paddle brick breaker with multiball and laser items, and boss bricks."},
+ "k112":{"en":"A street-stall bungeoppang tycoon: pour the batter, add the filling, flip on time and take the orders."},
+ "k113":{"en":"Three 100-won arcade machines: rock-paper-scissors roulette, capsule album and timing catch."},
+ "k114":{"en":"A one-hand mini RPG for feature phones. Auto-attack through the dungeon and time your skills and potions for the boss."},
+ "k115":{"en":"Play","ja":"\u30d7\u30ec\u30a4","vi":"Ch\u01a1i","zh":"\u5f00\u59cb\u6e38\u620f","es":"Jugar","pt":"Jogar"},
+ "k116":{"en":"I also take on<br>AI automation work.","ja":"\u7e70\u308a\u8fd4\u3057\u696d\u52d9\u3092\u6e1b\u3089\u3059<br>AI\u5916\u6ce8\u3082\u3057\u3066\u3044\u307e\u3059","vi":"M\u00ecnh c\u0169ng nh\u1eadn<br>vi\u1ec7c t\u1ef1 \u0111\u1ed9ng ho\u00e1 b\u1eb1ng AI.","zh":"\u4e5f\u627f\u63a5\u51cf\u5c11\u91cd\u590d\u5de5\u4f5c\u7684<br>AI \u5916\u5305","es":"Tambi\u00e9n acepto<br>trabajos de automatizaci\u00f3n con IA.","pt":"Tamb\u00e9m aceito<br>trabalhos de automa\u00e7\u00e3o com IA."},
+ "k117":{"en":"From ready-to-copy material for meetings and reports to automation that actually runs, there are three services on Kmong. We talk by message before the order and fix the scope and working days first.","ja":"\u4f1a\u8b70\u30fb\u5831\u544a\u66f8\u306e\u6574\u7406\u8cc7\u6599\u304b\u3089\u3001\u5b9f\u969b\u306b\u52d5\u304f\u81ea\u52d5\u5316\u307e\u3067\u3001Kmong\u30673\u3064\u8ca9\u58f2\u3057\u3066\u3044\u307e\u3059\u3002\u6ce8\u6587\u524d\u306b\u30e1\u30c3\u30bb\u30fc\u30b8\u3067\u76f8\u8ac7\u3057\u3001\u53ef\u5426\u3068\u4f5c\u696d\u65e5\u6570\u3092\u5148\u306b\u6c7a\u3081\u307e\u3059\u3002","vi":"T\u1eeb t\u00e0i li\u1ec7u h\u1ecdp v\u00e0 b\u00e1o c\u00e1o copy l\u00e0 d\u00f9ng \u0111\u01b0\u1ee3c \u0111\u1ebfn t\u1ef1 \u0111\u1ed9ng ho\u00e1 th\u1ef1c s\u1ef1 ch\u1ea1y, c\u00f3 ba d\u1ecbch v\u1ee5 tr\u00ean Kmong. Trao \u0111\u1ed5i qua tin nh\u1eafn tr\u01b0\u1edbc khi \u0111\u1eb7t v\u00e0 ch\u1ed1t ph\u1ea1m vi, s\u1ed1 ng\u00e0y tr\u01b0\u1edbc.","zh":"\u4ece\u4f1a\u8bae\u3001\u62a5\u544a\u6574\u7406\u8d44\u6599\u5230\u771f\u6b63\u8dd1\u8d77\u6765\u7684\u81ea\u52a8\u5316,\u5728 Kmong \u4e0a\u6709\u4e09\u9879\u670d\u52a1\u3002\u4e0b\u5355\u524d\u5148\u7528\u6d88\u606f\u6c9f\u901a,\u5148\u5b9a\u80fd\u5426\u505a\u548c\u5de5\u671f\u3002","es":"Desde material listo para copiar sobre reuniones e informes hasta automatizaciones que de verdad funcionan, hay tres servicios en Kmong. Hablamos por mensaje antes del pedido y fijamos el alcance y los d\u00edas.","pt":"De material pronto para copiar sobre reuni\u00f5es e relat\u00f3rios at\u00e9 automa\u00e7\u00f5es que realmente funcionam, s\u00e3o tr\u00eas servi\u00e7os no Kmong. Conversamos por mensagem antes do pedido e definimos o escopo e os dias."},
+ "k118":{"en":"Five prompts to copy straight into your AI: long-text summary, reply drafts, option comparison, post-meeting cleanup and the weekly report. No install, no account linking."},
+ "k119":{"en":"One working automation built the way you already work \u2014 Telegram, Google Sheets or a desktop icon \u2014 handed over with an illustrated manual."},
+ "k120":{"en":"The order of starting a side income, in six documents and four copy-paste prompts. It promises no earnings; it is a manual that makes you check the same numbers every day."},
+ "k121":{"en":"View on Kmong","ja":"Kmong\u3067\u898b\u308b","vi":"Xem tr\u00ean Kmong","zh":"\u5728 Kmong \u67e5\u770b","es":"Ver en Kmong","pt":"Ver no Kmong"},
+ "k122":{"en":"Prices, packages and reviews are on each Kmong page. For questions, use the Kmong message or the email below.","ja":"\u4fa1\u683c\u30fb\u30d1\u30c3\u30b1\u30fc\u30b8\u30fb\u30ec\u30d3\u30e5\u30fc\u306fKmong\u306e\u5404\u30da\u30fc\u30b8\u3067\u78ba\u8a8d\u3067\u304d\u307e\u3059\u3002\u76f8\u8ac7\u306fKmong\u30e1\u30c3\u30bb\u30fc\u30b8\u304b\u4e0b\u306e\u30e1\u30fc\u30eb\u3078\u3002","vi":"Gi\u00e1, g\u00f3i v\u00e0 \u0111\u00e1nh gi\u00e1 c\u00f3 tr\u00ean t\u1eebng trang Kmong. C\u1ea7n h\u1ecfi, d\u00f9ng tin nh\u1eafn Kmong ho\u1eb7c email b\u00ean d\u01b0\u1edbi.","zh":"\u4ef7\u683c\u3001\u5957\u9910\u548c\u8bc4\u4ef7\u53ef\u5728 Kmong \u5404\u5546\u54c1\u9875\u67e5\u770b\u3002\u54a8\u8be2\u8bf7\u7528 Kmong \u6d88\u606f\u6216\u4e0b\u65b9\u90ae\u7bb1\u3002","es":"Precios, paquetes y rese\u00f1as est\u00e1n en cada p\u00e1gina de Kmong. Para consultas, usa el mensaje de Kmong o el correo de abajo.","pt":"Pre\u00e7os, pacotes e avalia\u00e7\u00f5es est\u00e3o em cada p\u00e1gina do Kmong. Para d\u00favidas, use a mensagem do Kmong ou o e-mail abaixo."},
+ "k123":{"en":"Kmong profile \u00b7 RadarCat","ja":"Kmong\u30d7\u30ed\u30d5\u30a3\u30fc\u30eb \u00b7 \u30ec\u30fc\u30c0\u30fc\u30ad\u30e3\u30c3\u30c8","vi":"H\u1ed3 s\u01a1 Kmong \u00b7 RadarCat","zh":"Kmong \u4e3b\u9875 \u00b7 RadarCat","es":"Perfil de Kmong \u00b7 RadarCat","pt":"Perfil no Kmong \u00b7 RadarCat"},
+ "k124":{"en":"NOW","ja":"\u4eca","vi":"HI\u1ec6N T\u1ea0I","zh":"\u6700\u8fd1","es":"AHORA","pt":"AGORA"},
+ "k125":{"en":"<li>Preparing The Seventh Classroom for Google Play</li><li>Running three AI services on Kmong</li><li>Polishing the retro arcade line</li>","ja":"<li>\u7b2c7\u8a66\u9a13\u5834\u306eGoogle Play\u516c\u958b\u6e96\u5099</li><li>Kmong\u3067AI\u30fb\u81ea\u52d5\u5316\u5546\u54c13\u7a2e\u3092\u904b\u55b6</li><li>\u30ec\u30c8\u30ed\u30a2\u30fc\u30b1\u30fc\u30c9\u30e9\u30a4\u30f3\u3092\u7d9a\u3051\u3066\u78e8\u3044\u3066\u3044\u308b</li>","vi":"<li>Chu\u1ea9n b\u1ecb \u0111\u01b0a Ph\u00f2ng thi s\u1ed1 7 l\u00ean Google Play</li><li>V\u1eadn h\u00e0nh 3 d\u1ecbch v\u1ee5 AI tr\u00ean Kmong</li><li>Ti\u1ebfp t\u1ee5c ho\u00e0n thi\u1ec7n d\u00f2ng arcade retro</li>","zh":"<li>\u300a\u7b2c\u4e03\u8003\u573a\u300bGoogle Play \u4e0a\u67b6\u51c6\u5907</li><li>\u8fd0\u8425 Kmong \u4e0a\u7684 3 \u9879 AI \u670d\u52a1</li><li>\u7ee7\u7eed\u6253\u78e8\u590d\u53e4\u8857\u673a\u7cfb\u5217</li>","es":"<li>Preparando Aula de examen n.\u00ba 7 para Google Play</li><li>Gestionando tres servicios de IA en Kmong</li><li>Puliendo la l\u00ednea arcade retro</li>","pt":"<li>Preparando a Sala de prova n\u00ba 7 para o Google Play</li><li>Operando tr\u00eas servi\u00e7os de IA no Kmong</li><li>Polindo a linha arcade retr\u00f4</li>"},
+ "k126":{"en":"Browse the games","ja":"\u30b2\u30fc\u30e0\u3092\u898b\u308b","vi":"Xem c\u00e1c game","zh":"\u6d4f\u89c8\u6e38\u620f","es":"Ver los juegos","pt":"Ver os jogos"},
+ "k127":{"en":"See AI services","ja":"AI\u5916\u6ce8\u3092\u898b\u308b","vi":"Xem d\u1ecbch v\u1ee5 AI","zh":"\u67e5\u770b AI \u670d\u52a1","es":"Ver los servicios de IA","pt":"Ver os servi\u00e7os de IA"}
+};
+Object.keys(NX).forEach(function(key){var bag=NX[key];Object.keys(bag).forEach(function(l){if(D.T[l])D.T[l][key]=bag[l];});});
 var KEY='radarcat-lang',cur='ko';
 var nodes=[].slice.call(document.querySelectorAll('[data-i18n]'));
 nodes.forEach(function(e){e.setAttribute('data-ko',e.innerHTML);});
@@ -695,8 +1107,8 @@ var aria=[].slice.call(document.querySelectorAll('[data-i18n-aria]'));
 function setMeta(sel,attr,val){var m=document.querySelector(sel);if(m)m.setAttribute(attr,val);}
 function apply(l){
   if(!D.LANGS[l])l='ko'; cur=l;
-  nodes.forEach(function(e){var k=e.getAttribute('data-i18n');e.innerHTML=(l==='ko')?e.getAttribute('data-ko'):(D.T[l][k]||e.getAttribute('data-ko'));});
-  aria.forEach(function(e){var ko=e.getAttribute('data-i18n-aria');e.setAttribute('aria-label',l==='ko'?ko:(D.A[ko][l]||ko));});
+  nodes.forEach(function(e){var k=e.getAttribute('data-i18n');e.innerHTML=(l==='ko')?e.getAttribute('data-ko'):(D.T[l][k]||(D.T.en&&D.T.en[k])||e.getAttribute('data-ko'));});
+  aria.forEach(function(e){var ko=e.getAttribute('data-i18n-aria');var bag=D.A[ko]||{};e.setAttribute('aria-label',l==='ko'?ko:(bag[l]||bag.en||ko));});
   document.documentElement.lang=D.LANGS[l];
   document.title=D.META.title[l];
   setMeta('meta[name="description"]','content',D.META.description[l]);
