@@ -817,10 +817,10 @@ var HANDS=['가위','바위','보'];
 var SEG=['가위','바위','보','가위','바위','보','가위','보'];
 function beats(a,b){ return (a==='가위'&&b==='보')||(a==='바위'&&b==='가위')||(a==='보'&&b==='바위'); }
 function startRPS(){
-  G.mode='rps'; G.pick=null; G.landed=null; G.result=''; G.spin=0; G.spinV=0; G.spinT=0;
+  G.mode='rps'; G.pick=null; G.landed=null; G.result=''; G.spin=Math.random()*Math.PI*2; G.spinV=0; G.spinT=0;
 }
 function pickHand(h){
-  if(G.mode!=='rps'||G.spinT>0) return;
+  if(G.mode!=='rps'||G.spinT>0||G.pick) return;   /* 1회 결제 = 1회 룰렛 (동전 무한 재돌림 방지) */
   G.pick=h; G.spinT=2.4; G.spinV=14+Math.random()*4;
   G.spinTarget=Math.random()*Math.PI*2+Math.PI*4;
   DK.sfx.tap();
@@ -1125,7 +1125,7 @@ function drawControls(){
     hit(148,cy+7,126,40,function(){ G.mode='bonus'; DK.sfx.tap(); });
     /* 도감 / 최고 기록 */
     DK.button(ctx,{x:14,y:L_ROW3,w:130,h:44,label:'도감 보기',face:'#4a3a5e',ink:'#e8dcf0',size:12});
-    hit(14,L_ROW3,130,44,function(){ G.mode='dex'; DK.sfx.tap(); });
+    hit(14,L_ROW3,130,44,function(){ go('dex'); DK.sfx.tap(); });
     DK.inset(ctx,156,L_ROW3,130,44,'#241c30','#120c18','#3a2e46');
     DK.txt(ctx,'최고 메달 '+G.best,221,L_ROW3+8,{size:12,align:'center',color:'#ffd166'});
     DK.txt(ctx,'도감 '+Object.keys(G.dex).length+'/10',221,L_ROW3+24,{size:12,align:'center',color:'#8a7aa0'});
@@ -1144,7 +1144,7 @@ function drawControls(){
     DK.button(ctx,{x:14,y:474,w:130,h:44,label:'다시',face:'#3a2a4a',ink:'#e8dcf0',size:12});
     hit(14,474,130,44,function(){ if(G.spinT>0) return; tryStart('rps'); });
     DK.button(ctx,{x:156,y:474,w:130,h:44,label:'메뉴로',face:'#2e2438',ink:'#c8b8d8',size:12});
-    hit(156,474,130,44,function(){ G.mode='menu'; });
+    hit(156,474,130,44,function(){ go('menu'); });
     DK.txt(ctx,'동전 '+G.coins+' · 메달 '+G.medals,14,524,{size:12,color:'#8a7aa0'});
     DK.panel(ctx,14,540,W-28,50,'#241c30','#3a2e46','#120c18');
     DK.txt(ctx,'가위 > 보 · 바위 > 가위 · 보 > 바위',W/2,547,{size:12,align:'center',color:'#c8b8d8'});
@@ -1161,9 +1161,9 @@ function drawControls(){
       hit(cx0,cy0,cw0,ch0,function(){ turnCrank(); });
     }
     DK.button(ctx,{x:14,y:476,w:130,h:44,label:'도감',face:'#3a2a4a',ink:'#e8dcf0',size:12});
-    hit(14,476,130,44,function(){ G.mode='dex'; });
+    hit(14,476,130,44,function(){ go('dex'); });
     DK.button(ctx,{x:156,y:476,w:130,h:44,label:'메뉴로',face:'#2e2438',ink:'#c8b8d8',size:12});
-    hit(156,476,130,44,function(){ G.mode='menu'; });
+    hit(156,476,130,44,function(){ go('menu'); });
     DK.txt(ctx,'도감 '+Object.keys(G.dex).length+'/10 · 메달 '+G.medals,14,526,{size:12,color:'#8a7aa0'});
   }
   else if(G.mode==='catch'){
@@ -1173,22 +1173,25 @@ function drawControls(){
     DK.button(ctx,{x:14,y:490,w:130,h:44,label:'다시',face:'#3a2a4a',ink:'#e8dcf0',size:12});
     hit(14,490,130,44,function(){ tryStart('catch'); });
     DK.button(ctx,{x:156,y:490,w:130,h:44,label:'메뉴로',face:'#2e2438',ink:'#c8b8d8',size:12});
-    hit(156,490,130,44,function(){ G.mode='menu'; });
+    hit(156,490,130,44,function(){ go('menu'); });
     DK.txt(ctx,'동전 '+G.coins+' · 메달 '+G.medals,14,540,{size:12,color:'#8a7aa0'});
   }
   else if(G.mode==='dex'){
     DK.button(ctx,{x:80,y:L_ROW1,w:140,h:48,label:'닫기',face:'#4a3a5e',ink:'#e8dcf0',size:12});
-    hit(80,L_ROW1,140,48,function(){ G.mode='menu'; });
+    hit(80,L_ROW1,140,48,function(){ go('menu'); });
     DK.txt(ctx,'캡슐을 모아 도감을 완성하세요',W/2,L_ROW1+62,{size:12,align:'center',color:'#8a7aa0'});
   }
   else if(G.mode==='bonus'){
     DK.txt(ctx,'남은 보너스 '+bonusLeft()+'개',W/2,L_HINT,{size:12,align:'center',color:'#a89ac0'});
     DK.button(ctx,{x:80,y:L_ROW1,w:140,h:48,label:'메뉴로',face:'#2e2438',ink:'#c8b8d8',size:12});
-    hit(80,L_ROW1,140,48,function(){ G.mode='menu'; });
+    hit(80,L_ROW1,140,48,function(){ go('menu'); });
     DK.txt(ctx,'동전 '+G.coins+'개 · 메달 '+G.medals+'개',W/2,L_ROW1+62,{size:12,align:'center',color:'#8a7aa0'});
   }
 }
 
+/* 진행 중(룰렛 회전·캡슐 낙하)에는 다른 화면으로 나가지 못하게 막는다 */
+function busy(){ return (G.mode==='rps'&&G.spinT>0)||(G.mode==='capsule'&&G.cap&&!G.capOpen); }
+function go(m){ if(busy()) return; G.mode=m; }
 function tryStart(id){
   if(G.coins<1){
     toast('동전이 없어요 · 보너스 동전을 받아요');
@@ -1212,19 +1215,21 @@ function press(p){
   }
   return false;
 }
-DK.ptr(cv,{down:function(p){ DK.Snd.unlock(); press(p); }});
+function startBgm(){ DK.Snd.unlock(); if(!DK.Bgm.timer&&!DK.Snd.muted) DK.Bgm.start(BGM); }
+DK.ptr(cv,{down:function(p){ startBgm(); press(p); }});
+window.addEventListener('keydown',function(){ startBgm(); },{once:true});
 window.addEventListener('keydown',function(e){
   var k=e.key;
   if(G.mode==='rps'&&(k==='1'||k==='2'||k==='3')) pickHand(HANDS[+k-1]);
   else if(G.mode==='catch'&&(k===' '||k==='Enter')){ stopCatch(); e.preventDefault(); }
   else if(G.mode==='capsule'&&(k===' '||k==='Enter')){ turnCrank(); e.preventDefault(); }
-  else if(k==='Escape') G.mode='menu';
+  else if(k==='Escape') go('menu');
   else if(k==='m'||k==='M') DK.Snd.mute(!DK.Snd.muted);
 });
 
 /* ---------- loop ---------- */
 window.DOTGAME={get state(){return G;},start:tryStart,hitboxes:function(){return hits.map(function(b){return [b.x,b.y,b.w,b.h];});},
-  pick:pickHand,crank:turnCrank,stop:stopCatch,menu:function(){G.mode='menu';}};
+  pick:pickHand,crank:turnCrank,stop:stopCatch,menu:function(){go('menu');},busy:busy};
 
 function update(dt){
   G.t+=dt;

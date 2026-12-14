@@ -622,7 +622,7 @@ function update(dt){
   if(!G.bossSpawned){
     G.prog=Math.min(1,G.dist/(70+G.stage*18));
     G.spawnT-=dt;
-    if(G.spawnT<=0&&G.enemies.length<4){
+    if(G.prog<1&&G.spawnT<=0&&G.enemies.length<4){   /* 진행 100% 뒤엔 스폰 중단 → 보스 소프트락 방지 */
       spawnEnemy(); G.spawnT=Math.max(.8,2.6-G.stage*0.12);
     }
     if(G.prog>=1&&G.enemies.length===0) spawnBoss();
@@ -637,7 +637,8 @@ function update(dt){
   }
   if(near&&h.atkT<=0){
     h.atkT=0.62; h.swing=0.22;
-    damageEnemy(near, h.atk+DK.rand(0,2)|0, Math.random()<0.15);
+    var crit=Math.random()<0.15;
+    damageEnemy(near, Math.round((h.atk+DK.rand(0,2))*(crit?1.5:1)), crit);
     DK.sfx.tap();
   }
 

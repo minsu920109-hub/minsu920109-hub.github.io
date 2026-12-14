@@ -489,7 +489,7 @@ function buildStage(n){
   var cols=8, bw=33, bh=17, gx=2, gy=3;
   var x0=FIELD.x+10, y0=FIELD.y+64;
   if(n%3===0){
-    G.boss={x:FIELD.x+FIELD.w/2,y:FIELD.y+70,w:132,h:30,hp:60+n*22,maxHp:60+n*22,vx:40,hitT:0};
+    G.boss={x:FIELD.x+FIELD.w/2,y:FIELD.y+70,w:132,h:30,hp:20+n*6,maxHp:20+n*6,vx:40,hitT:0};
     resetBall();
     return;
   }
@@ -609,7 +609,8 @@ function update(dt){
       if(b.x+b.r>bo.x&&b.x-b.r<bo.x+bo.w&&b.y+b.r>bo.y&&b.y-b.r<bo.y+bo.h){
         var ox2=Math.min(b.x+b.r-bo.x,bo.x+bo.w-(b.x-b.r));
         var oy2=Math.min(b.y+b.r-bo.y,bo.y+bo.h-(b.y-b.r));
-        if(ox2<oy2) b.vx=-b.vx; else b.vy=-b.vy;
+        if(ox2<oy2){ var lf=b.x<bo.x+bo.w/2; b.vx=(lf?-1:1)*Math.abs(b.vx); b.x+=lf?-ox2:ox2; }
+        else { var up=b.y<bo.y+bo.h/2; b.vy=(up?-1:1)*Math.abs(b.vy); b.y+=up?-oy2:oy2; }
         bo.hp--; bo.hitT=0.1; DK.sfx.hit();
         if(bo.hp<=0){ bossDead(); }
       }
@@ -712,7 +713,7 @@ function bossDead(){
   G.score+=500; G.boss=null; G.flash=1; DK.sfx.win();
   G.mode='clear'; G.clearT=1.8; saveBest();
 }
-function saveBest(){ DK.store.set('nekoBest',G.best); }
+function saveBest(){ G.best=Math.max(G.best,G.score); DK.store.set('nekoBest',G.best); }
 
 /* ---------- drawing ---------- */
 function drawField(){
