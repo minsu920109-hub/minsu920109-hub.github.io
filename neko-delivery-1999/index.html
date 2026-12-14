@@ -104,7 +104,7 @@
   .hud-top{position:absolute;left:calc(var(--u)*9);right:calc(var(--u)*9);top:calc(var(--u)*8);
     display:flex;justify-content:space-between;align-items:flex-start;gap:calc(var(--u)*8)}
   .hud-l{display:flex;flex-direction:column;gap:calc(var(--u)*1);min-width:0}
-  .hud-lab{font-size:calc(var(--u)*5.5);letter-spacing:.16em;color:rgba(255,255,255,.62);line-height:1}
+  .hud-lab{font-size:calc(var(--u)*7);letter-spacing:.14em;color:rgba(255,255,255,.66);line-height:1}
   .hud-score{font-size:calc(var(--u)*19);line-height:1.05;letter-spacing:.02em;font-variant-numeric:tabular-nums;
     text-shadow:0 calc(var(--u)*1.5) 0 rgba(0,0,0,.55)}
   .hud-meta{display:flex;align-items:center;gap:calc(var(--u)*6);margin-top:calc(var(--u)*3);font-size:calc(var(--u)*8);color:#fff}
@@ -120,7 +120,7 @@
   .heart.off{fill:#6b6478;opacity:.45}
   .hud-fever{position:absolute;left:calc(var(--u)*9);right:calc(var(--u)*9);bottom:calc(var(--u)*9);
     display:flex;align-items:center;gap:calc(var(--u)*5)}
-  .fever-lab{font-size:calc(var(--u)*5.5);letter-spacing:.14em;color:rgba(255,255,255,.85);white-space:nowrap}
+  .fever-lab{font-size:calc(var(--u)*7);letter-spacing:.12em;color:rgba(255,255,255,.85);white-space:nowrap}
   .fever-track{position:relative;flex:1;height:calc(var(--u)*6);border:calc(var(--u)*1) solid rgba(255,255,255,.38);
     background:rgba(0,0,0,.42);border-radius:calc(var(--u)*1);overflow:hidden}
   .fever-fill{position:absolute;inset:0 100% 0 0;background:linear-gradient(90deg,#ffce4a,#ff5f95);transition:right .18s linear}
@@ -400,9 +400,9 @@
             <div class="pause-card">
               <h2>일시정지</h2>
               <ul>
-                <li><b>탭</b> — 점프 (공중에서 한 번 더 = 2단 점프)</li>
-                <li><b>아래로 쓸기</b> — 숙여서 현수막 통과</li>
-                <li><b>소포</b> — 피버 게이지, <b>생선</b> — 점수</li>
+                <li><b>탭</b> — 누르는 순간 점프 (공중에서 한 번 더 = 2단 점프)</li>
+                <li><b>아래로 쓸기</b> — 숙여서 현수막 통과 (공중에서 쓸면 착지 후 숙임)</li>
+                <li><b>소포</b> +100점·피버 +16, <b>생선</b> +50점·피버 +7</li>
                 <li><b>3목숨</b> — 다 잃으면 배달 실패</li>
               </ul>
               <button id="btnResume" type="button">계속 달리기</button>
@@ -654,7 +654,7 @@ const G = {
   bestDist: parseInt(LS.get(SK.bestDist, '0'), 10) || 0,
   lastRun: null, spawnedBanner: -9999, flash: 0
 };
-const cat = { y: GROUND, vy: 0, ground: true, slide: 0, inv: 0, jumps: 0, phase: 0, blink: 2, hopT: 0 };
+const cat = { y: GROUND, vy: 0, ground: true, slide: 0, slideQ: 0, inv: 0, jumps: 0, phase: 0, blink: 2, hopT: 0 };
 let gradKey = '', gradObj = null, hudLast = 0, hudSnap = {};
 
 function readPlays(){
@@ -669,7 +669,7 @@ function resetRun(){
   G.camX = 0; G.speed = 94; G.distance = 0; G.score = 0; G.combo = 0; G.maxCombo = 0;
   G.hearts = 3; G.parcels = 0; G.fishCount = 0; G.fever = 0; G.feverTime = 0;
   G.ents.length = 0; G.parts.length = 0; G.shake = 0; G.slow = 0; G.elapsed = 0;
-  G.spawnX = 250; G.spawnedBanner = -9999; G.flash = 0;  cat.y = GROUND; cat.vy = 0; cat.ground = true; cat.slide = 0; cat.inv = 0.9; cat.jumps = 0; cat.phase = 0;
+  G.spawnX = 250; G.spawnedBanner = -9999; G.flash = 0;  cat.y = GROUND; cat.vy = 0; cat.ground = true; cat.slide = 0; cat.slideQ = 0; cat.inv = 0.9; cat.jumps = 0; cat.phase = 0;
   Snd.setFever(false);
   addPick('fish', 78, GROUND - 30);
   addPick('fish', 98, GROUND - 30);
@@ -679,7 +679,7 @@ function resetRun(){
 function toTitle(){
   G.state = 'title';
   G.ents.length = 0; G.parts.length = 0; G.camX = 0; G.speed = 44;
-  cat.y = GROUND; cat.vy = 0; cat.ground = true; cat.slide = 0; cat.inv = 0;
+  cat.y = GROUND; cat.vy = 0; cat.ground = true; cat.slide = 0; cat.slideQ = 0; cat.inv = 0;
   Snd.stopMusic(); Snd.setFever(false);
   ovTitle.hidden = false; ovOver.hidden = true; ovPause.hidden = true;
   bmac('hide');
@@ -895,10 +895,17 @@ function update(dt){
   cat.vy += GRAV * dt;
   cat.y += cat.vy * dt;
   if (cat.y >= GROUND){
-    if (!cat.ground){ puff(CATX - 4, GROUND - 1, 4, '#ffffff', 0.5); }
+    const landed = !cat.ground;
+    if (landed){ puff(CATX - 4, GROUND - 1, 4, '#ffffff', 0.5); }
     cat.y = GROUND; cat.vy = 0; cat.ground = true; cat.jumps = 0;
+    if (landed && cat.slideQ > 0){          // 공중 쓸기 → 착지하자마자 숙이기
+      cat.slideQ = 0; cat.slide = SLIDE_T;
+      Snd.sfx('slide');
+      puff(CATX - 12, GROUND - 2, 5, PAL[theme].dust, 0.4);
+    }
   } else {
     cat.ground = false;
+    if (cat.slideQ > 0) cat.slideQ = Math.max(0, cat.slideQ - dt);
   }
   cat.phase += dt * (cat.ground ? (1.4 + sp / 150) : 0.7);
   cat.blink -= dt;
@@ -960,42 +967,48 @@ function doJump(){
     Snd.sfx('flip'); puff(CATX, cat.y - 8, 5, '#ffffff', 0.3);
   }
 }
+function cancelJump(){
+  // 누르는 순간 시작한 점프를 되돌림 — 100ms 안의 아래 쓸기를 점프로 오인식하지 않게
+  if (cat.ground) return;
+  cat.y = GROUND; cat.vy = 0; cat.ground = true; cat.jumps = 0;
+}
 function doSlide(){
   if (G.state !== 'run') return;
   if (!cat.ground){
     cat.vy = Math.max(cat.vy, 640);   // dive down
+    cat.slideQ = 0.35;                // 착지 후 바로 숙이기 큐
     Snd.sfx('slide');
     return;
   }
+  cat.slideQ = 0;
   cat.slide = SLIDE_T;
   Snd.sfx('slide');
   puff(CATX - 12, GROUND - 2, 5, PAL[theme].dust, 0.4);
 }
 
-let ptr = { down:false, x0:0, y0:0, t0:0, swiped:false, id:null };
+let ptr = { down:false, x0:0, y0:0, t0:0, swiped:false, id:null, jg:false };
 function onDown(ev){
   if (G.state === 'title'){ Snd.ensure(); startGame(); return; }
   if (G.state === 'over' || G.state === 'pause') return;
   Snd.ensure();
   ptr.down = true; ptr.swiped = false; ptr.id = ev.pointerId;
   ptr.x0 = ev.clientX; ptr.y0 = ev.clientY; ptr.t0 = performance.now();
+  ptr.jg = cat.ground;
+  doJump();                  // 손을 뗄 때가 아니라 누르는 순간 점프
 }
 function onMove(ev){
   if (!ptr.down) return;
   const dy = ev.clientY - ptr.y0;
   const dx = ev.clientX - ptr.x0;
-  if (!ptr.swiped && dy > 26 && dy > Math.abs(dx) * 0.8){
+  if (!ptr.swiped && dy > 20 && dy > Math.abs(dx) * 0.8){
     ptr.swiped = true;
+    if (ptr.jg && performance.now() - ptr.t0 < 100) cancelJump();  // 100ms 안의 아래 쓸기 = 점프 취소
     doSlide();
   }
 }
 function onUp(ev){
   if (!ptr.down) return;
   ptr.down = false;
-  if (ptr.swiped) return;
-  const dtm = performance.now() - ptr.t0;
-  const moved = Math.hypot((ev.clientX || 0) - ptr.x0, (ev.clientY || 0) - ptr.y0);
-  if (moved < 26 && dtm < 520) doJump();
 }
 
 vp.addEventListener('pointerdown', function(e){ if (G.state === 'run') e.preventDefault(); onDown(e); }, { passive:false });

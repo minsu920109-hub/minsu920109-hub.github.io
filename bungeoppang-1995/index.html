@@ -539,7 +539,7 @@ function submitName(raw){
   if(G.rankSaved) return;
   var name=(raw||'').replace(/[\u0000-\u001f]/g,'').trim().slice(0,8);
   if(!name) name='무명씨';
-  var at=Date.now();
+  var at=Math.floor(Date.now()/1000)*1000;   /* 초 단위 저장: 화면에 보이는 시각만으로 검증 코드 재계산 가능 */
   var rec={name:name,sales:G.coins,day:G.day,combo:G.bestCombo,at:at};
   rec.code=rankCode(name,rec.sales,rec.day,at);
   var list=loadRank();
@@ -1055,6 +1055,11 @@ function drawRankRows(x0,y0){
     DK.txt(ctx,'#'+rec.code,x0+238,y,{size:12,align:'right',color:mine?'#8ad0ff':'#6a5a7a'});
   }
 }
+function fmtAt(t){
+  var d=new Date(t||0);
+  function p2(n){ return (n<10?'0':'')+n; }
+  return d.getFullYear()+'.'+p2(d.getMonth()+1)+'.'+p2(d.getDate())+' '+p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds());
+}
 function drawOver(){
   drawScene();
   for(var i=0;i<G.cust.length;i++) drawCustomer(G.cust[i]);
@@ -1071,14 +1076,14 @@ function drawOver(){
   } else {
     DK.txt(ctx,G.myIn?'랭킹 등록 완료':'기록 완료 (TOP 5 밖)',150,164,{size:12,align:'center',color:G.myIn?'#8ad0ff':'#a89ac0'});
     DK.txt(ctx,'검증 코드  '+G.myCode,150,186,{size:24,align:'center',color:'#ffe08a',shadow:'#3a2410'});
-    DK.txt(ctx,'이벤트 인증에 이 코드를 보여 주세요',150,214,{size:12,align:'center',color:'#8a7aa0'});
+    DK.txt(ctx,G.day+'일차 · '+fmtAt(G.myAt),150,219,{size:12,align:'center',color:'#8a7aa0'});
   }
   DK.txt(ctx,'명예의 전당 TOP 5',150,238,{size:12,align:'center',color:'#ffd166'});
   drawRankRows(32,258);
   ctx.fillStyle='#4a3440'; ctx.fillRect(32,374,236,1);
   DK.button(ctx,{x:80,y:390,w:140,h:48,label:'다시 시작',face:'#d9573f',ink:'#2a1410',size:24});
   hit(80,390,140,48,startGame);
-  DK.txt(ctx,'탭하면 바로 시작합니다',150,448,{size:12,align:'center',color:'#7a6a8a'});
+  DK.txt(ctx,'이름 등록 후 Enter로 다시 시작',150,448,{size:12,align:'center',color:'#7a6a8a'});
 }
 
 function drawDayEnd(){
@@ -1138,7 +1143,8 @@ DK.ptr(cv,{
 window.addEventListener('keydown',function(e){
   if(e.target&&e.target.tagName==='INPUT') return;
   var k=e.key;
-  if(G.mode==='title'||G.mode==='over'){ if(k===' '||k==='Enter'){ startGame(); e.preventDefault(); } return; }
+  if(G.mode==='title'){ if(k===' '||k==='Enter'){ startGame(); e.preventDefault(); } return; }
+  if(G.mode==='over'){ if(k==='Enter'&&G.rankSaved){ startGame(); } e.preventDefault(); return; }   /* 폐업 화면은 이름 등록 뒤 Enter로만 */
   if(k>='1'&&k<='6'){ G.sel=parseInt(k)-1; DK.sfx.tap(); }
   else if(k==='ArrowLeft') G.sel=(G.sel+5)%6;
   else if(k==='ArrowRight') G.sel=(G.sel+1)%6;
@@ -1153,7 +1159,7 @@ window.addEventListener('keydown',function(e){
 });
 
 /* ---------- loop ---------- */
-window.DOTGAME={get state(){return G;},start:startGame,act:act,serve:serve,hitboxes:function(){return hits.map(function(b){return [b.x,b.y,b.w,b.h];});}};
+if(/[?&]debug\b/.test(location.search)) window.DOTGAME={get state(){return G;},start:startGame,act:act,serve:serve,hitboxes:function(){return hits.map(function(b){return [b.x,b.y,b.w,b.h];});}};   /* ?debug일 때만 노출 */
 var last=0;
 function loop(ts){
   var t=ts/1000, dt=Math.min(.05,t-last||0); last=t;

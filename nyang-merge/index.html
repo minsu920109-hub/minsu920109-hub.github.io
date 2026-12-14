@@ -2995,7 +2995,6 @@ if(lang!=='ko'){
         if (data.unlocked.indexOf(st) >= 0) return false;
         data.unlocked.push(st);
         data.unlocked.sort(function (a, b) { return a - b; });
-        if (st > data.bestStage) data.bestStage = st;
         save();
         return true;
       },
@@ -3142,6 +3141,7 @@ if(lang!=='ko'){
 
   var TAU = Math.PI * 2;
   var STAGES = Cats.STAGES;
+  var MAX_STAGE = Cats.MAX_STAGE;
 
   /* 배경 장식 (고정 좌표) */
   var DECOR = [
@@ -3224,7 +3224,7 @@ if(lang!=='ko'){
     for (var i = 0; i < evs.length; i++) {
       var e = evs[i];
       if (e.type === 'merge' || e.type === 'royal') {
-        var big = e.type === 'royal';
+        var big = e.type === 'royal' || e.stage === MAX_STAGE;   /* 9+9 왕관 완성도 큰 연출 */
         var stage = e.stage || 2;
         rs.effects.push({
           kind: 'ring', x: e.x, y: e.y, t: 0, life: big ? 0.9 : 0.5,
@@ -4571,6 +4571,7 @@ if(lang!=='ko'){
 
   function restart() {
     engine.reset((Date.now() ^ 0x9e3779b9) >>> 0);
+    best = progress.record().bestScore;   /* 새 판은 기록에서 최고점을 다시 읽는다 */
     rs = Render.createRenderState();
     aimX = WORLD.width / 2;
     lastScore = -1;
@@ -4586,20 +4587,20 @@ if(lang!=='ko'){
   }
 
   startBtn.addEventListener('click', startGame);
-  retryBtn.addEventListener('click', restart);
+  retryBtn.addEventListener('click', function () { this.blur(); restart(); });
   if (retryCatalog) {
     retryCatalog.addEventListener('click', function () { openSheet('catalog'); });
   }
-  btnRestart.addEventListener('click', restart);
+  btnRestart.addEventListener('click', function () { this.blur(); restart(); });
   btnSound.addEventListener('click', function () {
     Sound.enabled = !Sound.enabled;
     setSoundLabel();
     if (Sound.enabled) Sound.ensure();
   });
 
-  if (itemChangeBtn) itemChangeBtn.addEventListener('click', function () { useItem('change'); });
-  if (itemShakeBtn) itemShakeBtn.addEventListener('click', function () { useItem('shake'); });
-  if (itemRemoveBtn) itemRemoveBtn.addEventListener('click', function () { useItem('remove'); });
+  if (itemChangeBtn) itemChangeBtn.addEventListener('click', function () { this.blur(); useItem('change'); });
+  if (itemShakeBtn) itemShakeBtn.addEventListener('click', function () { this.blur(); useItem('shake'); });
+  if (itemRemoveBtn) itemRemoveBtn.addEventListener('click', function () { this.blur(); useItem('remove'); });
 
   if (btnCatalog) btnCatalog.addEventListener('click', function () { openSheet('catalog'); });
   if (btnAch) btnAch.addEventListener('click', function () { openSheet('ach'); });
@@ -4710,6 +4711,10 @@ if(lang!=='ko'){
         Sound.merge(e.stage, e.combo);
         haptic(18);
         progress.noteMerge(1);
+        if (e.stage === Cats.MAX_STAGE) {   /* 9+9 → 왕관 냥글라스 완성: 업적·왕관 사운드 */
+          Sound.royal();
+          progress.noteRoyal();
+        }
         mergesSinceCharge += 1;
         if (mergesSinceCharge >= 10) {
           mergesSinceCharge -= 10;
@@ -4723,7 +4728,7 @@ if(lang!=='ko'){
       } else if (e.type === 'royal') {
         Sound.royal();
         haptic(40);
-        progress.noteRoyal();
+        progress.noteMerge(1);   /* 10+10도 누적 합체에 포함 */
         dirty = true;
       } else if (e.type === 'unlock') {
         onUnlock(e.stage);

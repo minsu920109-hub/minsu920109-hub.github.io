@@ -241,6 +241,7 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 
 /* ---------- DEX ---------- */
 #dex{background:#06080d;justify-content:flex-start;padding-top:calc(12px + env(safe-area-inset-top))}
+#result{justify-content:safe center}
 .dex-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 auto}
 .dex-head h2{margin:0;font-size:15px;color:var(--amber);letter-spacing:1px}
 .dex-head .cnt{font-family:"Courier New",monospace;font-size:12px;color:var(--cream)}
@@ -417,6 +418,12 @@ var rnd=(function(){
   var s=seed>>>0;
   return function(){ s|=0; s=(s+0x6D2B79F5)|0; var t=Math.imul(s^(s>>>15),1|s); t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; };
 })();
+function makeRnd(init){
+  if(!seed){ return function(){ return Math.random(); }; }
+  var s=(init>>>0);
+  return function(){ s|=0; s=(s+0x6D2B79F5)|0; var t=Math.imul(s^(s>>>15),1|s); t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; };
+}
+function resetRnd(){ rnd=makeRnd(seed); }   /* 다시 하기에서 같은 시드로 재현 */
 function pick(a){ return a[Math.floor(rnd()*a.length)]; }
 function ri(n){ return Math.floor(rnd()*n); }
 
@@ -880,7 +887,7 @@ var S={
   time:60, score:0, combo:0, bestCombo:0, served:0, totalServed:0, mistakes:0, perfectOrders:0,
   cat:null, order:null, phase:'idle', changeLeft:0, changeFull:0, paid:0, total:0,
   newSeen:[], secretDone:{}, goldPending:false, queue:0, lastCat:'', react:null, customerCount:0,
-  prevScreen:'title'
+  prevScreen:'title', dexOpen:false
 };
 
 var padButtons=$$('#pad button');
@@ -919,11 +926,13 @@ function makeOrder(cat,force){
   });
   if(!(force&&force.defects)){
     items.forEach(function(it){
-      if(rnd()<defectRate){
-        it.bad = rnd()<0.72 ? 'expired' : 'suspect';
+      var rRate=rnd(), rKind=rnd();     /* 샘플당 항상 2개 소비: 플레이와 무관하게 시드 재현 */
+      if(rRate<defectRate){
+        it.bad = rKind<0.72 ? 'expired' : 'suspect';
       }
     });
-    if(items.every(function(it){ return it.bad; }) && rnd()<0.7) items[0].bad=null;
+    var rFix=rnd();
+    if(items.every(function(it){ return it.bad; }) && rFix<0.7) items[0].bad=null;
   }
   items.forEach(function(it){
     if(it.bad==='expired') it.tag='exp:'+pick(BAD_DATES);
@@ -1212,6 +1221,14 @@ function toPay(){
   var total=0; o.items.forEach(function(it){ if(it.state==='scanned') total+=it.p.price; });
   S.total=total;
   if(total<=0){
+    if(o.mistakes===0){          /* 불량품만 온 주문을 전부 맞게 반품 → 성공 처리(콤보 유지) */
+      S.combo++; S.bestCombo=Math.max(S.bestCombo,S.combo); S.served++; S.score+=60;
+      var l0=$('#custLine'); l0.textContent=t('goodReject'); l0.className='say';
+      S.react={type:'happy',until:performance.now()+800}; Sound.sfx('serve');
+      S.phase='idle'; updateHud();
+      setTimeout(function(){ if(S.screen==='play'){ if(S.time<=0) endShift(); else newCustomer(); } },600);
+      return;
+    }
     S.combo=0; S.time=Math.max(0,S.time-2);
     var l=$('#custLine'); l.textContent=t('allReject'); l.className='say';
     S.react={type:'angry',until:performance.now()+800}; Sound.sfx('error');
@@ -1288,6 +1305,7 @@ function hideAll(){ ['title','result','dex'].forEach(function(x){ $('#'+x).hidde
 
 function startShift(){
   Sound.init(); Sound.resume(); Sound.startBgm(); Sound.sfx('start');
+  resetRnd();                         /* 다시 하기: 같은 시드에서 같은 순서로 재현 */
   S.screen='play'; S.time=60; S.score=0; S.combo=0; S.bestCombo=0; S.served=0; S.mistakes=0;
   S.newSeen=[]; S.secretDone={}; S.goldPending=false; S.queue=0; S.lastCat=''; S.cat=null; S.order=null; S.customerCount=0;
   S.phase='idle'; S.changeChips=[];
@@ -1334,6 +1352,7 @@ function drawTitleCat(){
 /* ---------- 도감 ---------- */
 function openDex(){
   S.prevScreen=S.screen;
+  if(S.screen==='play') S.dexOpen=true;   /* 도감을 여는 동안 시프트 시계 정지 */
   var grid=$('#dexGrid'); grid.innerHTML='';
   ALLCATS.forEach(function(cat){
     var got=!!save.seen[cat.id];
@@ -1358,6 +1377,7 @@ function openDex(){
   show('dex');
 }
 function closeDex(){
+  S.dexOpen=false;
   if(S.prevScreen==='result'&&S.screen==='result'){ show('result'); }
   else if(S.screen==='play'){ hideAll(); }
   else { show('title'); }
@@ -1443,7 +1463,7 @@ function init(){
   var last=performance.now();
   function loop(now){
     var dt=Math.min(0.05,(now-last)/1000); last=now; anim=now;
-    if(S.screen==='play'&&S.phase!=='idle'&&S.phase!=='over'){
+    if(S.screen==='play'&&!S.dexOpen&&S.phase!=='idle'&&S.phase!=='over'){
       S.time-=dt;
       if(S.time<=0){ S.time=0; updateHud(); endShift(); }
       else updateHud();
