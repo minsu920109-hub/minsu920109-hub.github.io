@@ -128,6 +128,9 @@
   .t-nyang{background:radial-gradient(circle at 48% 12%,#173448,#0a121d 72%)}
   .t-contract{background:radial-gradient(circle at 32% 18%,#33263f,#0f0d17 72%)}
   .t-mart{background:radial-gradient(circle at 50% 32%,#182030,#080a10 74%)}
+  .t-pet{background:radial-gradient(circle at 62% 22%,#3a2338,#120c16 74%)}
+  .t-delivery{background:radial-gradient(circle at 34% 18%,#1d2a4e,#080a14 74%)}
+  .t-delivery svg{width:76%;max-width:360px}
   .game-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:11px;flex:1}
   .tags{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
   .tag{font-size:.73rem;font-weight:800;letter-spacing:.04em;color:#a9f7e0;background:rgba(77,238,192,.1);border:1px solid rgba(77,238,192,.28);padding:3px 10px;border-radius:999px}
@@ -646,7 +649,7 @@ html[lang="ja"] main *,html[lang="zh-Hans"] main *{overflow-wrap:anywhere}
 </div>
 </section>
 <ul aria-label="레이더캣 숫자로 보기" class="stats" data-i18n-aria="레이더캣 숫자로 보기">
-<li class="stat" data-i18n="k93"><b><i>9</i>종</b><span>웹에서 바로 하는 게임</span></li>
+<li class="stat" data-i18n="k93"><b><i>10</i>종</b><span>웹에서 바로 하는 게임</span></li>
 <li class="stat" data-i18n="k94"><b><i>4</i>종</b><span>보유 실무 자격</span></li>
 <li class="stat" data-i18n="k95"><b><i>3</i>종</b><span>크몽 AI·자동화 상품</span></li>
 <li class="stat" data-i18n="k21"><b>1<i>인</i></b><span>기획부터 배포까지</span></li>
@@ -717,7 +720,7 @@ html[lang="ja"] main *,html[lang="zh-Hans"] main *{overflow-wrap:anywhere}
 <h2 data-i18n="k22">설치 없이, 지금 바로 하는 게임</h2>
 <p class="sec-lead" data-i18n="k23">모두 웹으로 공개되어 있어 링크만 누르면 플레이할 수 있습니다. 모바일에서는 홈 화면에 추가해 앱처럼 쓸 수 있는 게임도 있습니다.</p>
 <div aria-label="게임 종류로 걸러 보기" class="filters" data-i18n-aria="게임 종류로 걸러 보기" role="group">
-<button aria-pressed="true" class="chip-filter is-on" data-filter="all" type="button"><span data-i18n="k103">전체</span><span class="n">9</span></button>
+<button aria-pressed="true" class="chip-filter is-on" data-filter="all" type="button"><span data-i18n="k103">전체</span><span class="n">11</span></button>
 <button aria-pressed="false" class="chip-filter" data-filter="mystery" type="button"><span data-i18n="k104">추리</span></button>
 <button aria-pressed="false" class="chip-filter" data-filter="puzzle" type="button"><span data-i18n="k105">퍼즐</span></button>
 <button aria-pressed="false" class="chip-filter" data-filter="sim" type="button"><span data-i18n="k106">시뮬레이션</span></button>
@@ -827,6 +830,72 @@ html[lang="ja"] main *,html[lang="zh-Hans"] main *{overflow-wrap:anywhere}
 </ul>
 <div class="game-actions">
 <a class="btn btn-primary btn-sm" data-i18n="k50" href="contract-check/" rel="noopener" target="_blank">바로 플레이</a>
+</div>
+</div>
+</article>
+<article class="game" data-cat="collect">
+<div class="thumb t-pet">
+<img alt="픽셀 펫 1998 손안 LCD 육성 게임 커버" class="cover-img" loading="lazy" src="assets/covers/pixel-pet-1998.webp"/>
+</div>
+<div class="game-body">
+<div class="tags" data-i18n="k150"><span class="tag">픽셀 육성</span><span class="badge">itch 공개</span></div>
+<h3 data-i18n="k151">픽셀 펫 1998 <small>Pixel Pet 1998</small></h3>
+<p data-i18n="k152">98년 손안 LCD 다마고치 감성의 픽셀 육성 게임. 돌보는 방식에 따라 성체 4종(별냥·닌자냥·뚱냥·그림자냥)으로 갈라지고, 완벽하게 키운 아이만 시크릿 1종을 만납니다. 도감 8종과 트로피 8종, 1배속·5배속.</p>
+<ul class="bullets">
+<li data-i18n="k153">성체 4종 + 시크릿</li>
+<li data-i18n="k154">도감·트로피 8종</li>
+<li data-i18n="k155">1배속 · 5배속</li>
+</ul>
+<div class="game-actions">
+<a class="btn btn-itch btn-sm" data-i18n="k86" href="https://minsu920109-hub.itch.io/pixel-pet-1998" rel="noopener" target="_blank">itch에서 플레이</a>
+</div>
+</div>
+</article>
+<article class="game" data-cat="arcade">
+<div aria-hidden="true" class="thumb t-delivery">
+<svg aria-hidden="true" fill="none" viewbox="0 0 240 150">
+<g fill="#1c2440">
+<rect height="86" rx="3" width="26" x="152" y="40"></rect>
+<rect height="68" rx="3" width="22" x="184" y="58"></rect>
+<rect height="78" rx="3" width="16" x="210" y="48"></rect>
+</g>
+<g fill="#ffce4a" fill-opacity=".8">
+<rect height="5" width="5" x="157" y="48"></rect><rect height="5" width="5" x="166" y="48"></rect>
+<rect height="5" width="5" x="157" y="62"></rect><rect height="5" width="5" x="166" y="72"></rect>
+<rect height="5" width="5" x="189" y="66"></rect><rect height="5" width="5" x="198" y="82"></rect>
+<rect height="5" width="5" x="215" y="56"></rect><rect height="5" width="5" x="215" y="76"></rect>
+</g>
+<path d="M8 126h224" stroke="#3b4468" stroke-linecap="round" stroke-width="3"></path>
+<g stroke="#8ff0c2" stroke-linecap="round" stroke-opacity=".55" stroke-width="3">
+<path d="M30 92h20"></path><path d="M20 106h26"></path><path d="M34 120h16"></path>
+</g>
+<path d="M86 104q-16-2-14-17" stroke="#8ff0c2" stroke-linecap="round" stroke-width="3.4"></path>
+<ellipse cx="100" cy="98" fill="#232a4d" rx="22" ry="15" stroke="#8ff0c2" stroke-width="3.2"></ellipse>
+<path d="M92 115v8M110 115v8" stroke="#8ff0c2" stroke-linecap="round" stroke-width="3.2"></path>
+<g transform="rotate(-9 97 75)">
+<rect fill="#ffb45f" height="18" rx="2.5" width="26" x="84" y="66"></rect>
+<path d="M97 66v18" stroke="#7a4a12" stroke-width="2.4"></path>
+<rect fill="#ffe0b0" fill-opacity=".55" height="5" rx="1" width="8" x="87" y="71"></rect>
+</g>
+<circle cx="124" cy="82" fill="#232a4d" r="16" stroke="#8ff0c2" stroke-width="3.2"></circle>
+<path d="M112 73l3-16 11 10z" fill="#232a4d" stroke="#8ff0c2" stroke-linejoin="round" stroke-width="3"></path>
+<path d="M136 73l-3-16-11 10z" fill="#232a4d" stroke="#8ff0c2" stroke-linejoin="round" stroke-width="3"></path>
+<circle cx="118" cy="82" fill="#8ff0c2" r="2.6"></circle>
+<circle cx="130" cy="82" fill="#8ff0c2" r="2.6"></circle>
+<path d="M122 90q3 3 6 0" stroke="#8ff0c2" stroke-linecap="round" stroke-width="2.2"></path>
+</svg>
+</div>
+<div class="game-body">
+<div class="tags" data-i18n="k156"><span class="tag">원터치 아케이드 러너</span><span class="badge">신작 · 웹 공개</span></div>
+<h3 data-i18n="k157">고양이 택배 1999 <small>Neko Delivery 1999</small></h3>
+<p data-i18n="k158">90년대 골목길을 달리는 택배 고양이. 비둘기·물웅덩이·강아지를 넘고 숙이며 소포와 생선을 주워 피버 타임을 터뜨리는 원터치 러너입니다. 한 손 탭으로 2초 만에 시작하고, 최고 점수는 이 기기에 저장됩니다.</p>
+<ul class="bullets">
+<li data-i18n="k159">한 손 탭 · 2단 점프</li>
+<li data-i18n="k160">3목숨 · 피버 게이지</li>
+<li data-i18n="k161">최고 기록 저장</li>
+</ul>
+<div class="game-actions">
+<a class="btn btn-primary btn-sm" data-i18n="k30" href="neko-delivery-1999/" rel="noopener" target="_blank">바로 플레이</a>
 </div>
 </div>
 </article>
@@ -1121,7 +1190,7 @@ Object.keys(EXT).forEach(function(key){var bag=EXT[key];Object.keys(bag).forEach
 var NX={
  "k91":{"en":"About","ja":"\u7d39\u4ecb\u30fb\u8cc7\u683c","vi":"Gi\u1edbi thi\u1ec7u & ch\u1ee9ng ch\u1ec9","zh":"\u4ecb\u7ecd\u00b7\u8d44\u683c","es":"Sobre m\u00ed y t\u00edtulos","pt":"Sobre mim e certificados"},
  "k92":{"en":"AI services","ja":"AI\u5916\u6ce8","vi":"D\u1ecbch v\u1ee5 AI","zh":"AI \u5916\u5305","es":"Servicios de IA","pt":"Servi\u00e7os de IA"},
- "k93":{"en":"<b><i>9</i></b><span>games playable on the web</span>","ja":"<b><i>9</i>\u672c</b><span>Web\u3067\u3059\u3050\u904a\u3079\u308b\u30b2\u30fc\u30e0</span>","vi":"<b><i>9</i></b><span>game ch\u01a1i ngay tr\u00ean web</span>","zh":"<b><i>9</i>\u6b3e</b><span>\u7f51\u9875\u76f4\u63a5\u73a9\u7684\u6e38\u620f</span>","es":"<b><i>9</i></b><span>juegos para jugar en la web</span>","pt":"<b><i>9</i></b><span>jogos para jogar na web</span>"},
+ "k93":{"en":"<b><i>10</i></b><span>games playable on the web</span>","ja":"<b><i>10</i>\u672c</b><span>Web\u3067\u3059\u3050\u904a\u3079\u308b\u30b2\u30fc\u30e0</span>","vi":"<b><i>10</i></b><span>game ch\u01a1i ngay tr\u00ean web</span>","zh":"<b><i>10</i>\u6b3e</b><span>\u7f51\u9875\u76f4\u63a5\u73a9\u7684\u6e38\u620f</span>","es":"<b><i>10</i></b><span>juegos para jugar en la web</span>","pt":"<b><i>10</i></b><span>jogos para jogar na web</span>"},
  "k94":{"en":"<b><i>4</i></b><span>practical certifications</span>","ja":"<b><i>4</i>\u7a2e</b><span>\u5b9f\u52d9\u8cc7\u683c</span>","vi":"<b><i>4</i></b><span>ch\u1ee9ng ch\u1ec9 th\u1ef1c h\u00e0nh</span>","zh":"<b><i>4</i>\u9879</b><span>\u5b9e\u52a1\u8d44\u683c</span>","es":"<b><i>4</i></b><span>t\u00edtulos pr\u00e1cticos</span>","pt":"<b><i>4</i></b><span>certificados pr\u00e1ticos</span>"},
  "k95":{"en":"<b><i>3</i></b><span>AI services on Kmong</span>","ja":"<b><i>3</i>\u7a2e</b><span>Kmong\u306eAI\u30fb\u81ea\u52d5\u5316\u30b5\u30fc\u30d3\u30b9</span>","vi":"<b><i>3</i></b><span>d\u1ecbch v\u1ee5 AI tr\u00ean Kmong</span>","zh":"<b><i>3</i>\u9879</b><span>Kmong AI \u670d\u52a1</span>","es":"<b><i>3</i></b><span>servicios de IA en Kmong</span>","pt":"<b><i>3</i></b><span>servi\u00e7os de IA no Kmong</span>"},
  "k96":{"en":"I make games,<br>and cut repetitive work.","ja":"\u30b2\u30fc\u30e0\u3092\u4f5c\u308a\u3001<br>\u7e70\u308a\u8fd4\u3057\u696d\u52d9\u3092\u6e1b\u3089\u3057\u307e\u3059","vi":"L\u00e0m game,<br>v\u00e0 gi\u1ea3m vi\u1ec7c l\u1eb7p l\u1ea1i.","zh":"\u505a\u6e38\u620f,\u4e5f\u51cf\u5c11\u91cd\u590d\u5de5\u4f5c","es":"Hago juegos<br>y reduzco el trabajo repetitivo.","pt":"Fa\u00e7o jogos<br>e reduzo trabalho repetitivo."},
@@ -1169,7 +1238,19 @@ var NX={
  "k138":{"en":"See space design","ja":"空間デザインを見る","vi":"Xem thiết kế không gian","zh":"查看空间设计","es":"Ver diseño de espacios","pt":"Ver design de espaços"},
  "k139":{"en":"Space design","ja":"空間デザイン","vi":"Thiết kế không gian","zh":"空间设计","es":"Diseño de espacios","pt":"Design de espaços"},
  "k140":{"en":"<span class=\"tag\">CAD · floor plan</span><span class=\"badge badge-dev\">Drawing</span>","ja":"<span class=\"tag\">CAD · 間取り</span><span class=\"badge badge-dev\">図面</span>","vi":"<span class=\"tag\">CAD · mặt bằng</span><span class=\"badge badge-dev\">Bản vẽ</span>","zh":"<span class=\"tag\">CAD · 平面布局</span><span class=\"badge badge-dev\">图纸</span>","es":"<span class=\"tag\">CAD · planta</span><span class=\"badge badge-dev\">Plano</span>","pt":"<span class=\"tag\">CAD · planta</span><span class=\"badge badge-dev\">Desenho</span>"},
- "k141":{"en":"<span class=\"tag\">Interior · kitchen</span><span class=\"badge\">Completed</span>","ja":"<span class=\"tag\">内装 · キッチン</span><span class=\"badge\">施工完了</span>","vi":"<span class=\"tag\">Nội thất · bếp</span><span class=\"badge\">Đã hoàn thiện</span>","zh":"<span class=\"tag\">装修 · 厨房</span><span class=\"badge\">已完工</span>","es":"<span class=\"tag\">Interior · cocina</span><span class=\"badge\">Terminado</span>","pt":"<span class=\"tag\">Interior · cozinha</span><span class=\"badge\">Concluído</span>"}
+ "k141":{"en":"<span class=\"tag\">Interior · kitchen</span><span class=\"badge\">Completed</span>","ja":"<span class=\"tag\">内装 · キッチン</span><span class=\"badge\">施工完了</span>","vi":"<span class=\"tag\">Nội thất · bếp</span><span class=\"badge\">Đã hoàn thiện</span>","zh":"<span class=\"tag\">装修 · 厨房</span><span class=\"badge\">已完工</span>","es":"<span class=\"tag\">Interior · cocina</span><span class=\"badge\">Terminado</span>","pt":"<span class=\"tag\">Interior · cozinha</span><span class=\"badge\">Concluído</span>"},
+ "k150":{"en":"<span class=\"tag\">Pixel raising</span><span class=\"badge\">Live on itch</span>","ja":"<span class=\"tag\">ピクセル育成</span><span class=\"badge\">itch公開</span>","vi":"<span class=\"tag\">Nuôi pixel</span><span class=\"badge\">Đã có trên itch</span>","zh":"<span class=\"tag\">像素养成</span><span class=\"badge\">itch 已上线</span>","es":"<span class=\"tag\">Crianza pixel</span><span class=\"badge\">Disponible en itch</span>","pt":"<span class=\"tag\">Criação pixel</span><span class=\"badge\">Disponível no itch</span>"},
+ "k151":{"en":"Pixel Pet 1998","ja":"ピクセルペット 1998 <small>Pixel Pet 1998</small>","vi":"Pixel Pet 1998","zh":"像素宠物 1998 <small>Pixel Pet 1998</small>","es":"Pixel Pet 1998","pt":"Pixel Pet 1998"},
+ "k152":{"en":"A pixel pet game in the mood of a 1998 pocket LCD toy. How you raise it decides which of 4 adults it becomes (star, ninja, chubby, shadow cat), and only a perfectly raised one meets the 1 secret form. 8 album entries, 8 trophies, 1x and 5x speed.","ja":"1998年の手のひらLCDトイの雰囲気のピクセル育成ゲーム。育て方で成体4種(星ニャン・忍者ニャン・でぶニャン・影ニャン)に分かれ、完璧に育てた子だけがシークレッ1種に会えます。図鑑8種・トロフィ8種、1倍速・5倍速。","vi":"Game nuôi thú pixel theo kiểu đồ chơi LCD bỏ túi 1998. Cách bạn chăm sóc quyết định nó thành 1 trong 4 dạng trưởng thành (mèo sao, mèo ninja, mèo mập, mèo bóng), và chỉ chú mèo được nuôi hoàn hảo mới gặp 1 dạng bí mật. Sổ 8 loài, 8 cúp, tốc độ 1x và 5x.","zh":"1998 年掌上 LCD 玩具风格的像素宠物养成游戏。怎么养会决定它长成 4 种成体中的哪一种(星喵·忍者喵·胖喵·影喵),只有养得完美的才能遇到 1 种神秘形态。图鉴 8 种、奖杯 8 个、1 倍速与 5 倍速。","es":"Un juego de criar una mascota pixel con el aire de un juguete LCD de bolsillo de 1998. Cómo la críes decide cuál de sus 4 formas adultas sale (gato estrella, ninja, gordito o sombra), y solo una criada a la perfección conoce la forma secreta. Álbum de 8, 8 trofeos, velocidad 1x y 5x.","pt":"Um jogo de criar bicho pixel no clima de um brinquedo LCD de bolso de 1998. Como você cuida decide qual das 4 formas adultas ele vira (gato estrela, ninja, gordinho ou sombra), e só um criado perfeitamente conhece a forma secreta. Álbum de 8, 8 troféus, velocidade 1x e 5x."},
+ "k153":{"en":"4 adults + 1 secret","ja":"成体4種 + シークレット","vi":"4 dạng trưởng thành + bí mật","zh":"4 种成体 + 神秘形态","es":"4 adultos + secreto","pt":"4 adultos + secreto"},
+ "k154":{"en":"8 album entries · 8 trophies","ja":"図鑑8種・トロフィ8種","vi":"Sổ 8 loài · 8 cúp","zh":"图鉴 8 种 · 奖杯 8 个","es":"Álbum de 8 · 8 trofeos","pt":"Álbum de 8 · 8 troféus"},
+ "k155":{"en":"1x · 5x speed","ja":"1倍速 · 5倍速","vi":"Tốc độ 1x · 5x","zh":"1 倍速 · 5 倍速","es":"Velocidad 1x · 5x","pt":"Velocidade 1x · 5x"},
+ "k156":{"en":"<span class=\"tag\">One-touch arcade runner</span><span class=\"badge\">New · live on the web</span>","ja":"<span class=\"tag\">ワンタッチアーケードランナー</span><span class=\"badge\">新作 · Web公開</span>","vi":"<span class=\"tag\">Runner arcade một chạm</span><span class=\"badge\">Mới · có trên web</span>","zh":"<span class=\"tag\">单手街机跑酷</span><span class=\"badge\">新作 · 网页已上线</span>","es":"<span class=\"tag\">Runner arcade a un toque</span><span class=\"badge\">Nuevo · ya en la web</span>","pt":"<span class=\"tag\">Runner arcade de um toque</span><span class=\"badge\">Novo · no ar na web</span>"},
+ "k157":{"en":"Neko Delivery 1999","ja":"猫配達 1999 <small>Neko Delivery 1999</small>","vi":"Mèo giao hàng 1999 <small>Neko Delivery 1999</small>","zh":"猫咪快递 1999 <small>Neko Delivery 1999</small>","es":"Gato repartidor 1999 <small>Neko Delivery 1999</small>","pt":"Gato entregador 1999 <small>Neko Delivery 1999</small>"},
+ "k158":{"en":"A delivery cat running the alleys of the 1990s. Hop and duck past pigeons, puddles and dogs, grab parcels and fish, and set off fever time in this one-touch runner. Tap once and you are running in two seconds, and your best score stays on this device.","ja":"90年代の路地裏を走る配達の猫。鳩・水たまり・犬を飛び越えてかがみ、小包と魚を拾ってフィーバータイムを発動させるワンタッチランナーです。タップ一回で2秒で始まり、最高スコアはこの機器に保存されます。","vi":"Chú mèo giao hàng chạy trong ngõ hẹp thập niên 90. Nhảy và cúi để tránh bồ câu, vũng nước và chó, nhặt bưu phẩm và cá rồi bật fever time trong game runner một chạm này. Chạm một lần là chạy sau 2 giây, điểm cao nhất được lưu trên máy.","zh":"在 90 年代小巷里奔跑的快递猫。躲开鸽子、水坑和小狗,捡起包裹和鱼来触发狂热时间的单手跑酷游戏。轻点一下,2 秒就开跑,最高分数会保存在这台设备上。","es":"Un gato repartidor que corre por los callejones de los 90. Salta y agáchate ante palomas, charcos y perros, recoge paquetes y peces y activa el tiempo fiebre en este runner de un toque. Un toque y en dos segundos ya estás corriendo, y tu mejor puntuación se queda en este dispositivo.","pt":"Um gato entregador correndo pelos becos dos anos 90. Pule e abaixe para desviar de pombos, poças e cães, pegue encomendas e peixes e acenda o tempo fever neste runner de um toque. Um toque e em dois segundos você já está correndo, e sua melhor pontuação fica neste aparelho."},
+ "k159":{"en":"One-tap · double jump","ja":"ワンタップ · 2段ジャンプ","vi":"Một chạm · nhảy đôi","zh":"单手点击 · 二段跳","es":"Un toque · salto doble","pt":"Um toque · pulo duplo"},
+ "k160":{"en":"3 lives · fever gauge","ja":"3ライフ · フィーバーゲージ","vi":"3 mạng · thanh fever","zh":"3 条命 · 狂热槽","es":"3 vidas · barra de fiebre","pt":"3 vidas · barra de fever"},
+ "k161":{"en":"Best score saved","ja":"最高スコア保存","vi":"Lưu điểm cao nhất","zh":"保存最高分数","es":"Mejor marca guardada","pt":"Melhor marca salva"}
 };
 Object.keys(NX).forEach(function(key){var bag=NX[key];Object.keys(bag).forEach(function(l){if(D.T[l])D.T[l][key]=bag[l];});});
 var KEY='radarcat-lang',cur='ko';

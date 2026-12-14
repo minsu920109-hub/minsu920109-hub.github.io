@@ -666,6 +666,24 @@ html[lang="en"] .decree-stamp,html[lang="vi"] .decree-stamp{font-size:8.4px;lett
 /* 적발·통과 순간의 화면 피드백 */
 .room.hit-bad::before{animation:roomBad .72s ease}
 .room.hit-good::before{animation:roomGood .56s ease}
+/* 2교시 적발: 2초 사이렌 강조 (실제로 보이는 전면 붉은 파동) */
+.room-flash{position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:14px;opacity:0;
+  box-shadow:inset 0 0 120px 34px rgba(255,58,42,.86), inset 0 0 0 3px rgba(255,104,84,.55)}
+.room-flash.on{animation:sirenFlash 2s ease-out both}
+@keyframes sirenFlash{
+  0%{opacity:0}
+  5%{opacity:.82}
+  17%{opacity:.14}
+  29%{opacity:.76}
+  41%{opacity:.14}
+  53%{opacity:.64}
+  66%{opacity:.12}
+  79%{opacity:.4}
+  100%{opacity:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .room-flash.on{animation:none;opacity:.6}
+}
 @keyframes roomBad{
   0%{box-shadow:inset 0 0 0 0 rgba(226,73,58,0)}
   16%{box-shadow:inset 0 0 88px 22px rgba(226,73,58,.62)}
@@ -735,6 +753,7 @@ html[lang="en"] .decree-stamp,html[lang="vi"] .decree-stamp{font-size:8.4px;lett
       <button class="btn-primary" id="btnStart" data-i18n="start.challenge"></button><button class="practice-button" id="btnPractice" type="button" data-i18n="start.practice"></button><p class="play-note" data-i18n="start.playNote"></p>
       <a class="kofi-link" href="https://ko-fi.com/radarcat" target="_blank" rel="noopener noreferrer" data-i18n="start.kofi" data-i18n-aria="start.kofiAria"></a>
       <a class="cross-link" href="https://minsu920109-hub.github.io/contract-check/" data-i18n="start.cross"></a>
+      <a class="cross-link" href="https://minsu920109-hub.github.io/" data-i18n="start.home"></a>
       <p class="fiction-note" data-i18n="start.fiction"></p><div class="start-tools"><button class="mute start-mute" id="btnMuteStart" type="button" aria-pressed="false"></button><span data-i18n="start.soundNote"></span></div><div class="start-foot" data-i18n="start.foot"></div>
     </div>
   </section>
@@ -778,6 +797,7 @@ html[lang="en"] .decree-stamp,html[lang="vi"] .decree-stamp{font-size:8.4px;lett
       <div class="scene-banner" role="img" data-i18n-aria="scene.bannerAria"><span class="scene-fx" aria-hidden="true"></span><span class="cctv-tag" aria-hidden="true"><i></i>REC · CH07</span><span class="scene-label" data-i18n="scene.label"></span></div><div class="room-board"><span class="dot"></span><span id="roomBoard"></span></div>
       <div class="seats" id="seats"></div>
       <button class="secret-cat" id="btnCat" data-i18n-aria="cat.foot" type="button"><span data-i18n="cat.foot"></span> <span aria-hidden="true">⌁</span></button><div class="hint" data-i18n="hint"></div>
+      <div aria-hidden="true" class="room-flash"></div>
     </main>
   </section>
 
@@ -859,6 +879,7 @@ var ko = {
   'start.kofi': '☕ 개발자 응원하기 (Ko-fi)',
   'start.kofiAria': '개발자 응원하기, Ko-fi 페이지를 새 창으로 엽니다',
   'start.cross': '🕵️ 신작: 계약서 판독실 하러 가기',
+  'start.home': '🐱 레이더캣 다른 게임 보기',
   'start.fiction': '가상의 시험·인물·기기를 다룬 창작 게임입니다.<br>정치·실제 사건·실제 시험 규정과 관련이 없습니다.',
   'start.muteOn': '🔊 효과음 켜짐',
   'start.muteOff': '🔇 효과음 꺼짐',
@@ -1076,6 +1097,7 @@ var en = {
   'start.kofi': '☕ Support RadarCat (Ko-fi)',
   'start.kofiAria': 'Support the developer, opens the Ko-fi page in a new window',
   'start.cross': '🕵️ New game: enter the Contract Reading Room',
+  'start.home': '🐱 More games from RadarCat',
   'start.fiction': 'A work of fiction about a fictional exam, people and devices.<br>It has nothing to do with politics, real events or real exam rules.',
   'start.muteOn': '🔊 Sound on',
   'start.muteOff': '🔇 Sound off',
@@ -1293,6 +1315,7 @@ var vi = {
   'start.kofi': '☕ Ủng hộ RadarCat (Ko-fi)',
   'start.kofiAria': 'Ủng hộ nhà phát triển, mở trang Ko-fi trong cửa sổ mới',
   'start.cross': '🕵️ Game mới: vào Phòng đọc hợp đồng',
+  'start.home': '🐱 Xem game khác của RadarCat',
   'start.fiction': 'Đây là tác phẩm hư cấu về một kỳ thi, nhân vật và thiết bị hư cấu.<br>Không liên quan đến chính trị, sự kiện thật hay quy chế thi thật.',
   'start.muteOn': '🔊 Đang bật âm',
   'start.muteOff': '🔇 Đang tắt âm',
@@ -1510,6 +1533,7 @@ var zh = {
   'start.kofi': '☕ 支持 RadarCat（Ko-fi）',
   'start.kofiAria': '支持開發者，會在新視窗開啟 Ko-fi 頁面',
   'start.cross': '🕵️ 新作：前往契約審閱室',
+  'start.home': '🐱 看看 RadarCat 的其他遊戲',
   'start.fiction': '本作是描寫虛構考試、人物與裝置的創作遊戲。<br>與政治、真實事件、真實考試規定均無關。',
   'start.muteOn': '🔊 音效開啟',
   'start.muteOff': '🔇 音效關閉',
@@ -4081,17 +4105,25 @@ function freezeCompletedClock(){
 }
 /* 적발·통과 순간 교실 화면에 주는 피드백 */
 var roomFxTimer = null;
-function flashRoom(kind){
+function flashRoom(kind, ms){
   var room = document.querySelector('.room');
   if(!room) return;
-  room.classList.remove('hit-bad','hit-good');
-  void room.offsetWidth;
-  room.classList.add(kind === 'bad' ? 'hit-bad' : 'hit-good');
+  var alarm = room.querySelector('.room-flash');
+  if(kind === 'alarm'){
+    room.classList.remove('hit-bad','hit-good');
+    if(alarm){ alarm.classList.remove('on'); void alarm.offsetWidth; alarm.classList.add('on'); }
+  } else {
+    if(alarm) alarm.classList.remove('on');
+    room.classList.remove('hit-bad','hit-good');
+    void room.offsetWidth;
+    room.classList.add(kind === 'bad' ? 'hit-bad' : 'hit-good');
+  }
   if(roomFxTimer) clearTimeout(roomFxTimer);
   roomFxTimer = setTimeout(function(){
     room.classList.remove('hit-bad','hit-good');
+    if(alarm) alarm.classList.remove('on');
     roomFxTimer = null;
-  }, 780);
+  }, ms || 780);
 }
 
 function judge(verdict){
@@ -4111,8 +4143,14 @@ function judge(verdict){
       const gain = Math.round(130 * mult);
       st.score += gain;
       st.trust = clamp(st.trust + 6, 0, 100);
-      SFX.catch(); vibrate(40);
-      flashRoom('good');
+      if(st.period === 1){
+        /* 2교시는 적발 순간을 2초 사이렌과 붉은 파동으로 강조 */
+        SFX.catch(); SFX.siren(); vibrate([70,50,70,50,140]);
+        flashRoom('alarm', 2000);
+      } else {
+        SFX.catch(); vibrate(40);
+        flashRoom('good');
+      }
       toast(t('toast.catch', {name:c.name, gain:gain, combo:(st.combo>1?t('toast.combo',{mult:mult.toFixed(1)}):''), detail:c.caught}), 'good', t('toast.catchTitle'));
     } else {
       st.pstats.wrong++;
@@ -4406,6 +4444,7 @@ function renderFinal(disqualified){
   h.push('</div>');
   h.push('<a class="kofi-link kofi-final" href="https://ko-fi.com/radarcat" target="_blank" rel="noopener noreferrer" aria-label="'+t('start.kofiAria')+'">'+t('start.kofi')+'</a>');
   h.push('<a class="cross-link cross-final" href="https://minsu920109-hub.github.io/contract-check/">'+t('start.cross')+'</a>');
+  h.push('<a class="cross-link cross-final" href="https://minsu920109-hub.github.io/">'+t('start.home')+'</a>');
 
   if(disqualified)h.push(persistentFeedbackHTML());
   $('#finalReport').innerHTML = h.join('');

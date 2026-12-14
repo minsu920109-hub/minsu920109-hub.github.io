@@ -1,5 +1,5 @@
-/* 제7시험장 v1.5 오프라인 캐시 서비스워커 */
-const CACHE = 'exam150-v3';
+/* 제7시험장 v1.6 오프라인 캐시 서비스워커 (2026-12-14 캐시 v4) */
+const CACHE = 'exam150-v4';
 const ASSETS = [
   './',
   './index.html',
