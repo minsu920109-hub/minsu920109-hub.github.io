@@ -913,13 +913,13 @@
 
   function catFace(cx, cy, p, expr, blink) {
     // 주둥이 크림색
-    ovalPx(cx, cy + 8, 13, 8, p.cream);
-    ovalPx(cx, cy + 12, 9, 4, p.cream);
+    ovalPx(cx, cy + 9, 12, 7, p.cream);
+    ovalPx(cx, cy + 13, 9, 4, p.cream);
     // 볼터치
-    ovalPx(cx - 16, cy + 8, 4, 2, CT.blush);
-    ovalPx(cx + 16, cy + 8, 4, 2, CT.blush);
-    px(cx - 17, cy + 8, 1, 1, CT.blushDk);
-    px(cx + 17, cy + 8, 1, 1, CT.blushDk);
+    ovalPx(cx - 15, cy + 4, 4, 2, CT.blush);
+    ovalPx(cx + 15, cy + 4, 4, 2, CT.blush);
+    px(cx - 16, cy + 4, 1, 1, CT.blushDk);
+    px(cx + 16, cy + 4, 1, 1, CT.blushDk);
 
     const eyeL = cx - 10, eyeR = cx + 10, eyeY = cy - 1;
 
@@ -959,8 +959,8 @@
     } else if (expr === 'smug') {
       // 고등어 의원님 얄미운 반달눈
       for (const ex of [eyeL, eyeR]) {
-        px(ex - 4, eyeY, 9, 2, CT.ink);
-        px(ex - 2, eyeY + 2, 5, 1, CT.ink);
+        px(ex - 4, eyeY - 2, 9, 2, CT.ink);
+        px(ex - 2, eyeY, 5, 1, CT.ink);
       }
     } else {
       // 반짝이는 큰 눈
@@ -996,12 +996,12 @@
       px(cx - 2, cy + 10, 5, 2, '#C4576E');
       px(cx - 1, cy + 10, 3, 1, '#FF9DB2');
     }
-    // 수염 (볼 바깥으로 뻗은 두 획)
+    // 수염 (주둥이 옆에서 바깥으로 뻗은 두 획)
     for (const s of [-1, 1]) {
-      const bx = cx + s * 14;
-      px(bx, cy + 6, s * 7, 1, '#FFF8EC');
-      px(bx, cy + 9, s * 6, 1, '#FFF8EC');
-      px(bx + s * 6, cy + 6, 1, 1, '#FFE7C8');
+      const bx = cx + s * 13;
+      px(bx, cy + 7, s * 7, 1, '#FFF8EC');
+      px(bx, cy + 11, s * 6, 1, '#FFF8EC');
+      px(bx + s * 6, cy + 7, 1, 1, '#FFE7C8');
     }
   }
 
@@ -1209,16 +1209,16 @@
     catFace(cx, cy, p, mood, blink);
     if (mood === 'crisis') catSweat(cx, cy);
     if (mood === 'happy') catSparkles(cx, cy);
-    if (churrFlash > 0) drawChurr(cx + 26, cy + 16);
+    if (churrFlash > 0) drawChurr(cx + 16, cy + 45);   // 오른쪽 앞발에 든 츄르
 
     // --- 앞쪽 소품 ---
     if (pose === 'mic') {
-      px(cx + 24, cy + 10, 14, 3, '#8B95B0');
-      px(cx + 36, cy + 10, 3, 22, '#8B95B0');
-      rrectPx(cx + 16, cy + 3, 15, 11, 5, '#3A4152');
-      px(cx + 18, cy + 5, 11, 2, '#7C8799');
-      px(cx + 18, cy + 9, 11, 1, '#2A3040');
-      ovalPx(cx + 15, cy + 8, 2, 3, '#5A6478');
+      px(cx + 32, cy + 10, 14, 3, '#8B95B0');
+      px(cx + 44, cy + 12, 3, 20, '#8B95B0');
+      rrectPx(cx + 24, cy + 4, 15, 11, 5, '#3A4152');
+      px(cx + 26, cy + 6, 11, 2, '#7C8799');
+      px(cx + 26, cy + 10, 11, 1, '#2A3040');
+      ovalPx(cx + 23, cy + 9, 2, 3, '#5A6478');
     } else if (pose === 'toy') {
       const py = 116 + Math.round(Math.sin(frame * 0.18) * 2);
       rrectPx(cx + 28, py, 15, 10, 4, p.base);
