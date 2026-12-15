@@ -12,12 +12,12 @@
 <meta property="og:url" content="https://minsu920109-hub.github.io/cat-lawmaker-aide/">
 <meta property="og:site_name" content="RadarCat">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:image" content="https://minsu920109-hub.github.io/assets/og/cat-lawmaker-aide.jpg?v=24">
+<meta property="og:image" content="https://minsu920109-hub.github.io/assets/og/cat-lawmaker-aide.jpg?v=25">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="고양이 의원님 보좌관 v2.4 플레이 화면 — 9시 긴급뉴스 픽셀 고양이와 지지율·당내입지·멘탈 게이지, 선택지">
-<meta name="twitter:image" content="https://minsu920109-hub.github.io/assets/og/cat-lawmaker-aide.jpg?v=24">
+<meta property="og:image:alt" content="고양이 의원님 보좌관 v2.5 플레이 화면 — 9시 긴급뉴스 픽셀 고양이와 지지율·당내입지·멘탈 게이지, 선택지">
+<meta name="twitter:image" content="https://minsu920109-hub.github.io/assets/og/cat-lawmaker-aide.jpg?v=25">
 <meta name="twitter:title" content="고양이 의원님 보좌관 · CAT LAWMAKER AIDE">
 <meta name="twitter:description" content="치즈 의원님의 사고를 수습하라! 5일·10턴 · 사건 31종 · 엔딩 7종 정치 수습 시뮬레이션. 설치 없이 바로 플레이.">
 <meta name="theme-color" content="#141720">
@@ -25,6 +25,12 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"고양이 의원님 보좌관","alternateName":"Cat Lawmaker Aide","url":"https://minsu920109-hub.github.io/cat-lawmaker-aide/","description":"치즈 의원님의 사고를 수습하는 정치 수습 시뮬레이션. 5일·10턴 동안 지지율·당내 입지·멘탈을 지키며 선택지 3개 중 하나를 고른다. 사건 31종, 엔딩 7종.","genre":["시뮬레이션","어드벤처"],"gamePlatform":["Web browser"],"applicationCategory":"Game","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"author":{"@type":"Person","name":"김민수"},"publisher":{"@type":"Organization","name":"RadarCat · 레이더캣","url":"https://minsu920109-hub.github.io/"}}</script>
 <style>
   /* ============================================================
+     v2.5 — 캔버스 픽셀 캐릭터 리뉴얼 (치즈 의원님·고등어 의원)
+     정수 픽셀 격자에만 그려 안티앨리어싱 없이 선명하게. 동그란 얼굴,
+     반짝이는 큰 눈+눈깜빡임, 핑크 코ㅅ입·볼터치·수염, 정장+빨간
+     넥타이+금배지, 책상 위 앞발, 살랑이는 줄무늬 꼬리, 표정 4종
+     (평상시·위기·신남·라이벌)과 포즈 7종 소품. 게임 로직은 그대로.
+
      v2.4 — 글자 폰트 뭉개짐 개선
      기존 Galmuri11 픽셀 폰트(웹폰트 base64 약 26KB) 임베드는
      모바일·고해상도 화면에서 작은 글씨 + faux-bold 합성으로 획이
@@ -620,7 +626,7 @@
   <div class="topbar">
     <div class="brand">
       <span class="badge-day" id="dayBadge">D-5 · 1일차 오전</span>
-      <span>고양이 의원님 보좌관 <small style="opacity:.55;font-size:11px">v2.4</small></span>
+      <span>고양이 의원님 보좌관 <small style="opacity:.55;font-size:11px">v2.5</small></span>
     </div>
     <div class="top-btns">
       <button class="icon-btn" id="dexBtn">📖 엔딩도감 (<span id="dexCount">0</span>/<span id="dexTotal"></span>)</button>
@@ -780,143 +786,525 @@
   document.getElementById('dexCount').textContent = savedEndings.length;
     const dt = document.getElementById('dexTotal'); if (dt) dt.textContent = ENDINGS.length;
 
-  // ===== 캔버스 픽셀 고양이 의원님 =====
+  // ===== 캔버스 픽셀 고양이 의원님 (v2.5 캐릭터 리뉴얼) =====
   const canvas = document.getElementById('scene');
   const ctx = canvas.getContext('2d');
   let frame = 0;
   let currentPose = 'cup';
 
-  function drawScene() {
-    frame++;
-    ctx.clearRect(0, 0, 320, 200);
-    // 배경 (뉴스 스튜디오 / 국회 브리핑룸)
-    ctx.fillStyle = '#1d2744';
-    ctx.fillRect(0, 0, 320, 200);
-    // 창문/스크린
-    ctx.fillStyle = '#12192e';
-    ctx.fillRect(20, 22, 280, 105);
-    ctx.strokeStyle = '#3f5287';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(20, 22, 280, 105);
-    // 국회 의사당 실루엣
-    ctx.fillStyle = '#243154';
-    ctx.fillRect(105, 86, 110, 40);
-    ctx.beginPath(); ctx.arc(160, 86, 28, Math.PI, 0); ctx.fill();
-    // 책상/연단
-    ctx.fillStyle = '#5c3c24';
-    ctx.fillRect(0, 148, 320, 52);
-    ctx.fillStyle = '#785133';
-    ctx.fillRect(0, 148, 320, 6);
+  /* ============================================================
+     《고양이 의원님 보좌관》 v2.5 — 캔버스 픽셀 캐릭터 (치즈 의원님 / 고등어 의원)
+     - 모든 도형을 정수 픽셀 격자에만 그려서(안티앨리어싱 없이) 선명한 픽셀아트 유지
+     - 320x200 캔버스 좌표계. 게임 로직과는 완전히 분리된 순수 렌더링 코드
+     ============================================================ */
+  const CT = {
+    cheese: { base:'#F5AC3E', dark:'#CE7C1B', mid:'#E59526', light:'#FFD37E', cream:'#FFF4DE', ear:'#FFB3C4', nose:'#F0708C' },
+    mack:   { base:'#A3B6CB', dark:'#5A6D86', mid:'#7D91A8', light:'#D4E0EE', cream:'#F3F8FE', ear:'#FFB3C4', nose:'#F0708C' },
+    suit:'#232B44', suitDk:'#161C2E', suitLt:'#39476B', shirt:'#FAFCFF',
+    tie:'#E23A4E', tieDk:'#AE2335', badge:'#FFD24A', badgeLt:'#FFF6BE',
+    ink:'#1A1826', white:'#FFFFFF', blush:'#F79BB2', blushDk:'#E87B96',
+    sweat:'#8AD8FF', sweatDk:'#4FB4E8', star:'#FFE97A'
+  };
 
-    // 마이크
-    ctx.fillStyle = '#8b95b0';
-    ctx.fillRect(112, 126, 3, 22);
-    ctx.fillStyle = '#2a3040';
-    ctx.fillRect(109, 120, 9, 8);
+  function px(x, y, w, h, c) {
+    ctx.fillStyle = c;
+    ctx.fillRect(Math.round(x), Math.round(y), Math.max(0, Math.round(w)), Math.max(0, Math.round(h)));
+  }
 
-    // 고양이 의원님 (치즈냥 + 정장 + 금배지)
-    const bob = (currentPose === 'sleep') ? 0 : Math.sin(frame * 0.08) * 1.5;
-    const cx = 160, cy = 112 + bob;
+  /* 정수 스캔라인 폴리곤 채우기 (귀·넥타이 등 각진 형태) */
+  function polyPx(pts, c) {
+    ctx.fillStyle = c;
+    let minY = pts[0][1], maxY = pts[0][1];
+    for (const p of pts) { if (p[1] < minY) minY = p[1]; if (p[1] > maxY) maxY = p[1]; }
+    for (let y = Math.ceil(minY); y <= Math.floor(maxY); y++) {
+      const xs = [];
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i], b = pts[(i + 1) % pts.length];
+        if ((y >= a[1] && y < b[1]) || (y >= b[1] && y < a[1])) {
+          xs.push(a[0] + (y - a[1]) * (b[0] - a[0]) / (b[1] - a[1]));
+        }
+      }
+      xs.sort((m, n) => m - n);
+      for (let i = 0; i + 1 < xs.length; i += 2) {
+        const x0 = Math.round(xs[i]);
+        const x1 = Math.round(xs[i + 1]);
+        if (x1 > x0) ctx.fillRect(x0, y, x1 - x0, 1);
+      }
+    }
+  }
 
-    if (currentPose === 'box') {
-      // 종이상자
-      ctx.fillStyle = '#c4935a';
-      ctx.fillRect(126, 118, 68, 34);
-      ctx.fillStyle = '#a37542';
-      ctx.fillRect(126, 118, 68, 5);
-      // 상자 위로 나온 귀 & 눈
-      drawCatHead(cx, 112 + Math.sin(frame*0.05), true);
+  /* 정수 픽셀 타원 */
+  function ovalPx(cx, cy, rx, ry, c) {
+    ctx.fillStyle = c;
+    for (let j = -ry; j <= ry; j++) {
+      const t = 1 - (j * j) / (ry * ry);
+      if (t < 0) continue;
+      const hw = Math.floor(rx * Math.sqrt(t));
+      ctx.fillRect(Math.round(cx) - hw, Math.round(cy + j), hw * 2 + 1, 1);
+    }
+  }
+
+  /* 정수 픽셀 둥근 사각형 */
+  function rrectPx(x, y, w, h, r, c) {
+    ctx.fillStyle = c;
+    x = Math.round(x); y = Math.round(y); w = Math.round(w); h = Math.round(h);
+    for (let j = 0; j < h; j++) {
+      let inset = 0;
+      if (j < r) {
+        const d = r - 1 - j;
+        inset = r - Math.floor(Math.sqrt(Math.max(0, r * r - d * d)));
+      } else if (j >= h - r) {
+        const d = j - (h - r);
+        inset = r - Math.floor(Math.sqrt(Math.max(0, r * r - d * d)));
+      }
+      ctx.fillRect(x + inset, y + j, w - inset * 2, 1);
+    }
+  }
+
+  function lerpPts(pts, t) {
+    let ax = 0, ay = 0;
+    for (const p of pts) { ax += p[0]; ay += p[1]; }
+    ax /= pts.length; ay /= pts.length;
+    return pts.map(p => [p[0] + (ax - p[0]) * t, p[1] + (ay - p[1]) * t]);
+  }
+
+  /* ---------- 얼굴 파츠 ---------- */
+  function catEars(cx, cy, p, twitch) {
+    const L = [[cx - 25, cy - 5], [cx - 19, cy - 31 + twitch], [cx - 4, cy - 12]];
+    const R = [[cx + 25, cy - 5], [cx + 19, cy - 31 + twitch], [cx + 4, cy - 12]];
+    polyPx(L, p.base); polyPx(R, p.base);
+    polyPx(lerpPts(L, 0.42), p.ear); polyPx(lerpPts(R, 0.42), p.ear);
+    // 귀 안쪽 하이라이트
+    polyPx(lerpPts(L, 0.72), p.light); polyPx(lerpPts(R, 0.72), p.light);
+  }
+
+  function catHeadShape(cx, cy, p) {
+    // 턱·볼이 통통한 동글동글 실루엣 (줄별 반폭을 직접 정의)
+    const rows = [
+      [-20, 9], [-19, 12], [-18, 14], [-17, 16], [-16, 18], [-15, 19], [-14, 20],
+      [-13, 21], [-12, 22], [-11, 22], [-10, 23], [-9, 24], [-8, 24], [-7, 25],
+      [-6, 25], [-5, 26], [-4, 26], [-3, 26], [-2, 26], [-1, 26], [0, 26],
+      [1, 26], [2, 26], [3, 25], [4, 25], [5, 24], [6, 23], [7, 22], [8, 21],
+      [9, 19], [10, 17], [11, 15], [12, 12], [13, 9], [14, 6], [15, 4], [16, 2]
+    ];
+    for (const [dy, hw] of rows) px(cx - hw, cy + dy, hw * 2 + 1, 1, p.base);
+    // 위쪽 은은한 하이라이트
+    px(cx - 14, cy - 17, 4, 2, p.light);
+    px(cx - 17, cy - 14, 3, 2, p.light);
+    px(cx + 10, cy - 18, 3, 2, p.light);
+    // 볼·턱 그늘
+    for (const [dy, hw] of rows) {
+      if (dy < 8) continue;
+      px(cx - hw + 1, cy + dy, 3, 1, p.mid);
+      px(cx + hw - 3, cy + dy, 3, 1, p.mid);
+    }
+  }
+
+  function catStripes(cx, cy, p) {
+    px(cx - 2, cy - 20, 5, 7, p.dark);
+    px(cx - 9, cy - 19, 3, 5, p.dark);
+    px(cx + 7, cy - 19, 3, 5, p.dark);
+    px(cx - 15, cy - 16, 3, 4, p.dark);
+    px(cx + 13, cy - 16, 3, 4, p.dark);
+    // 옆 볼 줄무늬
+    px(cx - 25, cy - 2, 3, 4, p.dark);
+    px(cx + 23, cy - 2, 3, 4, p.dark);
+  }
+
+  function catFace(cx, cy, p, expr, blink) {
+    // 주둥이 크림색
+    ovalPx(cx, cy + 8, 13, 8, p.cream);
+    ovalPx(cx, cy + 12, 9, 4, p.cream);
+    // 볼터치
+    ovalPx(cx - 16, cy + 8, 4, 2, CT.blush);
+    ovalPx(cx + 16, cy + 8, 4, 2, CT.blush);
+    px(cx - 17, cy + 8, 1, 1, CT.blushDk);
+    px(cx + 17, cy + 8, 1, 1, CT.blushDk);
+
+    const eyeL = cx - 10, eyeR = cx + 10, eyeY = cy - 1;
+
+    if (expr === 'sleep') {
+      // 감은 눈 (둥근 눈썹 모양)
+      for (const ex of [eyeL, eyeR]) {
+        px(ex - 4, eyeY + 1, 9, 2, CT.ink);
+        px(ex - 5, eyeY, 2, 1, CT.ink);
+        px(ex + 3, eyeY, 2, 1, CT.ink);
+      }
+    } else if (blink) {
+      for (const ex of [eyeL, eyeR]) {
+        px(ex - 4, eyeY + 1, 9, 1, CT.ink);
+        px(ex - 5, eyeY, 1, 1, CT.ink);
+        px(ex + 4, eyeY, 1, 1, CT.ink);
+      }
+    } else if (expr === 'happy') {
+      // ^ㅅ^ 웃는 눈
+      for (const ex of [eyeL, eyeR]) {
+        px(ex - 4, eyeY + 3, 2, 1, CT.ink);
+        px(ex - 2, eyeY + 1, 2, 1, CT.ink);
+        px(ex, eyeY, 2, 1, CT.ink);
+        px(ex + 2, eyeY + 1, 2, 1, CT.ink);
+        px(ex + 4, eyeY + 3, 1, 1, CT.ink);
+      }
+    } else if (expr === 'crisis') {
+      // 어질어질 눈 (하얀 눈 위 소용돌이)
+      for (const ex of [eyeL, eyeR]) {
+        ovalPx(ex, eyeY, 5, 6, '#FFFFFF');
+        px(ex - 2, eyeY - 4, 4, 1, CT.ink);
+        px(ex + 2, eyeY - 3, 1, 3, CT.ink);
+        px(ex - 2, eyeY - 1, 4, 1, CT.ink);
+        px(ex - 2, eyeY, 1, 2, CT.ink);
+        px(ex - 2, eyeY + 2, 3, 1, CT.ink);
+        px(ex, eyeY, 1, 2, CT.ink);
+      }
+    } else if (expr === 'smug') {
+      // 고등어 의원님 얄미운 반달눈
+      for (const ex of [eyeL, eyeR]) {
+        px(ex - 4, eyeY, 9, 2, CT.ink);
+        px(ex - 2, eyeY + 2, 5, 1, CT.ink);
+      }
     } else {
-      // 정장 몸통
-      ctx.fillStyle = '#1a2030';
-      ctx.fillRect(cx - 22, cy + 12, 44, 28);
-      // 셔츠 & 빨간 넥타이
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(cx - 6, cy + 12, 12, 20);
-      ctx.fillStyle = '#2e4a8f';
-      ctx.fillRect(cx - 2, cy + 14, 4, 15);
-      // 국회 금배지 (오른쪽 옷깃 - 탭 이스터에그 타겟)
-      ctx.fillStyle = '#ffd23f';
-      ctx.fillRect(cx + 10, cy + 18, 6, 6);
-
-      drawCatHead(cx, cy, currentPose === 'sleep');
-
-      // 상황별 소품
-      if (currentPose === 'cup') {
-        const slide = Math.min(28, (frame % 90) * 0.45);
-        ctx.fillStyle = '#89d4ff';
-        ctx.fillRect(198 + slide, 134, 12, 14);
-        // 앞발 뻗기
-        ctx.fillStyle = '#f2a649';
-        ctx.fillRect(cx + 20, cy + 20, 18, 6);
-      } else if (currentPose === 'catnip') {
-        ctx.fillStyle = '#4ee07a';
-        ctx.fillRect(195, 140, 14, 6);
-        ctx.fillStyle = '#9bf7b6';
-        ctx.fillRect(198, 132 - (frame % 20), 2, 2);
-        ctx.fillRect(205, 128 - (frame % 25), 2, 2);
-      } else if (currentPose === 'selfie') {
-        ctx.fillStyle = '#222';
-        ctx.fillRect(204, 116, 14, 22);
-        ctx.fillStyle = '#73b9ff';
-        ctx.fillRect(206, 119, 10, 16);
-      } else if (currentPose === 'toy') {
-        const sway = Math.sin(frame * 0.2) * 8;
-        ctx.strokeStyle = '#ffd23f';
-        ctx.beginPath(); ctx.moveTo(220, 148); ctx.lineTo(205 + sway, 95); ctx.stroke();
-        ctx.fillStyle = '#ff6b9d';
-        ctx.fillRect(201 + sway, 90, 8, 8);
+      // 반짝이는 큰 눈
+      for (const ex of [eyeL, eyeR]) {
+        ovalPx(ex, eyeY, 5, 6, CT.ink);
+        px(ex - 3, eyeY - 3, 3, 3, CT.white);
+        px(ex + 1, eyeY + 2, 2, 2, CT.white);
+        px(ex - 1, eyeY - 4, 1, 1, CT.white);
       }
     }
 
-    // 카메라 플래시 효과
-    if (frame % 75 < 3) {
-      ctx.fillStyle = 'rgba(255,255,255,0.16)';
-      ctx.fillRect(0, 0, 320, 200);
+    // 코 (분홍 삼각)
+    px(cx - 1, cy + 4, 3, 1, p.nose);
+    px(cx - 1, cy + 5, 3, 1, p.nose);
+    px(cx, cy + 6, 1, 1, p.nose);
+    px(cx - 1, cy + 4, 1, 1, '#FFC2D0');
+    if (expr === 'smug') {
+      // 얄미운 입꼬리 (한쪽만 올라간 비웃음)
+      px(cx + 1, cy + 10, 6, 1, '#7A5236');
+      px(cx + 6, cy + 9, 1, 1, '#7A5236');
+      px(cx + 1, cy + 9, 1, 1, '#7A5236');
+    } else {
+      // ㅅ 모양 입 (코 아래에서 갈라지는 두 획)
+      px(cx, cy + 7, 1, 1, '#7A5236');
+      px(cx - 1, cy + 8, 1, 1, '#7A5236');
+      px(cx - 2, cy + 9, 2, 1, '#7A5236');
+      px(cx + 1, cy + 8, 1, 1, '#7A5236');
+      px(cx + 1, cy + 9, 2, 1, '#7A5236');
+    }
+    if (expr === 'happy') {
+      // 벌린 웃는 입
+      px(cx - 3, cy + 9, 7, 1, '#7A5236');
+      px(cx - 2, cy + 10, 5, 2, '#C4576E');
+      px(cx - 1, cy + 10, 3, 1, '#FF9DB2');
+    }
+    // 수염 (볼 바깥으로 뻗은 두 획)
+    for (const s of [-1, 1]) {
+      const bx = cx + s * 14;
+      px(bx, cy + 6, s * 7, 1, '#FFF8EC');
+      px(bx, cy + 9, s * 6, 1, '#FFF8EC');
+      px(bx + s * 6, cy + 6, 1, 1, '#FFE7C8');
+    }
+  }
+
+  function catSweat(cx, cy) {
+    const d = Math.round(Math.sin(frame * 0.12) * 2);
+    polyPx([[cx + 22, cy - 12 + d], [cx + 26, cy - 5 + d], [cx + 22, cy - 3 + d], [cx + 18, cy - 5 + d]], CT.sweat);
+    ovalPx(cx + 22, cy - 5 + d, 3, 3, CT.sweat);
+    px(cx + 21, cy - 6 + d, 1, 2, CT.sweatDk);
+  }
+
+  function catSparkles(cx, cy) {
+    const pts = [[cx - 30, cy - 24], [cx + 30, cy - 18], [cx - 26, cy + 14], [cx + 32, cy + 8]];
+    for (let i = 0; i < pts.length; i++) {
+      const ph = (frame * 0.06 + i * 1.7) % 6.28;
+      const a = (Math.sin(ph) + 1) / 2;
+      if (a < 0.25) continue;
+      const s = a > 0.7 ? 2 : 1;
+      const [sx, sy] = pts[i];
+      px(sx, sy - s, 1, s * 2 + 1, CT.star);
+      px(sx - s, sy, s * 2 + 1, 1, CT.star);
+    }
+  }
+
+  /* ---------- 몸통 ---------- */
+  function catBody(cx, cy, p) {
+    const sy = cy + 15;            // 어깨선
+    // 정장 몸통 (어깨 -> 아래로 살짝 넓어지는 둥근 사다리꼴)
+    polyPx([[cx - 30, sy + 5], [cx - 23, sy], [cx + 23, sy], [cx + 30, sy + 5],
+            [cx + 34, sy + 36], [cx - 34, sy + 36]], CT.suit);
+    rrectPx(cx - 34, sy + 32, 68, 12, 5, CT.suit);
+    // 소매 (양팔이 책상 위로)
+    polyPx([[cx - 32, sy + 6], [cx - 18, sy + 5], [cx - 14, sy + 38], [cx - 30, sy + 38]], CT.suit);
+    polyPx([[cx + 32, sy + 6], [cx + 18, sy + 5], [cx + 14, sy + 38], [cx + 30, sy + 38]], CT.suit);
+    // 어깨 하이라이트
+    polyPx([[cx - 22, sy + 1], [cx - 6, sy + 1], [cx - 14, sy + 9]], CT.suitLt);
+    polyPx([[cx + 22, sy + 1], [cx + 6, sy + 1], [cx + 14, sy + 9]], CT.suitLt);
+    // 셔츠 (넥타이 자리)
+    polyPx([[cx - 9, sy - 2], [cx + 9, sy - 2], [cx + 5, sy + 20], [cx - 5, sy + 20]], CT.shirt);
+    // 옷깃 (얇은 라펠)
+    polyPx([[cx - 10, sy + 1], [cx - 6, sy + 1], [cx - 3, sy + 13], [cx - 8, sy + 9]], CT.suitDk);
+    polyPx([[cx + 10, sy + 1], [cx + 6, sy + 1], [cx + 3, sy + 13], [cx + 8, sy + 9]], CT.suitDk);
+    // 빨간 넥타이
+    polyPx([[cx - 3, sy + 1], [cx + 3, sy + 1], [cx + 2, sy + 5], [cx - 2, sy + 5]], CT.tieDk);
+    polyPx([[cx - 2, sy + 6], [cx + 2, sy + 6], [cx + 2, sy + 16], [cx, sy + 19], [cx - 2, sy + 16]], CT.tie);
+    px(cx, sy + 7, 1, 9, CT.tieDk);
+    // 금단추
+    ovalPx(cx, sy + 24, 2, 2, '#F0C04A');
+    // 국회 금배지 (화면 오른쪽 옷깃)
+    const bx = cx + 19, by = sy + 13;
+    ovalPx(bx, by, 4, 4, CT.badge);
+    ovalPx(bx, by, 3, 3, CT.badgeLt);
+    ovalPx(bx, by, 2, 1, CT.badge);
+    return { bx, by };
+  }
+
+  function catPaws(cx, baseY, p) {
+    const y = baseY - 11;
+    for (const sx of [cx - 29, cx + 12]) {
+      rrectPx(sx, y + 1, 18, 10, 5, p.base);
+      ovalPx(sx + 9, y + 5, 9, 5, p.base);
+      rrectPx(sx + 2, y + 1, 14, 2, 1, p.light);
+      px(sx + 6, y + 4, 1, 6, p.dark);
+      px(sx + 12, y + 4, 1, 6, p.dark);
+      px(sx + 9, y + 8, 3, 2, CT.blush);
+      px(sx + 9, y + 7, 1, 1, CT.blush);
+    }
+  }
+
+  /* 뒤에서 살랑이는 줄무늬 꼬리 */
+  function catTail(cx, cy, p, phase, dir = 1) {
+    const P0 = [cx + 20 * dir, cy + 48];
+    const P1 = [cx + 52 * dir, cy + 40];
+    const P2 = [cx + 30 * dir + Math.sin(phase) * 3, cy + 2];
+    const seg = 13;
+    for (let i = 0; i < seg; i++) {
+      const t = i / (seg - 1);
+      const u = 1 - t;
+      const x = u * u * P0[0] + 2 * u * t * P1[0] + t * t * P2[0];
+      const y = u * u * P0[1] + 2 * u * t * P1[1] + t * t * P2[1];
+      const band = Math.floor(t * 5) % 2;
+      const r = t > 0.86 ? 2 : 3;
+      ovalPx(x, y, r, r, band ? p.dark : p.base);
+    }
+  }
+
+  /* ============================================================
+     장면 렌더링 (320x200) — 배경은 v2.4 톤 유지, 캐릭터만 새로
+     ============================================================ */
+  let churrFlash = 0;      // 츄르 먹은 직후 행복 표정 유지 프레임
+  let rivalOn = false;     // 라이벌 고등어 의원 등장 여부
+
+  function catMood() {
+    if (churrFlash > 0) return 'happy';
+    if (state.ended) return 'normal';
+    if (state.mental <= 25) return 'crisis';
+    if (state.pop >= 72 || state.mental >= 88) return 'happy';
+    return 'normal';
+  }
+
+  function drawStudio() {
+    px(0, 0, 320, 200, '#1d2744');
+    // 브리핑룸 스크린
+    px(20, 22, 280, 105, '#12192e');
+    px(20, 22, 280, 2, '#2b3a63');
+    px(20, 125, 280, 2, '#2b3a63');
+    px(20, 22, 2, 105, '#2b3a63');
+    px(298, 22, 2, 105, '#2b3a63');
+    // 국회 의사당 스카이라인 (브리핑룸 스크린 안쪽, 캐릭터 뒤)
+    px(30, 110, 26, 15, '#243154');
+    px(60, 104, 20, 21, '#243154');
+    px(86, 112, 18, 13, '#243154');
+    px(112, 106, 24, 19, '#243154');
+    px(236, 108, 26, 17, '#243154');
+    px(266, 114, 20, 11, '#243154');
+    ovalPx(70, 102, 10, 5, '#243154');
+    for (let i = 0; i < 3; i++) px(64 + i * 6, 96 - i, 2, 3 - i, '#2a3960');
+    // 스카이라인 창문 불빛
+    px(36, 115, 3, 3, '#2f4370'); px(46, 119, 3, 3, '#2f4370');
+    px(66, 112, 3, 3, '#2f4370'); px(118, 112, 3, 3, '#2f4370');
+    px(244, 116, 3, 3, '#2f4370'); px(272, 118, 3, 3, '#2f4370');
+    // 책상(연단)
+    px(0, 148, 320, 52, '#5c3c24');
+    px(0, 148, 320, 5, '#7b5435');
+    px(0, 153, 320, 2, '#4a2f1c');
+    for (let i = 0; i < 5; i++) px(16 + i * 66, 162, 40, 2, '#4f321e');
+  }
+
+  function drawScene() {
+    frame++;
+    if (churrFlash > 0) churrFlash--;
+    ctx.clearRect(0, 0, 320, 200);
+    drawStudio();
+
+    const mood = catMood();
+    const bob = (currentPose === 'sleep') ? 0 : Math.round(Math.sin(frame * 0.07) * 1.5);
+    const breath = (currentPose === 'sleep') ? 0 : Math.round(Math.sin(frame * 0.07 + 1) * 0.5);
+    const cx = 152;
+    const baseY = 90 + bob;
+
+    if (currentPose === 'box') {
+      drawBoxScene(cx, baseY, mood);
+    } else if (currentPose === 'sleep') {
+      drawSleepScene(cx, baseY, mood);
+    } else {
+      catTail(cx, baseY + breath, CT.cheese, frame * 0.05, -1);
+      drawSuitFigure(cx, baseY + breath, mood, currentPose);
     }
 
+    if (rivalOn) drawRival(252, 98 + Math.round(Math.sin(frame * 0.06) * 1.2));
+
+    if (frame % 75 < 3) px(0, 0, 320, 200, 'rgba(255,255,255,0.14)');
     requestAnimationFrame(drawScene);
   }
 
-  function drawCatHead(cx, cy, sleepy) {
-    // 귀
-    ctx.fillStyle = '#f2a649';
-    ctx.beginPath();
-    ctx.moveTo(cx - 20, cy - 4); ctx.lineTo(cx - 18, cy - 22); ctx.lineTo(cx - 5, cy - 12); ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(cx + 20, cy - 4); ctx.lineTo(cx + 18, cy - 22); ctx.lineTo(cx + 5, cy - 12); ctx.fill();
-    // 분홍 안쪽 귀
-    ctx.fillStyle = '#ffb3c1';
-    ctx.fillRect(cx - 16, cy - 16, 5, 6);
-    ctx.fillRect(cx + 11, cy - 16, 5, 6);
-    // 머리
-    ctx.fillStyle = '#f2a649';
-    ctx.fillRect(cx - 20, cy - 12, 40, 28);
-    // 이마 줄무늬
-    ctx.fillStyle = '#c97822';
-    ctx.fillRect(cx - 2, cy - 12, 4, 7);
-    ctx.fillRect(cx - 9, cy - 12, 3, 5);
-    ctx.fillRect(cx + 6, cy - 12, 3, 5);
-    // 입가 흰색
-    ctx.fillStyle = '#fff5e4';
-    ctx.fillRect(cx - 10, cy + 3, 20, 11);
-    // 눈
-    ctx.fillStyle = '#181a24';
-    if (sleepy || frame % 120 > 114) {
-      ctx.fillRect(cx - 13, cy - 2, 7, 2);
-      ctx.fillRect(cx + 6, cy - 2, 7, 2);
-    } else {
-      ctx.fillRect(cx - 12, cy - 4, 5, 6);
-      ctx.fillRect(cx + 7, cy - 4, 5, 6);
-      ctx.fillStyle = '#fff';
-      ctx.fillRect(cx - 11, cy - 3, 2, 2);
-      ctx.fillRect(cx + 8, cy - 3, 2, 2);
+  /* 정장 입은 치즈 의원님 (몸통 + 머리 + 소품) */
+  function drawSuitFigure(cx, cy, mood, pose) {
+    const p = CT.cheese;
+    const sy = cy + 15;
+
+    // --- 몸 뒤쪽 소품 ---
+    if (pose === 'catnip') {
+      // 책상 위 캣닢 봉지 + 흩날리는 잎
+      rrectPx(cx + 32, 130, 15, 18, 3, '#B98344');
+      px(cx + 33, 132, 13, 4, '#E8C79A');
+      px(cx + 36, 140, 8, 6, '#4E9E5C');
+      px(cx + 37, 138, 2, 3, '#7ED98F');
+      px(cx + 41, 136, 2, 3, '#7ED98F');
+      for (let i = 0; i < 4; i++) {
+        const lx = cx + 26 + i * 7 + Math.round(Math.sin(frame * 0.05 + i) * 2);
+        const ly = 128 - ((frame * 0.55 + i * 16) % 34);
+        ovalPx(lx, ly, 3, 2, i % 2 ? '#4EE07A' : '#8CF5A9');
+        px(lx + 1, ly + 1, 1, 1, '#2E8B52');
+      }
+    } else if (pose === 'toy') {
+      const sway = Math.round(Math.sin(frame * 0.18) * 6);
+      ctx.strokeStyle = '#C9A227'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(cx + 60, 148); ctx.quadraticCurveTo(cx + 62, 108, cx + 44 + sway, 82); ctx.stroke();
+      ovalPx(cx + 44 + sway, 80, 6, 5, '#FF7BA6');
+      ovalPx(cx + 44 + sway, 82, 4, 3, '#FFC2D6');
+      px(cx + 38 + sway, 74, 2, 4, '#FFD24A');
+      px(cx + 50 + sway, 74, 2, 4, '#FFD24A');
+    } else if (pose === 'cup') {
+      // 옆으로 밀려나는 물컵 (앞발 바로 옆에서 슬금슬금)
+      const slide = Math.min(26, (frame % 116) * 0.45);
+      const cupX = Math.round(cx + 38 + slide);
+      px(cupX, 132, 14, 16, '#8FD8FF');
+      px(cupX, 132, 14, 3, '#D7F2FF');
+      px(cupX + 4, 136, 7, 9, '#5FC3F2');
+      px(cupX - 2, 129, 18, 3, '#EAF8FF');
+      px(cupX + 14, 136, 3, 8, '#BEE9FF');
+    } else if (pose === 'mic') {
+      px(cx + 42, 116, 3, 34, '#8B95B0');
+      px(cx + 32, 148, 20, 3, '#5A6478');
+      px(cx + 34, 140, 16, 2, '#6E7890');
     }
-    // 코 & 입
-    ctx.fillStyle = '#ff7b9c';
-    ctx.fillRect(cx - 2, cy + 4, 4, 3);
-    ctx.fillStyle = '#4a3525';
-    ctx.fillRect(cx - 4, cy + 8, 8, 2);
+
+    catBody(cx, cy, p);
+    catPaws(cx, 152, p);
+
+    // --- 머리 ---
+    const blink = (frame % 150) > 142;
+    catEars(cx, cy, p, (frame % 130) < 6 ? -1 : 0);
+    catHeadShape(cx, cy, p);
+    catStripes(cx, cy, p);
+    catFace(cx, cy, p, mood, blink);
+    if (mood === 'crisis') catSweat(cx, cy);
+    if (mood === 'happy') catSparkles(cx, cy);
+    if (churrFlash > 0) drawChurr(cx + 26, cy + 16);
+
+    // --- 앞쪽 소품 ---
+    if (pose === 'mic') {
+      px(cx + 24, cy + 10, 14, 3, '#8B95B0');
+      px(cx + 36, cy + 10, 3, 22, '#8B95B0');
+      rrectPx(cx + 16, cy + 3, 15, 11, 5, '#3A4152');
+      px(cx + 18, cy + 5, 11, 2, '#7C8799');
+      px(cx + 18, cy + 9, 11, 1, '#2A3040');
+      ovalPx(cx + 15, cy + 8, 2, 3, '#5A6478');
+    } else if (pose === 'toy') {
+      const py = 116 + Math.round(Math.sin(frame * 0.18) * 2);
+      rrectPx(cx + 28, py, 15, 10, 4, p.base);
+      px(cx + 34, py + 1, 1, 7, p.mid);
+      px(cx + 39, py + 1, 1, 7, p.mid);
+      px(cx + 36, py + 7, 3, 2, CT.blush);
+    } else if (pose === 'selfie') {
+      // 새벽 셀카 중 — 폰을 든 앞발
+      rrectPx(cx + 30, 100, 16, 26, 4, '#22262F');
+      px(cx + 32, 104, 12, 17, '#7FC4FF');
+      px(cx + 32, 104, 12, 6, '#BFE2FF');
+      px(cx + 35, 123, 6, 2, '#D8E6F5');
+      px(cx + 39, 96, 3, 5, '#3A4152');
+      rrectPx(cx + 26, 120, 12, 9, 4, p.base);
+      px(cx + 31, 121, 1, 6, p.mid);
+      px(cx + 35, 121, 1, 6, p.mid);
+    }
+  }
+
+  function drawChurr(x, y) {
+    px(x, y, 16, 5, '#F5C04A');
+    px(x + 16, y + 1, 4, 3, '#E8A93A');
+    px(x + 2, y + 1, 12, 1, '#FFE29A');
+    px(x, y + 5, 16, 2, '#C98F2A');
+  }
+
+  /* 상자에 들어가 있는 장면 (국감장 · 라이벌 저격) */
+  function drawBoxScene(cx, cy, mood) {
+    const p = CT.cheese;
+    catTail(cx - 6, cy + 6, p, frame * 0.04, -1);
+    const bx = cx - 41, by = 116, bw = 84, bh = 36;
+    px(bx, by, bw, bh, '#C4935A');
+    px(bx, by, bw, 5, '#D9A96F');
+    px(bx, by + bh - 4, bw, 4, '#9E7240');
+    px(bx + 2, by + 6, 5, bh - 10, '#8C6335');
+    px(bx + bw - 7, by + 6, 5, bh - 10, '#A87B45');
+    px(cx - 3, by, 6, bh, '#E8D9B8');
+    polyPx([[bx - 2, by], [bx + 6, by - 12], [bx + bw + 6, by - 14], [bx + bw + 2, by]], '#B0824E');
+    polyPx([[bx + 2, by - 1], [bx + 8, by - 9], [bx + 24, by - 10]], '#D9A96F');
+    catPaws(cx, by + 8, p);
+    const blink = (frame % 150) > 142;
+    catEars(cx, cy, p, (frame % 120) < 5 ? -1 : 0);
+    catHeadShape(cx, cy, p);
+    catStripes(cx, cy, p);
+    catFace(cx, cy, p, mood, blink);
+    if (mood === 'crisis') catSweat(cx, cy);
+    if (mood === 'happy') catSparkles(cx, cy);
+  }
+
+  /* 자는 장면 (새벽 3시 카톡 · 필리버스터) */
+  function drawSleepScene(cx, cy, mood) {
+    const p = CT.cheese;
+    catTail(cx + 8, cy + 18, p, frame * 0.02, 1);
+    catBody(cx, cy + 16, p);
+    catPaws(cx, 152, p);
+    catEars(cx, cy + 2, p, 0);
+    catHeadShape(cx, cy + 2, p);
+    catStripes(cx, cy + 2, p);
+    catFace(cx, cy + 2, p, 'sleep', false);
+    for (let i = 0; i < 3; i++) {
+      const t = (frame * 0.9 + i * 26) % 60;
+      const zx = cx + 32 + Math.round(t * 0.3);
+      const zy = cy - 14 - Math.round(t * 0.5);
+      const zc = 'rgba(200,220,255,' + (1 - t / 60).toFixed(2) + ')';
+      px(zx, zy, 5, 1, zc); px(zx + 4, zy, 1, 1, zc); px(zx + 3, zy + 1, 2, 1, zc);
+      px(zx + 2, zy + 2, 2, 1, zc); px(zx, zy + 3, 6, 1, zc);
+    }
+  }
+
+  /* 라이벌 고등어 의원 (옆에서 얄밉게 바라봄) */
+  function drawRival(cx, cy) {
+    const p = CT.mack;
+    catTail(cx, cy, p, frame * 0.06 + 1.5, 1);
+    catBody(cx, cy, p);
+    catPaws(cx, 152, p);
+    catEars(cx, cy, p, 0);
+    catHeadShape(cx, cy, p);
+    px(cx - 2, cy - 20, 5, 7, p.dark);
+    px(cx - 9, cy - 19, 3, 5, p.dark);
+    px(cx + 7, cy - 19, 3, 5, p.dark);
+    px(cx - 15, cy - 15, 3, 4, p.dark);
+    px(cx + 13, cy - 15, 3, 4, p.dark);
+    catFace(cx, cy, p, 'smug', false);
+    // 비웃는 표시 (얄밉게 반짝)
+    px(cx + 26, cy - 22, 3, 1, '#FFE97A');
+    px(cx + 27, cy - 23, 1, 3, '#FFE97A');
   }
 
   // 금배지 탭 이스터에그 (배지 영역만 반응 — 화면 아무 데나 눌러도 튕기던 버그 수정)
@@ -926,10 +1314,10 @@
     const sy = canvas.height / rect.height;
     const x = (e.clientX - rect.left) * sx;
     const y = (e.clientY - rect.top) * sy;
-    // 금배지 대략 위치 (cx+10 ~ cx+16, cy+18 ~ cy+24) — 터치용으로 넉넉히
-    const bob = (currentPose === 'sleep') ? 0 : Math.sin(frame * 0.08) * 1.5;
-    const bx = 160 + 13, by = 112 + bob + 21;
-    const hit = Math.abs(x - bx) <= 12 && Math.abs(y - by) <= 14;
+    // 금배지 위치 (v2.5: cx+19, 어깨선+13) — 터치용으로 넓게
+    const bob = (currentPose === 'sleep') ? 0 : Math.round(Math.sin(frame * 0.07) * 1.5);
+    const bx = 152 + 19, by = 90 + bob + 15 + 13;
+    const hit = Math.abs(x - bx) <= 13 && Math.abs(y - by) <= 15;
     initAudio();
     if (!hit) return;
     meowSfx();
@@ -976,6 +1364,8 @@
       waitingNext: false, badgeTaps: 0, ended: false, rerollUsed: false, memeCount: 0,
       churr: 0, chain: null, rivalDone: false
     };
+    rivalOn = false;
+    churrFlash = 0;
     updateBars();
     loadTurn();
   }
@@ -1019,6 +1409,7 @@
     const ampm = state.turn % 2 === 0 ? '오전' : '오후';
     document.getElementById('dayBadge').textContent = `${day}일차 ${ampm} (${state.turn+1}/${state.maxTurns})`;
     currentPose = ev.pose;
+    rivalOn = !!ev.rival;
     document.getElementById('tickerText').textContent = ev.ticker;
     document.getElementById('evKicker').textContent = ev.kicker;
     document.getElementById('evTitle').textContent = ev.title;
@@ -1243,6 +1634,7 @@
     beep(720, 0.1, 'triangle', 0.07);
     state.churr -= 3;
     state.mental = Math.min(100, state.mental + 12);
+    churrFlash = 150;   // 츄르 먹은 뒤 잠시 행복 표정 + 츄르 소품
     updateBars();
     renderChurr();
     const box = document.getElementById('dayRecoverBox');
