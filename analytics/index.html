@@ -74,9 +74,11 @@ grid.innerHTML = PAGES.map(([name, key, path], i) => `
 
 async function getCount(key){
   const r = await fetch(`https://abacus.jasoncameron.dev/get/${NS}/${key}`, {cache:"no-store"});
+  // abacus는 아직 한 번도 열리지 않은 키에 404를 준다. 그건 오류가 아니라 0이다.
+  if(r.status === 404) return 0;
   if(!r.ok) throw new Error("HTTP "+r.status);
   const d = await r.json();
-  return d.value;
+  return typeof d.value === "number" ? d.value : 0;
 }
 
 async function loadAll(){
