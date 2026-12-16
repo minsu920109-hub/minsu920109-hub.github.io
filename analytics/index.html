@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RadarCat 게임 방문 현황</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#262b36;--txt:#e6e8ee;--dim:#8b93a5;--accent:#7c5cff;}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:var(--dim);font-size:13px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+  display:flex;flex-direction:column;gap:6px}
+.name{font-size:14px;font-weight:600;line-height:1.35}
+.path{color:var(--dim);font-size:11px;font-family:ui-monospace,monospace;word-break:break-all}
+.num{font-size:26px;font-weight:700;letter-spacing:-.5px;margin-top:2px}
+.num.err{color:#ff6b6b;font-size:14px;font-weight:500}
+.total{background:linear-gradient(135deg,#2a1f57,#181b22);border-color:#3d2f78;margin-bottom:18px}
+.total .num{font-size:36px;color:#b9a6ff}
+a{color:#9d8cff;text-decoration:none;font-size:12px}
+a:hover{text-decoration:underline}
+.bar{height:4px;border-radius:2px;background:#262b36;overflow:hidden;margin-top:6px}
+.bar>i{display:block;height:100%;background:var(--accent);width:0}
+button{background:#232838;color:var(--txt);border:1px solid var(--line);border-radius:9px;
+  padding:8px 14px;font-size:13px;cursor:pointer;margin-bottom:16px}
+button:hover{background:#2c3348}
+</style>
+</head>
+<body>
+<h1>RadarCat 게임 방문 현황</h1>
+<div class="sub">abacus 카운터 · 페이지가 열릴 때마다 1씩 증가 · <span id="ts">불러오는 중</span></div>
+
+<div class="card total">
+  <div class="name">전체 합계</div>
+  <div class="num" id="total">–</div>
+</div>
+
+<button onclick="loadAll()">새로고침</button>
+<div class="grid" id="grid"></div>
+
+<script>
+const NS = "radarcat";
+const PAGES = [
+  ["홈", "home", ""],
+  ["아케이드 1998", "arcade_1998", "arcade-1998/"],
+  ["붕어빵 1995", "bungeoppang_1995", "bungeoppang-1995/"],
+  ["고양이 의원님 보좌관", "cat_lawmaker_aide", "cat-lawmaker-aide/"],
+  ["계약서 판독실", "contract_check", "contract-check/"],
+  ["제7시험장", "exam_hall", "exam-hall/"],
+  ["모바일 RPG 2001", "mobile_rpg_2001", "mobile-rpg-2001/"],
+  ["네코 브레이커 1994", "neko_breaker_1994", "neko-breaker-1994/"],
+  ["네코 배달 1999", "neko_delivery_1999", "neko-delivery-1999/"],
+  ["네코 낚시 1999", "neko_fishing_1999", "neko-fishing-1999/"],
+  ["냥이 편의점 1997", "neko_mart_1997", "neko-mart-1997/"],
+  ["네코 루프탑 1998", "neko_rooftop_1998", "neko-rooftop-1998/"],
+  ["냥 머지", "nyang_merge", "nyang-merge/"],
+  ["냥글라스", "nyangglass", "nyangglass/"],
+  ["RPG 스테이터스", "rpg_status", "rpg-status/"],
+];
+const BASE = "https://minsu920109-hub.github.io/";
+
+const grid = document.getElementById("grid");
+grid.innerHTML = PAGES.map(([name, key, path], i) => `
+  <div class="card">
+    <div class="name">${name}</div>
+    <div class="path">/${path}</div>
+    <div class="num" id="n-${i}">–</div>
+    <div class="bar"><i id="b-${i}"></i></div>
+    <a href="${BASE}${path}" target="_blank" rel="noopener">페이지 열기</a>
+  </div>`).join("");
+
+async function getCount(key){
+  const r = await fetch(`https://abacus.jasoncameron.dev/get/${NS}/${key}`, {cache:"no-store"});
+  if(!r.ok) throw new Error("HTTP "+r.status);
+  const d = await r.json();
+  return d.value;
+}
+
+async function loadAll(){
+  document.getElementById("ts").textContent = "불러오는 중…";
+  const vals = await Promise.all(PAGES.map(async ([,key],i) => {
+    try { return await getCount(key); }
+    catch(e){ return null; }
+  }));
+  let total = 0;
+  vals.forEach((v,i)=>{
+    const el = document.getElementById("n-"+i);
+    if(v === null){ el.textContent = "오류"; el.className = "num err"; return; }
+    el.textContent = v.toLocaleString();
+    total += v;
+  });
+  const max = Math.max(1, ...vals.filter(v=>typeof v === "number"));
+  vals.forEach((v,i)=>{
+    if(typeof v === "number")
+      document.getElementById("b-"+i).style.width = (v/max*100).toFixed(1)+"%";
+  });
+  document.getElementById("total").textContent = total.toLocaleString();
+  document.getElementById("ts").textContent = new Date().toLocaleString("ko-KR");
+}
+loadAll();
+</script>
+</body>
+</html>

@@ -2337,5 +2337,22 @@ window.__nf = function(){
 };
 })();
 </script>
+<!-- radar-counter -->
+<script>
+(function(){
+  try{
+    var KEY = "neko_fishing_1999";
+    fetch("https://abacus.jasoncameron.dev/hit/radarcat/"+KEY,{cache:"no-store"})
+      .then(function(r){return r.json();})
+      .then(function(d){
+        if(!d || typeof d.value!=="number") return;
+        var el=document.getElementById("rc-hits");
+        if(el) el.textContent=d.value.toLocaleString();
+      }).catch(function(){});
+  }catch(e){}
+})();
+</script>
+<!-- /radar-counter -->
+
 </body>
 </html>
