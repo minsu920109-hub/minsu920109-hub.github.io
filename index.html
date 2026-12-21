@@ -342,10 +342,9 @@
   .arcade-body a span{display:inline-block;transition:transform .16s ease}
   .arcade:hover .arcade-body a span{transform:translateX(3px)}
 
-  /* ── 2026-12-12: 직접 그린 자화상 · 공간 디자인 쇼케이스 ── */
+  /* ── 2026-12-12: 프로필 아바타 · 공간 디자인 쇼케이스 ── */
   .avatar-photo{position:relative;width:78px;height:78px;flex:0 0 auto;border-radius:50%;padding:2px;background:conic-gradient(from 150deg,#4deec0,#8ea6ff 36%,#ffb45f 70%,#4deec0);box-shadow:0 12px 28px rgba(0,0,0,.44)}
-  .avatar-photo img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 32%;border:2px solid #0b0e17;background:#dfeaf5}
-  .profile-credit{margin:-8px 0 16px;font-size:.78rem;color:#8892a9;letter-spacing:0}
+  .avatar-photo img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 50%;border:2px solid #0b0e17;background:#0a0c14}
   .works{display:grid;gap:18px}
   .work{display:grid;grid-template-columns:minmax(0,462px) minmax(0,1fr);border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.016));overflow:hidden;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
   .work:hover{transform:translateY(-3px);border-color:var(--line-2);box-shadow:0 20px 46px rgba(0,0,0,.34)}
@@ -368,7 +367,6 @@
   @media (max-width:560px){
     .avatar-photo{width:68px;height:68px}
     .work-body{padding:20px 20px 22px}
-    .profile-credit{font-size:.75rem}
   }
 
   /* 스크롤 등장 */
@@ -765,11 +763,10 @@ html[lang="ja"] main *,html[lang="zh-Hans"] main *{overflow-wrap:anywhere}
 <div class="about-grid">
 <div class="panel reveal">
 <div class="profile-top">
-<span class="avatar-photo"><img alt="김민수가 직접 그린 자화상 일러스트" decoding="async" height="480" loading="lazy" src="assets/creator-illust.webp" width="480"/></span>
+<span class="avatar-photo"><img alt="레이더캣(RadarCat) 마스코트 엠블럼" decoding="async" height="512" loading="lazy" src="assets/radarcat-mascot-avatar.webp" width="512"/></span>
 <span class="profile-id"><b>김민수 · RadarCat</b><span data-i18n="k98">1인 개발 · AI 자동화</span></span>
 </div>
 <p class="profile-note" data-i18n="k99">게임은 웹에서 설치 없이, 자동화는 의뢰인 환경 그대로. 두 가지 모두 직접 써 보고 남기는 방식으로 만듭니다.</p>
-<p class="profile-credit" data-i18n="k136">프로필 그림은 직접 그린 자화상 일러스트입니다.</p>
 <ul class="chips" data-i18n="k100"><li>게임 기획·개발</li><li>픽셀아트·UI</li><li>AI 프롬프트 설계</li><li>업무 자동화 · 파이썬·시트</li><li>세무·회계 실무</li><li>디자인·영상 편집</li></ul>
 <div class="now">
 <span class="now-k" data-i18n="k124">지금</span>
@@ -1451,7 +1448,6 @@ var NX={
  "k133":{"en":"Kitchen interior build <small>Kitchen build</small>","ja":"キッチン内装施工デザイン <small>Kitchen build</small>","vi":"Thiết kế thi công nội thất bếp <small>Kitchen build</small>","zh":"厨房装修施工设计 <small>Kitchen build</small>","es":"Diseño de obra de cocina <small>Kitchen build</small>","pt":"Projeto de execução de cozinha <small>Kitchen build</small>"},
  "k134":{"en":"A kitchen with U-shaped upper cabinets and a hood, an engineered-stone top and a U-shaped island. This is the finished space after the build.","ja":"コの字型の吊戸棚とフード、人工大理石の天板とコの字アイランドを合わせたキッチン。施工後に撮影した実際の空間です。","vi":"Bếp với tủ trên hình chữ U và máy hút mùi, mặt đá nhân tạo và đảo chữ U. Đây là không gian thực tế sau khi thi công.","zh":"配了 C 形吊柜与抽油烟机、人造石台面和 C 形中岛的厨房。这是施工后实拍的现场。","es":"Una cocina con muebles altos en forma de U y campana, encimera de piedra artificial e isla en U. Es el espacio real tras la obra.","pt":"Uma cozinha com armários superiores em U e coifa, bancada de pedra artificial e ilha em U. É o espaço real depois da obra."},
  "k135":{"en":"The drawing and the photo carry no personal details such as a client's address or name.","ja":"図面と施工写真には、依頼者の住所・氏名などの個人情報を載せていません。","vi":"Bản vẽ và ảnh thi công không chứa thông tin cá nhân như địa chỉ hay tên khách hàng.","zh":"图纸与施工照片中没有放入客户地址、姓名等个人信息。","es":"El plano y la foto no incluyen datos personales como la dirección o el nombre del cliente.","pt":"O desenho e a foto não trazem dados pessoais como endereço ou nome do cliente."},
- "k136":{"en":"The profile picture is a self-portrait illustration I drew.","ja":"プロフィール画像は自分で描いた自画像イラストです。","vi":"Ảnh đại diện là tranh tự họa mình tự vẽ.","zh":"头像是我自己画的自画像插画。","es":"La foto de perfil es una ilustración de autorretrato que dibujé yo.","pt":"A foto de perfil é uma ilustração de autorretrato que eu desenhei."},
  "k137":{"en":"<li>U-shaped island · stone top</li><li>Upper cabinets, hood, lighting</li>","ja":"<li>コの字アイランド・人工大理石</li><li>吊戸棚・フード・照明</li>","vi":"<li>Đảo chữ U · đá nhân tạo</li><li>Tủ trên, máy hút mùi, đèn</li>","zh":"<li>C 形中岛 · 人造石</li><li>吊柜·油烟机·照明</li>","es":"<li>Isla en U · piedra artificial</li><li>Muebles altos, campana, luz</li>","pt":"<li>Ilha em U · pedra artificial</li><li>Armários altos, coifa, luz</li>"},
  "k138":{"en":"See space design","ja":"空間デザインを見る","vi":"Xem thiết kế không gian","zh":"查看空间设计","es":"Ver diseño de espacios","pt":"Ver design de espaços"},
  "k139":{"en":"Space design","ja":"空間デザイン","vi":"Thiết kế không gian","zh":"空间设计","es":"Diseño de espacios","pt":"Design de espaços"},
