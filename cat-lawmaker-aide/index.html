@@ -619,6 +619,11 @@
     .icon-btn { flex: 0 0 auto; text-align: center; }
     #soundBtn { flex: 0 0 52px; padding-left: 0; padding-right: 0; }
   }
+  /* v2.6: 플레이 → 레이더캣 홈·후원 동선 */
+  .game-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; margin: 10px 0 20px; font-size: 12px; color: var(--muted); }
+  .game-foot a { color: #cfd7ee; text-decoration: none; border-bottom: 1px dotted rgba(255,255,255,.28); }
+  .game-foot a:hover { color: #fff; border-bottom-color: var(--accent); }
+  .btn-sec.is-bmac { border-color: var(--accent); color: var(--accent); }
 </style>
 </head>
 <body>
@@ -689,6 +694,13 @@
       </div>
     </div>
   </div>
+  <p class="game-foot">
+    <a href="../">🐱 레이더캣 다른 게임 보기</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://buymeacoffee.com/radarcat/goal-300-keep-retro-cat-games-free-fund-next-build" target="_blank" rel="noopener noreferrer">☕ $300 신작 목표 함께하기</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://ko-fi.com/radarcat" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+  </p>
 </div>
 
 <!-- 엔딩 & 도감 모달 -->
@@ -1691,6 +1703,10 @@
         <a class="btn-sec" href="${pngUrl}" download="cat-lawmaker-ending.png">📰 호외 신문 저장</a>
         <button class="btn-pri" id="restartBtn">다시 보좌하기</button>
       </div>
+      <div class="btn-row">
+        <a class="btn-sec is-bmac" href="https://buymeacoffee.com/radarcat/goal-300-keep-retro-cat-games-free-fund-next-build" target="_blank" rel="noopener noreferrer">☕ $300 신작 목표 함께하기</a>
+        <a class="btn-sec" href="../">🐱 레이더캣 다른 게임 보기</a>
+      </div>
     `;
     document.getElementById('modalBg').classList.add('show');
     document.getElementById('restartBtn').onclick = () => {
@@ -1718,7 +1734,9 @@
     g.fillStyle = '#fff'; g.font = '22px sans-serif';
     g.fillText(`도감 수집 ${savedEndings.length}/${ENDINGS.length} · 치즈 의원님 보좌관 일지`, 360, 640);
     g.fillStyle = '#555'; g.font = '18px sans-serif';
-    g.fillText('RADARCAT · 고양이 의원님 보좌관', 360, 890);
+    g.fillText('RADARCAT · 고양이 의원님 보좌관', 360, 878);
+    g.font = '15px sans-serif';
+    g.fillText('minsu920109-hub.github.io/cat-lawmaker-aide', 360, 902);
     return c.toDataURL('image/png');
   }
 

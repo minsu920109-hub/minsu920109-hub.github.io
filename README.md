@@ -5,7 +5,7 @@
 
 ## 파일
 
-- `index.html` — 스튜디오 홈 (소개·보유 자격 · 게임 쇼케이스와 레트로 아케이드 · 무료 AI 프롬프트 · 크몽 AI 외주 안내 · 채널)
+- `index.html` — 스튜디오 홈 (소개·보유 자격 · 쇼츠 유입 바로가기 · 게임 쇼케이스와 레트로 아케이드 · 무료 AI 프롬프트 · 크몽 AI 외주 안내 · 채널)
 - `assets/covers/` — 게임 커버 이미지 (아케이드 4종 타이틀 화면 포함)
 - `comment-bot.html` — RadarCat 댓글 봇 앱 소개 (Google OAuth 앱 `radarcat-comment-bot`의 애플리케이션 홈페이지)
 - `privacy.html` — 개인정보처리방침
@@ -22,7 +22,8 @@
 - `neko-delivery-1999/` — 고양이 택배 1999 (90년대 골목길 배달 아케이드 러너)
 - `neko-fishing-1999/` — 고양이 낚시왕 1999 (90년대 감성 원버튼 낚시 아케이드, 도감 32종)
 - `neko-rooftop-1998/` — 고양이 옥상방 1998 (고양이가 찾아오는 힐링 방치형, 도감 20종)
-- `cat-lawmaker-aide/` — 고양이 의원님 보좌관 (치즈 의원님 사고 수습 정치 시뮬레이션, 10턴·사건 31종·엔딩 7종, v2.3)
+- `cat-lawmaker-aide/` — 고양이 의원님 보좌관 (치즈 의원님 사고 수습 정치 시뮬레이션, 10턴·사건 31종·엔딩 7종, v2.5)
+- `pixel-pet-1998/` · `neon-strike-94/` — itch.io 공개 게임의 옛 GitHub Pages 경로용 리다이렉트 페이지 (itch.io로 이동)
 
 댓글 봇 관련 문서(`comment-bot.html`, `privacy.html`, `terms.html`)는 Google OAuth 심사에 필요한 페이지이므로 삭제하지 않습니다.
 `index.html` 푸터와 각 문서 하단 내비게이션에서 서로 연결되어 있습니다.

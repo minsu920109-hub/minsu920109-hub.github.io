@@ -481,6 +481,12 @@ button:focus-visible { outline: 2px solid #7A56D8; outline-offset: 2px; }
 .kofi-link:focus-visible { background: #FFF1D2; border-color: #E0C079; color: #7A5C16; }
 .kofi-link:focus-visible { outline: 2px solid #7A56D8; outline-offset: 2px; }
 .kofi-link.kofi-final { margin-top: 8px; min-height: 40px; font-size: 12px; }
+.kofi-link.bmac-link { background: #FFF3D6; border-color: #E6C26A; color: #7A5312; }
+.kofi-link.bmac-link:hover,
+.kofi-link.bmac-link:focus-visible { background: #FFE9B8; border-color: #D9A93C; color: #5E3D08; }
+.kofi-link.home-link { background: #F3F0FF; border-color: #D9D0F5; color: #5B4A78; }
+.kofi-link.home-link:hover,
+.kofi-link.home-link:focus-visible { background: #EBE4FF; border-color: #B9A8E8; color: #46356A; }
 
 .final-score {
   font-size: 46px;
@@ -1077,6 +1083,8 @@ button:focus-visible { outline: 2px solid #7A56D8; outline-offset: 2px; }
           <button class="primary" id="startBtn">시작하기</button>
           <p class="tiny">탭하면 그 자리에 수직 낙하 · 드래그로 각도 조절</p>
           <a class="kofi-link" href="https://ko-fi.com/radarcat" target="_blank" rel="noopener noreferrer" aria-label="개발자 응원하기, Ko-fi 페이지를 새 창으로 엽니다">☕ 개발자 응원하기 (Ko-fi)</a>
+          <a class="kofi-link bmac-link" href="https://buymeacoffee.com/radarcat/goal-300-keep-retro-cat-games-free-fund-next-build" target="_blank" rel="noopener noreferrer" aria-label="$300 신작 목표 후원 페이지를 새 창으로 엽니다">☕ $300 신작 목표 함께하기</a>
+          <a class="kofi-link home-link" href="../" aria-label="레이더캣 스튜디오 홈으로 이동">🐱 레이더캣 다른 게임 보기</a>
         </div>
       </div>
 
@@ -1091,6 +1099,8 @@ button:focus-visible { outline: 2px solid #7A56D8; outline-offset: 2px; }
           <button class="primary" id="retryBtn">다시하기</button>
           <button class="ghost" id="retryCatalog">도감 보기</button>
           <a class="kofi-link kofi-final" href="https://ko-fi.com/radarcat" target="_blank" rel="noopener noreferrer" aria-label="개발자 응원하기, Ko-fi 페이지를 새 창으로 엽니다">☕ 개발자 응원하기 (Ko-fi)</a>
+          <a class="kofi-link bmac-link" href="https://buymeacoffee.com/radarcat/goal-300-keep-retro-cat-games-free-fund-next-build" target="_blank" rel="noopener noreferrer" aria-label="$300 신작 목표 후원 페이지를 새 창으로 엽니다">☕ $300 신작 목표 함께하기</a>
+          <a class="kofi-link home-link" href="../" aria-label="레이더캣 스튜디오 홈으로 이동">🐱 레이더캣 다른 게임 보기</a>
         </div>
       </div>
     </div>
@@ -1107,7 +1117,7 @@ button:focus-visible { outline: 2px solid #7A56D8; outline-offset: 2px; }
       <span class="hint">마우스·터치로 떨어뜨리기</span>
     </footer>
   </div>
-  <p class="footnote" id="footnote">Radarcat 레이더캣 · 냥이 수박 머지 v2</p>
+  <p class="footnote" id="footnote"><a href="../" style="color:inherit">Radarcat 레이더캣</a> · 냥이 수박 머지 v2</p>
 </div>
 
 <div class="sheet hidden" id="sheet" role="dialog" aria-modal="true" aria-label="고양이 도감과 업적">
