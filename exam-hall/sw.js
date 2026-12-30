@@ -1,5 +1,5 @@
-/* 제7시험장 v1.6 오프라인 캐시 서비스워커 (2026-12-14 캐시 v4) */
-const CACHE = 'exam150-v4';
+/* 제7시험장 v1.7 오프라인 캐시 서비스워커 (2026-12-30 캐시 v5 · 검은망고 MANGO 프로모 반영) */
+const CACHE = 'exam150-v5';
 const ASSETS = [
   './',
   './index.html',
