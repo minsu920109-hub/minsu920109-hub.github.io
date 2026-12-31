@@ -3,201 +3,300 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e1116">
-<meta name="description" content="쏟아지는 파일을 제 폴더로 보내면 마을이 자라는 60초 타임어택 웹게임 — 파일정리 마을">
+<meta name="theme-color" content="#FDF8EC">
+<meta name="description" content="쏟아지는 파일을 제 폴더로 보내면 마을이 자라는 60초 타임어택 웹게임 — 파일정리 마을 2차 아트 패스">
 <title>파일 정리하면 마을이 자란다 · 파일정리 마을</title>
 <style>
   :root{
-    --bg:#0e1116; --panel:#161b22; --line:#232b36;
-    --text:#e6edf3; --dim:#8b949e;
-    --accent:#3d6bff; --good:#4cc38a; --bad:#e05c7a; --dot:#4b586b;
+    --ink:#4A3323; --ink2:#6B523C; --dim:#8C7558;
+    --bg:#FDF8EC; --panel:#FFFCF3; --line:#E4D3AE; --line2:#D3BE93;
+    --good:#2E9B63; --bad:#D0475F; --dot:#B9A77F;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   html,body{height:100%;}
   body{
-    margin:0; background:radial-gradient(120% 90% at 50% 0%, #16202c 0%, var(--bg) 62%);
-    color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    margin:0; background:radial-gradient(120% 85% at 50% 0%, #FFFDF6 0%, #FBF1DB 55%, #F6E8C8 100%);
+    color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
     display:flex; align-items:center; justify-content:center; padding:10px;
     user-select:none; -webkit-user-select:none; overflow-x:hidden;
   }
-  button{font-family:inherit; touch-action:manipulation;}
-  .app{width:100%; max-width:960px; position:relative;}
+  button{font-family:inherit; touch-action:manipulation; color:inherit;}
+  .app{width:100%; max-width:1040px; position:relative;}
 
-  header{display:flex; align-items:center; gap:8px; margin-bottom:8px; min-width:0;}
-  header h1{font-size:17px; margin:0; letter-spacing:-.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;}
-  header .sub{font-size:11px; color:var(--dim); white-space:nowrap;}
+  header{display:flex; align-items:center; gap:8px; margin-bottom:7px; min-width:0;}
+  header h1{font-size:19px; margin:0; letter-spacing:-.4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; color:var(--ink);}
+  header .sub{font-size:11.5px; color:var(--dim); font-weight:700; white-space:nowrap;}
   header .spacer{flex:1;}
-  .stagebadge{display:inline-flex; align-items:center; gap:4px; flex:0 0 auto; background:#1b2431; border:1px solid #2c3a4d;
-    color:#cfe0ff; border-radius:999px; padding:6px 10px; font-size:11px; font-weight:800; cursor:pointer; min-height:34px; white-space:nowrap;}
-  .stagebadge::after{content:"\25BE"; font-size:9px; opacity:.8;}
-  .stagebadge:active{transform:scale(.97);}
-  .soundbtn{flex:0 0 auto; width:36px; height:36px; border-radius:10px; border:1px solid var(--line); background:var(--panel);
-    color:var(--text); font-size:15px; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0;}
-  .soundbtn:active{transform:scale(.95);}
+  .stagebadge{display:inline-flex; align-items:center; gap:5px; flex:0 0 auto; background:#FFF6E0; border:2px solid var(--ink);
+    color:var(--ink); border-radius:999px; padding:5px 11px; font-size:12px; font-weight:800; cursor:pointer; min-height:34px; white-space:nowrap;
+    box-shadow:0 2px 0 rgba(74,51,35,.25);}
+  .stagebadge:active{transform:translateY(1px); box-shadow:0 1px 0 rgba(74,51,35,.25);}
+  .stagebadge .chev{width:10px; height:6px; flex:0 0 auto;}
+  .soundbtn{flex:0 0 auto; width:36px; height:36px; border-radius:12px; border:2px solid var(--ink); background:#FFF6E0;
+    color:var(--ink); cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0;
+    box-shadow:0 2px 0 rgba(74,51,35,.25);}
+  .soundbtn:active{transform:translateY(1px); box-shadow:0 1px 0 rgba(74,51,35,.25);}
+  .soundbtn svg{width:20px; height:20px; display:block;}
+  .soundbtn .s-on{display:none;}
+  .soundbtn[aria-pressed="true"]{background:#FFE08A;}
+  .soundbtn[aria-pressed="true"] .s-off{display:none;}
+  .soundbtn[aria-pressed="true"] .s-on{display:block;}
 
-  .hud{display:flex; gap:6px; margin-bottom:8px; font-variant-numeric:tabular-nums;}
-  .chip{flex:1 1 0; min-width:0; background:var(--panel); border:1px solid var(--line); border-radius:9px;
-    padding:5px 8px; font-size:11px; color:var(--dim); display:flex; align-items:baseline; justify-content:space-between; gap:4px; white-space:nowrap;}
-  .chip b{color:var(--text); font-size:15px; font-weight:800; margin-left:2px;}
-  #houseChip{flex:1.3 1 0;}
-  #houseHud{font-size:13px;}
-  .chip.warn b{color:#ffb454;}
+  .hud{display:flex; gap:6px; margin-bottom:6px; font-variant-numeric:tabular-nums;}
+  .chip{flex:1 1 0; min-width:0; background:var(--panel); border:2px solid var(--line); border-radius:11px;
+    padding:4px 9px; font-size:11px; color:var(--dim); font-weight:700; display:flex; align-items:baseline; justify-content:space-between; gap:4px; white-space:nowrap;}
+  .chip b{color:var(--ink); font-size:16px; font-weight:800; margin-left:2px;}
+  .chip.warn b{color:#C7770E;}
   .chip.danger b{color:var(--bad);}
 
-  .board{display:grid; grid-template-columns:minmax(0,440px) minmax(0,1fr); gap:10px; align-items:start;}
-  .panel{background:var(--panel); border:1px solid var(--line); border-radius:13px; padding:12px; min-width:0;}
-  .panelhead{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; min-height:30px;}
-  .panel h2{font-size:12px; color:var(--dim); font-weight:700; margin:0; letter-spacing:.1px; line-height:1.3; min-width:0;}
-  #townStage{color:#74859a; font-weight:600;}
-  .towncount{font-size:11px; color:var(--dim); font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums;}
-  .hintbtn{flex:0 0 auto; border:1px solid #2c3a4d; background:#1a212c; color:#93a1b2; border-radius:999px; padding:5px 10px;
+  .vhud{background:var(--panel); border:2px solid var(--line); border-radius:12px; padding:5px 10px 7px; margin-bottom:8px;}
+  .vhud-row{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:12.5px; font-weight:800; color:var(--ink);
+    font-variant-numeric:tabular-nums; margin-bottom:4px; white-space:nowrap;}
+  .vlabel{min-width:0; overflow:hidden; text-overflow:ellipsis;}
+  .vnext{color:var(--dim); font-size:11px; font-weight:700; flex:0 0 auto;}
+  .vbar{position:relative; height:9px; border-radius:99px; background:#EFE3C6; border:1.5px solid #D9C69C; overflow:hidden;}
+  .vfill{height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,#9BD468,#57BA7A); transition:width .25s ease;}
+  .vmark{position:absolute; top:0; bottom:0; width:2px; background:rgba(74,51,35,.3);}
+
+  .board{display:grid; grid-template-columns:minmax(0,430px) minmax(0,560px); gap:12px; align-items:start; justify-content:center;}
+  .panel{background:var(--panel); border:2px solid var(--line); border-radius:18px; padding:12px; min-width:0; box-shadow:0 4px 0 #E9DDC2;}
+  .panelhead{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; min-height:28px;}
+  .panel h2{font-size:12.5px; color:var(--dim); font-weight:800; margin:0; letter-spacing:.1px; line-height:1.3; min-width:0;}
+  #townStage{color:#A58A63; font-weight:700;}
+  .towncount{font-size:11.5px; color:var(--dim); font-weight:800; white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .hintbtn{flex:0 0 auto; border:2px solid var(--line2); background:#FFF6E0; color:#8A6F4C; border-radius:999px; padding:4px 10px;
     font-size:11px; font-weight:800; cursor:pointer; min-height:30px; white-space:nowrap;}
-  .hintbtn[aria-pressed="true"]{color:#1a1405; background:#ffd166; border-color:#ffd166;}
+  .hintbtn[aria-pressed="true"]{color:#4A3323; background:#FFD66B; border-color:#4A3323;}
 
   .filelist{display:flex; flex-direction:column; gap:6px;}
-  .file{display:flex; align-items:center; gap:8px; width:100%; padding:0 10px; min-height:48px; border-radius:10px;
-    background:#1b222c; border:1.5px solid #2a3340; font-size:13px; font-weight:600; cursor:pointer; text-align:left; color:var(--text);
+  .file{display:flex; align-items:center; gap:8px; width:100%; padding:0 10px; min-height:48px; border-radius:12px;
+    background:#FFFDF6; border:2px solid #E4D5B2; font-size:13px; font-weight:700; cursor:pointer; text-align:left; color:var(--ink);
     transition:border-color .12s, background .12s, transform .06s;}
   .file:active{transform:scale(.99);}
-  .file.sel{border-color:#5a7cff; background:#1f2a47; box-shadow:inset 0 0 0 1px #5a7cff;}
-  .file .dot{width:9px; height:9px; border-radius:50%; flex:0 0 auto; background:var(--dot); transition:background .15s;}
+  .file.sel{border-color:var(--ink); background:#FFF2D2; box-shadow:0 2px 0 rgba(74,51,35,.25);}
+  .file .dot{width:10px; height:10px; border-radius:50%; flex:0 0 auto; background:var(--dot); border:1.5px solid rgba(74,51,35,.28); transition:background .15s;}
   .filelist.hint .file .dot{background:var(--dc, var(--dot));}
   .file .nm{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-  .file.sel .nm{color:#ffffff;}
-  .file .ex{flex:0 0 auto; font-size:11px; font-weight:800; color:#a9b6c6; background:#121821; border:1px solid #27303d;
-    border-radius:6px; padding:3px 6px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; letter-spacing:0;}
-  .file.sel .ex{color:#dbe6ff; border-color:#3d5488;}
+  .file .ex{flex:0 0 auto; font-size:11px; font-weight:800; color:#7A5F3E; background:#F5E8C8; border:1.5px solid #E0CDA0;
+    border-radius:7px; padding:2px 6px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; letter-spacing:0;}
+  .file.sel .ex{background:#FFE3A8; border-color:#C9A455; color:#5A3F1E;}
 
-  .folders{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin-top:10px;}
+  .folders{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; margin-top:10px;}
   .folder{position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
-    min-height:76px; padding:7px 3px 6px; border-radius:11px; border:1.5px solid #2a3340; background:#1b222c;
-    color:var(--text); cursor:pointer; font-size:11px; font-weight:800; line-height:1.2; text-align:center;
+    min-height:88px; padding:8px 3px 6px; border-radius:13px; border:2px solid #E4D5B2; background:#FFFDF6;
+    color:var(--ink); cursor:pointer; font-size:11.5px; font-weight:800; line-height:1.2; text-align:center;
     transition:transform .06s, border-color .12s, background .12s;}
   .folder:active{transform:scale(.97);}
-  .folder .key{position:absolute; top:4px; left:5px; font-size:9px; font-weight:800; color:#5d6b7d; line-height:1;}
-  .folder .ico{font-size:19px; line-height:1.05;}
+  .folder .key{position:absolute; top:4px; left:5px; font-size:9px; font-weight:800; color:#A58A63; line-height:1;}
+  .folder .ico{width:34px; height:26px; display:block;}
+  .folder .ico svg{width:100%; height:100%; display:block;}
   .folder .ftxt{display:flex; flex-direction:column; align-items:center; min-width:0; max-width:100%; gap:1px;}
   .folder .fname{letter-spacing:-.3px; max-width:100%;}
-  .folder .rule{font-size:8.5px; font-weight:600; color:#7f8ea0; line-height:1.25; word-break:break-word; max-width:100%;}
-  .folder.good{border-color:var(--good); background:#16301f; box-shadow:0 0 0 2px rgba(76,195,138,.22);}
-  .folder.bad{border-color:var(--bad); background:#33161f; animation:shake .24s;}
+  .folder .rule{font-size:8.5px; font-weight:700; color:#9A815F; line-height:1.25; word-break:break-word; max-width:100%;}
+  .folder.good{border-color:var(--good); background:#E4F7EA; box-shadow:0 0 0 3px rgba(46,155,99,.2);}
+  .folder.bad{border-color:var(--bad); background:#FCE4E8; animation:shake .24s;}
   @keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 
-  .town{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:5px; align-content:start;}
-  .plot{aspect-ratio:1/1; border-radius:8px; background:#121821; border:1px solid #1e2632;
-    display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:17px;
-    position:relative; min-width:0; overflow:hidden;}
-  .plot.built{border-color:#2b3a4d; background:#18212c; animation:grow .28s ease;}
-  .plot .lbl{font-size:8px; color:#66778b; line-height:1; margin-top:2px; white-space:nowrap;}
-  @keyframes grow{from{transform:scale(.3); opacity:0;} to{transform:scale(1); opacity:1;}}
+  .townwrap{position:relative; width:100%; max-width:468px; margin:0 auto; border:2.5px solid var(--ink); border-radius:16px;
+    overflow:hidden; background:linear-gradient(180deg,#B9E27C 0%,#93CE63 60%,#86C459 100%);}
+  .tback,.tfront{position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none;}
+  .tfront{z-index:3;}
+  .town{position:relative; z-index:2; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px;}
+  .plot{position:relative; aspect-ratio:1/1; min-width:0; border-radius:10px; border:2px dashed rgba(255,252,235,.85);
+    background:rgba(255,255,255,.07);}
+  .plot.built{border-color:transparent; background:transparent;}
+  .plot.construction{border-color:transparent; background:transparent;}
+  .plot svg.bsvg{display:block; width:100%; height:100%;}
+  .plot.pop svg.bsvg{animation:pop .25s cubic-bezier(.34,1.56,.64,1); transform-origin:50% 82%;}
+  @keyframes pop{0%{transform:scale(0)} 45%{transform:scale(1.15)} 72%{transform:scale(.93)} 100%{transform:scale(1)}}
+  .plot.wob svg.csvg{animation:wob .4s ease; transform-origin:50% 88%;}
+  @keyframes wob{0%{transform:rotate(0)} 25%{transform:rotate(-3.5deg)} 55%{transform:rotate(3deg)} 80%{transform:rotate(-1.5deg)} 100%{transform:rotate(0)}}
+  .plot .fx{position:absolute; inset:0; pointer-events:none; z-index:5;}
+  .plot .dust{position:absolute; left:50%; bottom:15%; width:11px; height:11px; margin-left:-5px; border-radius:50%;
+    background:#FFF3D6; border:1.5px solid rgba(74,51,35,.35); opacity:0; animation:dust .34s ease-out forwards;}
+  .plot .dust.d2{animation-delay:.05s; width:9px; height:9px; --dx:-18px;}
+  .plot .dust.d3{animation-delay:.09s; width:8px; height:8px; --dx:15px;}
+  .plot .dust.d1{--dx:-8px;}
+  @keyframes dust{0%{opacity:.95; transform:translate(0,0) scale(.4)} 100%{opacity:0; transform:translate(var(--dx,0),-15px) scale(1.3)}}
+  .plot .hammer{position:absolute; left:44%; top:0%; width:27%; height:27%; opacity:0; transform-origin:70% 90%; animation:tap .3s ease-in-out forwards;}
+  @keyframes tap{0%{opacity:0; transform:translateY(-6px) rotate(-28deg)} 28%{opacity:1; transform:translateY(0) rotate(8deg)}
+    50%{transform:translateY(-5px) rotate(-24deg)} 78%{opacity:1; transform:translateY(0) rotate(8deg)} 100%{opacity:0; transform:translateY(-3px) rotate(-8deg)}}
 
-  .float{position:fixed; z-index:60; pointer-events:none; font-weight:800; font-size:15px; color:#7ee2a8;
-    text-shadow:0 2px 6px #000, 0 0 2px #000; transform:translate(-50%,-50%); animation:up .9s ease forwards; white-space:nowrap;}
+  .float{position:fixed; z-index:60; pointer-events:none; font-weight:800; font-size:15px; color:#1F7A4D;
+    text-shadow:0 1px 0 #FFF9EA, 0 0 6px #FFF9EA; transform:translate(-50%,-50%); animation:up .9s ease forwards; white-space:nowrap;}
   @keyframes up{0%{opacity:1} 65%{opacity:1} 100%{transform:translate(-50%,-86px); opacity:0}}
 
+  .banner{position:fixed; left:50%; top:10px; transform:translate(-50%,-150%); z-index:70; pointer-events:none; opacity:0;
+    transition:opacity .16s ease, transform .16s ease; max-width:94vw;}
+  .banner.show{opacity:1; transform:translate(-50%,0);}
+  .banner-in{display:flex; flex-direction:column; align-items:center; gap:1px; background:#FFF6DC; border:2.5px solid var(--ink);
+    border-radius:16px; padding:7px 18px 8px; box-shadow:0 4px 0 rgba(74,51,35,.3), 0 10px 26px rgba(58,40,24,.25); text-align:center;}
+  .banner-in b{font-size:17px; letter-spacing:-.3px; color:var(--ink); white-space:nowrap;}
+  .banner-in span{font-size:11px; font-weight:700; color:#8A6F4C; white-space:nowrap;}
+
   .toast{position:fixed; left:50%; bottom:18px; transform:translate(-50%, 12px); z-index:40; pointer-events:none;
-    background:#1d2836; border:1px solid #33445a; color:#e6edf3; font-size:12.5px; font-weight:700;
+    background:#4A3323; border:2px solid #2F1F12; color:#FFF7E3; font-size:12.5px; font-weight:700;
     padding:9px 14px; border-radius:999px; opacity:0; transition:opacity .18s, transform .18s; max-width:92vw; text-align:center;
-    box-shadow:0 8px 24px rgba(0,0,0,.4);}
+    box-shadow:0 8px 24px rgba(58,40,24,.35);}
   .toast.show{opacity:1; transform:translate(-50%, 0);}
 
   .overlay{position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center;
-    padding:14px; background:rgba(6,9,13,.84); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); overflow-y:auto;}
-  .card{width:100%; max-width:440px; margin:auto; background:#151b24; border:1px solid #2a3545; border-radius:18px;
-    padding:20px 18px 18px; text-align:center; box-shadow:0 24px 70px rgba(0,0,0,.55);}
-  .eyebrow{display:inline-block; font-size:11px; font-weight:800; letter-spacing:.4px; color:#8fb0ff;
-    background:#182338; border:1px solid #2b3d63; border-radius:999px; padding:4px 10px; margin-bottom:8px;}
-  .card h3{margin:0 0 8px; font-size:21px; letter-spacing:-.4px;}
-  .desc{margin:0 auto 12px; font-size:13px; line-height:1.6; color:#a8b5c5; max-width:360px; word-break:keep-all;}
+    padding:14px; background:rgba(58,40,24,.55); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); overflow-y:auto;}
+  .card{width:100%; max-width:440px; margin:auto; background:#FFFBF0; border:2.5px solid var(--ink); border-radius:22px;
+    padding:18px 16px 16px; text-align:center; box-shadow:0 8px 0 rgba(74,51,35,.35), 0 24px 60px rgba(58,40,24,.35);}
+  .eyebrow{display:inline-block; font-size:11px; font-weight:800; letter-spacing:.3px; color:#7A5F3E;
+    background:#FFF0CC; border:1.5px solid #E0C88F; border-radius:999px; padding:3px 10px; margin-bottom:7px;}
+  .card h3{margin:0 0 7px; font-size:21px; letter-spacing:-.4px; color:var(--ink);}
+  .desc{margin:0 auto 11px; font-size:13px; line-height:1.55; color:#7A6248; max-width:360px; word-break:keep-all;}
   .desc.sm{font-size:12px; margin-bottom:8px;}
-  .seclabel{font-size:11px; color:var(--dim); font-weight:700; text-align:left; margin:2px 2px 6px;}
-  .stagepick{display:flex; flex-direction:column; gap:7px; margin-bottom:14px;}
-  .stagecard{display:flex; align-items:center; gap:10px; width:100%; min-height:54px; padding:8px 10px; text-align:left;
-    background:#1a212c; border:1.5px solid #2a3340; border-radius:12px; color:var(--text); cursor:pointer;
+  .seclabel{font-size:11px; color:var(--dim); font-weight:800; text-align:left; margin:2px 2px 6px;}
+  .stagepick{display:flex; flex-direction:column; gap:7px; margin-bottom:12px;}
+  .stagecard{display:flex; align-items:center; gap:10px; width:100%; min-height:52px; padding:8px 10px; text-align:left;
+    background:#FFFAEC; border:2px solid #E4D3AE; border-radius:14px; color:var(--ink); cursor:pointer;
     transition:border-color .12s, background .12s, transform .06s;}
   .stagecard:active{transform:scale(.99);}
-  .stagecard.sel{border-color:#5a7cff; background:#1f2a47;}
-  .sc-num{flex:0 0 auto; width:26px; height:26px; border-radius:8px; background:#121821; border:1px solid #2a3545;
-    display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; color:#9fb6e8;}
-  .stagecard.sel .sc-num{background:#3d6bff; border-color:#3d6bff; color:#fff;}
+  .stagecard.sel{border-color:var(--ink); background:#FFF1CE; box-shadow:0 2px 0 rgba(74,51,35,.25);}
+  .sc-num{flex:0 0 auto; width:26px; height:26px; border-radius:9px; background:#F4E6C6; border:1.5px solid #DECB9F;
+    display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; color:#7A5F3E;}
+  .stagecard.sel .sc-num{background:var(--ink); border-color:var(--ink); color:#FFF7E3;}
   .sc-body{display:flex; flex-direction:column; min-width:0; gap:1px;}
   .sc-name{font-size:14px; font-weight:800; line-height:1.25;}
-  .sc-desc{font-size:11px; color:#8b98a9; line-height:1.35; word-break:keep-all;}
-  .btn{display:inline-flex; align-items:center; justify-content:center; border:none; border-radius:12px; min-height:50px;
-    padding:12px 18px; font-size:15px; font-weight:800; cursor:pointer; font-family:inherit; color:#fff;
-    background:#3d6bff; transition:transform .06s, filter .15s; width:100%;}
-  .btn:active{transform:scale(.98);}
-  .btn.secondary{background:#25406f; border:1px solid #3c5f9e;}
-  .btn.ghost{background:#1c2430; color:#c7d2df; border:1px solid #2c3849;}
+  .sc-desc{font-size:11px; color:#8A7255; line-height:1.35; word-break:keep-all;}
+  .bestmini{font-size:11.5px; font-weight:700; color:#5F7A3A; background:#F3F8E4; border:1.5px solid #C9DCA0;
+    border-radius:999px; padding:4px 10px; margin:0 auto 10px; display:inline-block; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .bestmini b{font-weight:800; color:#3F5A22;}
+  .btn{display:inline-flex; align-items:center; justify-content:center; border:none; border-radius:14px; min-height:50px;
+    padding:12px 18px; font-size:15px; font-weight:800; cursor:pointer; font-family:inherit; color:#FFF9E9;
+    background:#4A3323; transition:transform .06s, filter .15s; width:100%; box-shadow:0 3px 0 rgba(74,51,35,.45);}
+  .btn:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(74,51,35,.45);}
+  .btn.secondary{background:#F2B23C; color:#4A3323; box-shadow:0 3px 0 #C48E22;}
+  .btn.ghost{background:#FFF6E0; color:#4A3323; border:2px solid #D9C69C; box-shadow:0 3px 0 #E2D2AD;}
   .btnrow{display:flex; flex-direction:column; gap:8px; margin-top:4px;}
-  .foot{margin:12px 0 0; font-size:11px; color:#7e8b9b; line-height:1.55;}
-  .resgrid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:4px 0 12px;}
-  .resgrid div{background:#1a212c; border:1px solid #28323f; border-radius:10px; padding:7px 4px; display:flex; flex-direction:column; gap:1px; min-width:0;}
-  .resgrid span{font-size:10.5px; color:var(--dim);}
-  .resgrid b{font-size:16px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .foot{margin:11px 0 0; font-size:11px; color:#8A7255; line-height:1.55;}
+
+  .snapcard{display:flex; align-items:center; gap:10px; background:#FFF6E0; border:2px solid #E4D3AE; border-radius:16px;
+    padding:8px 10px; margin-bottom:8px; text-align:left;}
+  .snapbox{flex:0 0 auto; width:124px; height:124px; border-radius:12px; overflow:hidden;}
+  .snapbox svg{width:100%; height:100%; display:block;}
+  .vnamewrap{min-width:0; display:flex; flex-direction:column; gap:3px;}
+  .vname{font-size:19px; font-weight:800; letter-spacing:-.4px; color:var(--ink); word-break:keep-all; line-height:1.2;}
+  .vmeta{font-size:11.5px; font-weight:700; color:#8A6F4C;}
+  .vtag{font-size:10.5px; font-weight:800; color:#8A5A1C; background:#FFE9B8; border:1.5px solid #E3C175; border-radius:999px; padding:1px 7px; align-self:flex-start; margin-top:2px;}
+  .bestbox{display:flex; align-items:center; gap:9px; background:#F3F8E4; border:2px solid #C9DCA0; border-radius:14px;
+    padding:7px 9px; margin-bottom:10px; text-align:left;}
+  .bestbox.new{border-color:#4FA45B; background:#EAF7E1;}
+  .bestthumb{flex:0 0 auto; width:48px; height:48px; border-radius:9px; overflow:hidden; border:1.5px solid #C9DCA0; background:#93CE63;}
+  .bestthumb svg{width:100%; height:100%; display:block;}
+  .bestinfo{min-width:0; display:flex; flex-direction:column; gap:1px;}
+  .bestinfo b{font-size:12.5px; color:var(--ink);}
+  .bestinfo span{font-size:11px; color:#6E5A3E; font-weight:700; line-height:1.35;}
+
+  .resgrid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:2px 0 10px;}
+  .resgrid div{background:#FFF6E0; border:2px solid #E6D5AE; border-radius:11px; padding:6px 4px; display:flex; flex-direction:column; gap:1px; min-width:0;}
+  .resgrid span{font-size:10.5px; color:var(--dim); font-weight:700;}
+  .resgrid b{font-size:16px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--ink);}
 
   .hidden{display:none !important;}
 
   @media (min-width:721px){
     .btnrow{flex-direction:row;}
-    .btnrow .btn{flex:1 1 0; min-width:0; padding:12px 10px; font-size:14px;}
+    .btnrow .btn{flex:1 1 0; min-width:0; padding:12px 8px; font-size:13.5px;}
   }
   @media (max-width:720px){
-    body{padding:8px; align-items:flex-start;}
-    header{gap:6px;}
+    body{padding:5px; align-items:flex-start;}
+    header{gap:6px; margin-bottom:5px;}
     header .sub{display:none;}
     header h1{font-size:14px;}
-    .stagebadge{font-size:10.5px; padding:5px 8px; min-height:32px;}
-    .soundbtn{width:34px; height:34px; font-size:14px;}
-    .hud{gap:5px; margin-bottom:7px;}
-    .chip{padding:4px 6px; font-size:10px; border-radius:8px;}
+    .stagebadge{font-size:11px; padding:4px 9px; min-height:30px;}
+    .soundbtn{width:32px; height:32px; border-radius:10px;}
+    .soundbtn svg{width:18px; height:18px;}
+    .hud{gap:5px; margin-bottom:5px;}
+    .chip{padding:3px 7px; font-size:10px; border-radius:9px;}
     .chip b{font-size:14px;}
-    #houseHud{font-size:12px;}
-    .board{grid-template-columns:minmax(0,1fr); gap:8px;}
-    .panel{padding:10px; border-radius:12px;}
+    .vhud{padding:4px 8px 6px; margin-bottom:6px; border-radius:11px;}
+    .vhud-row{font-size:11.5px; margin-bottom:3px;}
+    .vnext{font-size:10.5px;}
+    .vbar{height:8px;}
+    .board{grid-template-columns:minmax(0,1fr); gap:6px;}
+    .townpanel{order:-1; padding:6px; border-radius:15px;}
+    .townhead{display:none;}
+    .townwrap{border-radius:13px; max-width:none;}
+    .plot{border-radius:8px;}
+    .playpanel{padding:7px; border-radius:15px;}
+    .playpanel .panelhead{margin-bottom:5px; min-height:24px;}
     .playpanel .panelhead h2{font-size:11px;}
-    .filelist{gap:5px;}
-    .file{min-height:46px; font-size:12.5px; padding:0 9px; gap:7px;}
-    .folders{grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-top:8px;}
-    .folder{flex-direction:row; align-items:center; justify-content:flex-start; text-align:left; gap:7px;
-      min-height:54px; padding:6px 8px; font-size:12.5px; border-radius:11px;}
-    .folder .key{position:static; flex:0 0 auto; width:18px; height:18px; border-radius:5px; background:#121821;
-      border:1px solid #263241; display:flex; align-items:center; justify-content:center;}
-    .folder .ico{font-size:17px;}
+    .hintbtn{padding:3px 9px; font-size:10.5px; min-height:26px;}
+    .filelist{gap:4px;}
+    .file{min-height:39px; font-size:12.5px; padding:0 8px; gap:6px; border-radius:11px;}
+    .file .ex{font-size:10px; padding:2px 5px;}
+    .folders{grid-template-columns:repeat(6,minmax(0,1fr)); gap:5px; margin-top:6px;}
+    .folder{flex-direction:row; align-items:center; justify-content:flex-start; text-align:left; gap:6px;
+      min-height:46px; padding:4px 6px; font-size:12px; border-radius:11px;}
+    .folder:nth-child(-n+3){grid-column:span 2;}
+    .folder:nth-child(n+4){grid-column:span 3;}
+    .folder .key{position:static; flex:0 0 auto; width:16px; height:16px; border-radius:5px; background:#F4E6C6;
+      border:1.5px solid #DECB9F; display:flex; align-items:center; justify-content:center; font-size:9px;}
+    .folder .ico{flex:0 0 auto; width:26px; height:20px;}
     .folder .ftxt{align-items:flex-start;}
     .folder .fname{white-space:nowrap;}
-    .folder .rule{font-size:9px; line-height:1.25;}
-    .folder:last-child{grid-column:1 / -1;}
-    .townpanel .panelhead{margin-bottom:6px; min-height:24px;}
-    .town{gap:3px;}
-    .plot{aspect-ratio:auto; height:31px; font-size:14px; border-radius:6px;}
-    .plot .lbl{display:none;}
-    .card{padding:18px 14px 16px; border-radius:16px;}
+    .folder .rule{font-size:8px; line-height:1.2;}
+    .card{padding:15px 13px 13px; border-radius:18px;}
     .card h3{font-size:19px;}
+    .snapbox{width:106px; height:106px;}
+    .vname{font-size:17px;}
+    .banner{top:6px;}
+    .banner-in b{font-size:15px;}
   }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="g-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE889" stop-opacity=".9"/>
+      <stop offset="100%" stop-color="#FFE889" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>
+
 <div class="app" id="app">
   <header>
     <h1>파일 정리하면 마을이 자란다</h1>
-    <span class="sub">60초 · 1차 빌드</span>
+    <span class="sub">60초 · 2차 아트 패스</span>
     <span class="spacer"></span>
-    <button class="stagebadge" id="stageBadge" type="button" aria-label="스테이지 선택">1 · 바탕화면</button>
-    <button class="soundbtn" id="soundBtn" type="button" aria-label="소리 켜기" aria-pressed="false" title="소리 켜기">🔇</button>
+    <button class="stagebadge" id="stageBadge" type="button" aria-label="스테이지 선택">
+      <span id="stageBadgeTxt">1 · 바탕화면</span>
+      <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="soundbtn" id="soundBtn" type="button" aria-label="소리 켜기" aria-pressed="false" title="소리 켜기">
+      <svg class="s-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.4h3.3L12 5.4v13.2l-4.7-4H4z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M15.4 9.4l4.6 5.2M20 9.4l-4.6 5.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <svg class="s-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.4h3.3L12 5.4v13.2l-4.7-4H4z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M15.3 8.6a5 5 0 0 1 0 6.8M17.9 6.2a8.6 8.6 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    </button>
   </header>
 
   <div class="hud">
     <div class="chip" id="timeChip"><span>시간</span><b id="time">60</b></div>
     <div class="chip"><span>점수</span><b id="score">0</b></div>
     <div class="chip"><span>콤보</span><b id="combo">x1</b></div>
-    <div class="chip" id="houseChip"><span>지은 집</span><b id="houseHud">0/36</b></div>
+  </div>
+
+  <div class="vhud" id="vhud">
+    <div class="vhud-row">
+      <span class="vlabel" id="vLabel">지은 집 0/36 · 빈터</span>
+      <span class="vnext" id="vNext">다음 단계까지 1채</span>
+    </div>
+    <div class="vbar" id="vBar" role="progressbar" aria-label="마을 성장" aria-valuemin="0" aria-valuemax="36" aria-valuenow="0">
+      <div class="vfill" id="vFill"></div>
+      <i class="vmark" style="left:22.22%"></i>
+      <i class="vmark" style="left:50%"></i>
+      <i class="vmark" style="left:80.56%"></i>
+    </div>
   </div>
 
   <div class="board">
     <section class="panel playpanel">
       <div class="panelhead">
-        <h2>정리할 파일 — 파일을 고르고 폴더를 누르세요</h2>
+        <h2>정리할 파일 — 고르고 폴더를 누르세요</h2>
         <button class="hintbtn" id="hintBtn" type="button" aria-pressed="false" title="힌트를 켜면 파일 옆 점이 정답 폴더 색으로 바뀝니다">힌트 꺼짐</button>
       </div>
       <div class="filelist" id="files"></div>
@@ -205,12 +304,23 @@
     </section>
 
     <section class="panel townpanel">
-      <div class="panelhead">
-        <h2>내 마을 <span id="townStage"></span></h2>
+      <div class="panelhead townhead">
+        <h2>내 마을 <span id="townStage">· 바탕화면</span></h2>
         <span class="towncount" id="tcount">0 / 36 필지</span>
       </div>
-      <div class="town" id="town"></div>
+      <div class="townwrap" id="townWrap">
+        <svg class="tback" id="tback" viewBox="0 0 600 600" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="town" id="town"></div>
+        <svg class="tfront" id="tfront" viewBox="0 0 600 600" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </div>
     </section>
+  </div>
+</div>
+
+<div class="banner" id="banner" role="status" aria-live="polite">
+  <div class="banner-in">
+    <b id="bannerTitle"></b>
+    <span id="bannerSub"></span>
   </div>
 </div>
 
@@ -221,7 +331,8 @@
   <div class="card">
     <div class="eyebrow">60초 · 정리 타임어택</div>
     <h3>바탕화면을 마을로</h3>
-    <p class="desc">쏟아지는 파일을 제 폴더로 보내면 빈 터에 집이 하나씩 올라갑니다. 연속으로 맞히면 콤보가 붙어 점수가 커져요.</p>
+    <p class="desc">쏟아지는 파일을 제 폴더로 보내면 빈 터에 집이 하나씩 올라갑니다. 연속으로 맞히면 작은 집이 가게, 2층 건물로 커지고 마을이 촌락, 번화가, 만석 축제로 자라요.</p>
+    <div class="bestmini hidden" id="startBest"></div>
     <div class="seclabel">스테이지 선택</div>
     <div class="stagepick" id="startStages"></div>
     <button class="btn primary" id="btnStart" type="button">시작하기</button>
@@ -234,6 +345,22 @@
   <div class="card">
     <div class="eyebrow" id="resStage">스테이지 1 · 바탕화면</div>
     <h3>정리 끝!</h3>
+    <div class="snapcard">
+      <div class="snapbox" id="eSnap"></div>
+      <div class="vnamewrap">
+        <b class="vname" id="eVName"></b>
+        <span class="vmeta" id="eVNameMeta"></span>
+        <span class="vtag" id="eVTag">이번 판 마을</span>
+      </div>
+    </div>
+    <div class="bestbox" id="bestBox">
+      <div class="bestthumb" id="bestThumb"></div>
+      <div class="bestinfo">
+        <b id="bestTitle">내 최고 마을</b>
+        <span id="bestLine"></span>
+        <span id="bestDelta"></span>
+      </div>
+    </div>
     <div class="resgrid">
       <div><span>점수</span><b id="eScore">0</b></div>
       <div><span>지은 집</span><b id="eHouses">0/36</b></div>
@@ -245,7 +372,7 @@
     <p class="desc" id="eMsg"></p>
     <div class="btnrow">
       <button class="btn primary" id="btnAgain" type="button">다시 하기</button>
-      <button class="btn secondary" id="btnNext" type="button">다음 스테이지 →</button>
+      <button class="btn secondary" id="btnNext" type="button">다음 스테이지</button>
       <button class="btn ghost" id="btnChoose" type="button">스테이지 선택</button>
     </div>
   </div>
@@ -269,21 +396,63 @@
   var PLOTS = 36;         // 6 x 6 town plots
   var QUEUE_SIZE = 4;     // visible file queue
   var COMBO_CAP = 9;      // max multiplier
+  var BEST_KEY = "fsv_v2_best_village";
+
+  /* ---------------------------------------------------------------
+   *  PALETTE — 5 pastel building colors, 1:1 with folder colors
+   * --------------------------------------------------------------- */
+  var PALETTE = {
+    blue:   {main:"#5B93F0", light:"#A9C8FA", dark:"#3968C4"},
+    orange: {main:"#F5A24C", light:"#FBCB94", dark:"#C67A2A"},
+    pink:   {main:"#E56B86", light:"#F5AAB9", dark:"#B94762"},
+    purple: {main:"#9A7BF2", light:"#C7B5FB", dark:"#6E4FCB"},
+    green:  {main:"#55C690", light:"#A0E4C3", dark:"#339B69"}
+  };
+
+  var SIGN_KINDS = ["doc","sheet","image","video","music","etc"];
+
+  /* Sign glyphs, drawn in a 16 x 16 box. */
+  var GLYPHS = {
+    doc: '<path d="M4.2 1.8h5.3l2.8 2.9v9.5H4.2z" fill="#FFF9EB" stroke="#4A3323" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 1.8v2.9h2.8" fill="none" stroke="#4A3323" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.2 8h4.6M6.2 10.3h4.6M6.2 12.4h3" fill="none" stroke="#4A3323" stroke-width="1.5" stroke-linecap="round"/>',
+    sheet: '<rect x="2.4" y="2.6" width="11.2" height="10.8" rx="1.6" fill="#FFF9EB" stroke="#4A3323" stroke-width="1.7"/><path d="M2.7 6.1h10.6M2.7 9.9h10.6M6 2.9v10.3M10 2.9v10.3" fill="none" stroke="#4A3323" stroke-width="1.3"/>',
+    image: '<rect x="2.2" y="2.8" width="11.6" height="10.4" rx="1.8" fill="#FFF9EB" stroke="#4A3323" stroke-width="1.7"/><circle cx="5.8" cy="6.2" r="1.25" fill="#4A3323"/><path d="M3.5 11.7l3-3 2 2 1.7-1.7 2.4 2.4" fill="none" stroke="#4A3323" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    video: '<rect x="2" y="3.5" width="12" height="9" rx="2" fill="#FFF9EB" stroke="#4A3323" stroke-width="1.7"/><path d="M6.7 5.9l3.7 2.1-3.7 2.1z" fill="#4A3323" stroke="#4A3323" stroke-width="1.2" stroke-linejoin="round"/>',
+    music: '<path d="M6.3 12.1V3.9l5.6-1.3v7.6" fill="none" stroke="#4A3323" stroke-width="1.7" stroke-linejoin="round"/><ellipse cx="4.6" cy="12.1" rx="1.75" ry="1.3" fill="#FFF9EB" stroke="#4A3323" stroke-width="1.6"/><ellipse cx="10.2" cy="10.3" rx="1.75" ry="1.3" fill="#FFF9EB" stroke="#4A3323" stroke-width="1.6"/>',
+    etc: '<path d="M2.5 5.1L8 2.3l5.5 2.8V11L8 13.8 2.5 11z" fill="#FFF9EB" stroke="#4A3323" stroke-width="1.7" stroke-linejoin="round"/><path d="M2.7 5.1L8 7.7l5.3-2.6M8 7.7v6" fill="none" stroke="#4A3323" stroke-width="1.5" stroke-linejoin="round"/>'
+  };
+
+  function glyphAt(kind, cx, cy, size){
+    var g = GLYPHS[kind] || GLYPHS.etc;
+    var k = size / 16;
+    return '<g transform="translate(' + (cx - size/2).toFixed(2) + ' ' + (cy - size/2).toFixed(2) + ') scale(' + k.toFixed(4) + ')">' + g + '</g>';
+  }
 
   /* ---------------------------------------------------------------
    *  STAGES — 3 stages, each with 5 folders and a 30+ file pool.
    *  Pool entries: [folderIndex, "file name.ext"]
-   *  Folder extension sets never overlap inside a stage (fair split).
+   *  Folder: name / c (palette key) / sign (sign SVG kind) / exts
+   *  Sign kind follows the kind of files inside the folder and stays
+   *  consistent across stages: doc / sheet / image / video / music / etc.
    * --------------------------------------------------------------- */
   var STAGES = [
     {
       name: "바탕화면",
       folders: [
-        {name:"문서",   ico:"📄", color:"#4c8bf5", exts:["docx","pptx","xlsx","pdf","hwp","txt","md"]},
-        {name:"이미지", ico:"🖼️", color:"#f5a04c", exts:["jpg","jpeg","png","gif","webp"]},
-        {name:"영상",   ico:"🎬", color:"#e05c7a", exts:["mp4","mov","mkv","avi","webm"]},
-        {name:"음악",   ico:"🎵", color:"#8f6cf5", exts:["mp3","wav","flac","m4a","ogg"]},
-        {name:"기타",   ico:"📦", color:"#4cc38a", exts:["zip","7z","exe","apk","iso"]}
+        {name:"문서",   c:"blue",   sign:"doc",   exts:["docx","pptx","xlsx","pdf","hwp","txt","md"]},
+        {name:"이미지", c:"orange", sign:"image", exts:["jpg","jpeg","png","gif","webp"]},
+        {name:"영상",   c:"pink",   sign:"video", exts:["mp4","mov","mkv","avi","webm"]},
+        {name:"음악",   c:"purple", sign:"music", exts:["mp3","wav","flac","m4a","ogg"]},
+        {name:"기타",   c:"green",  sign:"etc",   exts:["zip","7z","exe","apk","iso"]}
+      ],
+      villageNames: [
+        {key:"진짜최종", name:"진짜최종 마을"},
+        {key:"절대금지", name:"절대금지 마을"},
+        {key:"고양이", name:"고양이엎음 마을"},
+        {key:"안쓴돈", name:"안쓴돈찾기 마을"},
+        {key:"일어나지못함", name:"알람실패 마을"},
+        {key:"새벽3시", name:"새벽3시 마을"},
+        {key:"정체불명", name:"정체불명 마을"},
+        {key:"지우지마세요", name:"지우지마세요 마을"}
       ],
       pool: [
         [0,"진짜최종_진짜최종_v7.pptx"],
@@ -325,11 +494,19 @@
     {
       name: "회사 공유폴더",
       folders: [
-        {name:"보고·기획",   ico:"📊", color:"#4c8bf5", exts:["pptx","md"]},
-        {name:"표·정산",     ico:"🧮", color:"#4cc38a", exts:["xlsx","csv"]},
-        {name:"디자인·원본", ico:"🎨", color:"#f5a04c", exts:["psd","ai","png","jpg","svg"]},
-        {name:"계약·결재",   ico:"✍️", color:"#e05c7a", exts:["pdf","hwp"]},
-        {name:"백업·기타",   ico:"🗄️", color:"#8f6cf5", exts:["zip","7z","bak","iso"]}
+        {name:"보고·기획",   c:"blue",   sign:"doc",   exts:["pptx","md"]},
+        {name:"표·정산",     c:"green",  sign:"sheet", exts:["xlsx","csv"]},
+        {name:"디자인·원본", c:"orange", sign:"image", exts:["psd","ai","png","jpg","svg"]},
+        {name:"계약·결재",   c:"pink",   sign:"doc",   exts:["pdf","hwp"]},
+        {name:"백업·기타",   c:"purple", sign:"etc",   exts:["zip","7z","bak","iso"]}
+      ],
+      villageNames: [
+        {key:"진짜최종", name:"진짜최종 마을"},
+        {key:"절대유출금지", name:"절대유출금지 마을"},
+        {key:"아무도모름", name:"비번아무도모름 마을"},
+        {key:"백업의백업", name:"백업의백업 마을"},
+        {key:"안쓴돈", name:"안쓴돈찾기 마을"},
+        {key:"결재기다리는중", name:"결재대기 마을"}
       ],
       pool: [
         [0,"12월_실적보고_진짜최종_v9.pptx"],
@@ -368,11 +545,21 @@
     {
       name: "영상 편집 프로젝트",
       folders: [
-        {name:"푸티지·원본",   ico:"🎥", color:"#4c8bf5", exts:["mov","mxf"]},
-        {name:"오디오·BGM",   ico:"🎧", color:"#8f6cf5", exts:["wav","mp3","aiff"]},
-        {name:"자막·대본",     ico:"📝", color:"#4cc38a", exts:["srt","docx","txt"]},
-        {name:"썸네일·그래픽", ico:"🖼️", color:"#f5a04c", exts:["psd","png","jpg"]},
-        {name:"최종·렌더",     ico:"🚀", color:"#e05c7a", exts:["mp4","webm"]}
+        {name:"푸티지·원본",   c:"blue",   sign:"video", exts:["mov","mxf"]},
+        {name:"오디오·BGM",   c:"purple", sign:"music", exts:["wav","mp3","aiff"]},
+        {name:"자막·대본",     c:"green",  sign:"doc",   exts:["srt","docx","txt"]},
+        {name:"썸네일·그래픽", c:"orange", sign:"image", exts:["psd","png","jpg"]},
+        {name:"최종·렌더",     c:"pink",   sign:"video", exts:["mp4","webm"]}
+      ],
+      villageNames: [
+        {key:"리테이크9", name:"리테이크9 마을"},
+        {key:"무료겠지", name:"무료겠지 마을"},
+        {key:"다시돌림", name:"다시돌림 마을"},
+        {key:"번역기", name:"번역기돌림 마을"},
+        {key:"진짜최종", name:"진짜최종 마을"},
+        {key:"충격표정", name:"충격표정 마을"},
+        {key:"클릭유도", name:"클릭유도 마을"},
+        {key:"1분줄이기", name:"1분줄이기 마을"}
       ],
       pool: [
         [0,"A001_촬영원본_테이크3.mov"],
@@ -409,39 +596,64 @@
     }
   ];
 
-  var BUILDINGS = [
-    {ico:"🏠", name:"집"},     {ico:"🏡", name:"정원집"},   {ico:"🏢", name:"아파트"}, {ico:"🏬", name:"가게"},
-    {ico:"☕", name:"카페"},   {ico:"🌳", name:"공원"},     {ico:"🏫", name:"학교"},   {ico:"🏭", name:"공방"},
-    {ico:"🏥", name:"병원"},   {ico:"🏪", name:"편의점"},   {ico:"🍜", name:"식당"},   {ico:"🏀", name:"운동장"},
-    {ico:"📚", name:"도서관"}, {ico:"🎬", name:"영화관"},   {ico:"🌷", name:"화단"},   {ico:"🚌", name:"버스"}
+  /* ---------------------------------------------------------------
+   *  VILLAGE TIERS
+   *  0 empty -> 1~8 촌락 -> 9~18 마을 -> 19~29 번화가 -> 30~36 만석 축제
+   * --------------------------------------------------------------- */
+  var TIERS = [
+    {key:"empty",    name:"빈터",      banner:"",               sub:"",                       next:1},
+    {key:"chonrak",  name:"촌락",      banner:"촌락이 됐어요",   sub:"흙길과 나무가 생겼어요",   next:9},
+    {key:"maeul",    name:"마을",      banner:"마을이 됐어요",   sub:"돌길·가로등·우물이 생겼어요", next:19},
+    {key:"beonhwa",  name:"번화가",    banner:"번화가가 됐어요", sub:"광장 분수와 깃발이 생겼어요", next:30},
+    {key:"festival", name:"만석 축제", banner:"만석! 축제 시작", sub:"불꽃·풍선과 만석 보너스 +5", next:null}
   ];
+  function tierOf(h){ if (h <= 0) return 0; if (h <= 8) return 1; if (h <= 18) return 2; if (h <= 29) return 3; return 4; }
 
   var el = {
     files: document.getElementById("files"),
     folders: document.getElementById("folders"),
     town: document.getElementById("town"),
+    tback: document.getElementById("tback"),
+    tfront: document.getElementById("tfront"),
     time: document.getElementById("time"),
     timeChip: document.getElementById("timeChip"),
     score: document.getElementById("score"),
     combo: document.getElementById("combo"),
-    houseHud: document.getElementById("houseHud"),
+    vLabel: document.getElementById("vLabel"),
+    vNext: document.getElementById("vNext"),
+    vFill: document.getElementById("vFill"),
+    vBar: document.getElementById("vBar"),
     tcount: document.getElementById("tcount"),
     townStage: document.getElementById("townStage"),
     stageBadge: document.getElementById("stageBadge"),
+    stageBadgeTxt: document.getElementById("stageBadgeTxt"),
     soundBtn: document.getElementById("soundBtn"),
     hintBtn: document.getElementById("hintBtn"),
     toast: document.getElementById("toast"),
+    banner: document.getElementById("banner"),
+    bannerTitle: document.getElementById("bannerTitle"),
+    bannerSub: document.getElementById("bannerSub"),
     start: document.getElementById("start"),
     end: document.getElementById("end"),
     picker: document.getElementById("picker"),
     startStages: document.getElementById("startStages"),
     pickStages: document.getElementById("pickStages"),
+    startBest: document.getElementById("startBest"),
     btnStart: document.getElementById("btnStart"),
     btnAgain: document.getElementById("btnAgain"),
     btnNext: document.getElementById("btnNext"),
     btnChoose: document.getElementById("btnChoose"),
     btnPickClose: document.getElementById("btnPickClose"),
     resStage: document.getElementById("resStage"),
+    eSnap: document.getElementById("eSnap"),
+    eVName: document.getElementById("eVName"),
+    eVNameMeta: document.getElementById("eVNameMeta"),
+    eVTag: document.getElementById("eVTag"),
+    bestBox: document.getElementById("bestBox"),
+    bestThumb: document.getElementById("bestThumb"),
+    bestTitle: document.getElementById("bestTitle"),
+    bestLine: document.getElementById("bestLine"),
+    bestDelta: document.getElementById("bestDelta"),
     eScore: document.getElementById("eScore"),
     eHouses: document.getElementById("eHouses"),
     eCombo: document.getElementById("eCombo"),
@@ -456,15 +668,15 @@
     left: DURATION, endAt: 0,
     score: 0, combo: 1, maxCombo: 1, houses: 0, correct: 0, wrong: 0,
     queue: [], sel: null, deck: [], timer: null, plots: [],
-    hint: false
+    hint: false, layout: [], pendingSign: -1, tier: 0, seen: [], best: null
   };
 
   var selectedStart = 0;
   var toastTimer = null;
+  var bannerTimer = null;
 
   /* ---------- helpers ---------- */
   function rnd(n){ return Math.floor(Math.random() * n); }
-  function pick(a){ return a[rnd(a.length)]; }
   function shuffle(a){
     for (var i = a.length - 1; i > 0; i--){
       var j = rnd(i + 1); var t = a[i]; a[i] = a[j]; a[j] = t;
@@ -478,11 +690,286 @@
   function esc(s){
     return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   }
-  function fnameHtml(name){
-    return esc(name).replace(/·/g, "·<wbr>");
+  function fnameHtml(name){ return esc(name).replace(/·/g, "·<wbr>"); }
+  function ruleHtml(exts){ return exts.map(esc).join("·\u200b"); }
+
+  /* ---------- SVG art: folder icon ---------- */
+  function folderIconSvg(f){
+    var p = PALETTE[f.c] || PALETTE.blue;
+    return '<svg viewBox="0 0 36 28" aria-hidden="true">' +
+      '<path d="M1.6 6.2A2.6 2.6 0 0 1 4.2 3.6h8.4l3 3.2h15.8a2.6 2.6 0 0 1 2.6 2.6V21.8a2.6 2.6 0 0 1-2.6 2.6H4.2a2.6 2.6 0 0 1-2.6-2.6z" fill="' + p.light + '" stroke="#4A3323" stroke-width="1.9" stroke-linejoin="round"/>' +
+      '<path d="M1.6 10.2h32.8V21.8a2.6 2.6 0 0 1-2.6 2.6H4.2a2.6 2.6 0 0 1-2.6-2.6z" fill="' + p.main + '" stroke="#4A3323" stroke-width="1.9" stroke-linejoin="round"/>' +
+      glyphAt(f.sign, 18.6, 17.2, 13.5) +
+      '</svg>';
   }
-  function ruleHtml(exts){
-    return exts.map(esc).join("·\u200b");
+
+  /* ---------- SVG art: window / flag / building ---------- */
+  function winSvg(x, y, w, h, lit){
+    var fill = lit ? "#FFE07A" : "#CDE8F7";
+    var s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="1.6" fill="' + fill + '" stroke="#4A3323" stroke-width="2.1"/>';
+    s += '<path d="M' + (x + w/2) + ' ' + y + 'V' + (y + h) + 'M' + x + ' ' + (y + h/2) + 'H' + (x + w) + '" fill="none" stroke="#4A3323" stroke-width="1.2" opacity=".5"/>';
+    return s;
+  }
+  function flagAt(x, baseY, h){
+    var top = baseY - h;
+    return '<path d="M' + x + ' ' + baseY + 'V' + top + '" stroke="#4A3323" stroke-width="2.8" stroke-linecap="round"/>' +
+      '<path d="M' + x + ' ' + top + 'L' + (x + 19) + ' ' + (top + 5.5) + 'L' + x + ' ' + (top + 11) + 'Z" fill="#E5534B" stroke="#4A3323" stroke-width="2.2" stroke-linejoin="round"/>';
+  }
+
+  function buildingSvg(rec){
+    var p = PALETTE[rec.c] || PALETTE.blue;
+    var s = '<svg class="bsvg" viewBox="0 0 100 100" aria-hidden="true" data-tier="' + rec.tier + '" data-sign="' + rec.sign + '" data-c="' + rec.c + '" data-flag="' + (rec.flag ? 1 : 0) + '" data-light="' + (rec.light ? 1 : 0) + '">';
+    // yard tile (opaque: hides backdrop props behind a built plot)
+    s += '<rect x="3.5" y="3.5" width="93" height="93" rx="17" fill="#D2EB98" stroke="#4A3323" stroke-width="2.6" stroke-opacity=".9"/>';
+    s += '<ellipse cx="50" cy="83" rx="32" ry="6.5" fill="#4A3323" opacity=".15"/>';
+    if (rec.light) s += '<circle cx="50" cy="54" r="36" fill="url(#g-glow)" opacity=".85"/>';
+    if (rec.tier === 0){
+      // 작은 집
+      s += '<rect x="30" y="50" width="40" height="30" rx="2.5" fill="#FFF4DF" stroke="#4A3323" stroke-width="3"/>';
+      s += '<path d="M22 51 L50 25 L78 51 Z" fill="' + p.main + '" stroke="#4A3323" stroke-width="3" stroke-linejoin="round"/>';
+      s += '<path d="M37 45 L49 33" fill="none" stroke="' + p.light + '" stroke-width="2.6" stroke-linecap="round"/>';
+      s += '<rect x="36" y="36" width="28" height="14" rx="4" fill="#FFF9EB" stroke="#4A3323" stroke-width="2.4"/>';
+      s += glyphAt(rec.sign, 50, 43, 9.5);
+      s += '<rect x="44" y="62" width="12" height="18" rx="1.8" fill="#B07A45" stroke="#4A3323" stroke-width="2.3"/>';
+      s += '<circle cx="52.8" cy="71.5" r="1.1" fill="#4A3323"/>';
+      s += winSvg(32.5, 62, 8.5, 8.5, rec.light);
+      s += winSvg(59, 62, 8.5, 8.5, rec.light);
+    } else if (rec.tier === 1){
+      // 간판 단 가게
+      s += '<rect x="22" y="44" width="56" height="36" rx="2.5" fill="#FFF4DF" stroke="#4A3323" stroke-width="3"/>';
+      s += '<path d="M15 45 L50 21 L85 45 Z" fill="' + p.main + '" stroke="#4A3323" stroke-width="3" stroke-linejoin="round"/>';
+      s += '<path d="M35 37 L49 24" fill="none" stroke="' + p.light + '" stroke-width="2.6" stroke-linecap="round"/>';
+      s += '<rect x="30" y="30" width="40" height="17" rx="4.5" fill="#FFF9EB" stroke="#4A3323" stroke-width="2.6"/>';
+      s += glyphAt(rec.sign, 50, 38.5, 12);
+      s += '<rect x="18" y="50" width="64" height="10" rx="3" fill="' + p.light + '" stroke="#4A3323" stroke-width="2.6"/>';
+      s += '<path d="M27 51.6V58.4M39.5 51.6V58.4M52 51.6V58.4M64.5 51.6V58.4" stroke="' + p.main + '" stroke-width="5" stroke-linecap="butt"/>';
+      s += '<rect x="42" y="62" width="16" height="18" rx="1.8" fill="#B07A45" stroke="#4A3323" stroke-width="2.3"/>';
+      s += '<circle cx="54.5" cy="71.5" r="1.1" fill="#4A3323"/>';
+      s += winSvg(25, 62.5, 11, 11, rec.light);
+      s += winSvg(64, 62.5, 11, 11, rec.light);
+      if (rec.flag) s += flagAt(75, 41, 14);
+    } else {
+      // 2층 건물
+      s += '<rect x="66" y="11" width="9" height="17" fill="#D9A06B" stroke="#4A3323" stroke-width="2.4"/>';
+      s += '<rect x="20" y="29" width="60" height="51" rx="2.5" fill="#FFF4DF" stroke="#4A3323" stroke-width="3"/>';
+      s += '<path d="M11 31 L50 7 L89 31 Z" fill="' + p.main + '" stroke="#4A3323" stroke-width="3" stroke-linejoin="round"/>';
+      s += '<path d="M31 25 L49 11" fill="none" stroke="' + p.light + '" stroke-width="2.6" stroke-linecap="round"/>';
+      s += winSvg(26, 35, 13, 10, rec.light);
+      s += winSvg(61, 35, 13, 10, rec.light);
+      s += '<path d="M21 49.5H79" stroke="#D9BE8F" stroke-width="2.4"/>';
+      s += '<rect x="31" y="50.5" width="38" height="12.5" rx="3.5" fill="#FFF9EB" stroke="#4A3323" stroke-width="2.4"/>';
+      s += glyphAt(rec.sign, 50, 56.75, 10);
+      s += '<rect x="43" y="64" width="14" height="16" rx="1.8" fill="#B07A45" stroke="#4A3323" stroke-width="2.3"/>';
+      s += '<circle cx="53.5" cy="72" r="1.1" fill="#4A3323"/>';
+      s += winSvg(24, 65, 11, 10, rec.light);
+      s += winSvg(65, 65, 11, 10, rec.light);
+      if (rec.flag) s += flagAt(78, 27, 17);
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  function constructionSvg(){
+    var s = '<svg class="bsvg csvg" viewBox="0 0 100 100" aria-hidden="true">';
+    s += '<rect x="3.5" y="3.5" width="93" height="93" rx="17" fill="#EBD9B2" stroke="#4A3323" stroke-width="2.6" stroke-dasharray="6 5" stroke-opacity=".9"/>';
+    s += '<ellipse cx="50" cy="81" rx="30" ry="8" fill="#D8B784" stroke="#4A3323" stroke-width="2.4"/>';
+    s += '<path d="M66 81 L72.5 59 L79 81 Z" fill="#F58A3C" stroke="#4A3323" stroke-width="2.4" stroke-linejoin="round"/>';
+    s += '<path d="M69.2 71.5H75.8" stroke="#FFF6E3" stroke-width="2.6"/>';
+    s += '<rect x="44" y="58" width="5.5" height="24" rx="1" fill="#B07A45" stroke="#4A3323" stroke-width="2.2"/>';
+    s += '<rect x="12" y="29" width="64" height="30" rx="6" fill="#FFD95E" stroke="#4A3323" stroke-width="3"/>';
+    s += '<text x="44" y="50" text-anchor="middle" font-size="15.5" font-weight="800" fill="#4A3323" font-family="inherit">공사 중</text>';
+    s += '</svg>';
+    return s;
+  }
+
+  /* ---------- SVG art: 36-cell village snapshot (result / best) ---------- */
+  function snapshotSvg(layout){
+    var s = '<svg viewBox="0 0 180 180" aria-hidden="true">';
+    s += '<rect x="1.5" y="1.5" width="177" height="177" rx="22" fill="#93CE63" stroke="#4A3323" stroke-width="3"/>';
+    var x0 = 9, y0 = 9, cs = 27;
+    for (var i = 0; i < 36; i++){
+      var col = i % 6, row = Math.floor(i / 6);
+      var x = x0 + col * cs, y = y0 + row * cs;
+      var r = layout[i];
+      if (!r){
+        s += '<rect class="me" x="' + (x + 3) + '" y="' + (y + 3) + '" width="21" height="21" rx="5" fill="rgba(255,255,255,.10)" stroke="rgba(255,249,228,.8)" stroke-width="1.4" stroke-dasharray="2.5 2.5"/>';
+        continue;
+      }
+      var p = PALETTE[r.c] || PALETTE.blue;
+      s += '<g class="mh" data-t="' + r.tier + '">';
+      s += '<rect x="' + (x + 1.5) + '" y="' + (y + 1.5) + '" width="24" height="24" rx="6" fill="#D2EB98" stroke="#4A3323" stroke-width="1.3"/>';
+      if (r.tier === 2){
+        s += '<rect x="' + (x + 7) + '" y="' + (y + 7) + '" width="13" height="14.5" fill="#FFF4DF" stroke="#4A3323" stroke-width="1.2"/>';
+        s += '<path d="M' + (x + 4) + ' ' + (y + 7.5) + ' L' + (x + 13.5) + ' ' + (y + 1.8) + ' L' + (x + 23) + ' ' + (y + 7.5) + ' Z" fill="' + p.main + '" stroke="#4A3323" stroke-width="1.2" stroke-linejoin="round"/>';
+        s += '<rect x="' + (x + 11.5) + '" y="' + (y + 16) + '" width="4" height="5.5" fill="#B07A45"/>';
+        s += '<rect x="' + (x + 8.5) + '" y="' + (y + 9.3) + '" width="3" height="3" fill="' + (r.light ? "#FFE07A" : "#CDE8F7") + '"/>';
+        s += '<rect x="' + (x + 15.5) + '" y="' + (y + 9.3) + '" width="3" height="3" fill="' + (r.light ? "#FFE07A" : "#CDE8F7") + '"/>';
+      } else if (r.tier === 1){
+        s += '<rect x="' + (x + 5.5) + '" y="' + (y + 12) + '" width="16" height="9.5" fill="#FFF4DF" stroke="#4A3323" stroke-width="1.2"/>';
+        s += '<path d="M' + (x + 3.2) + ' ' + (y + 12.5) + ' L' + (x + 13.5) + ' ' + (y + 5.5) + ' L' + (x + 23.8) + ' ' + (y + 12.5) + ' Z" fill="' + p.main + '" stroke="#4A3323" stroke-width="1.2" stroke-linejoin="round"/>';
+        s += '<rect x="' + (x + 11) + '" y="' + (y + 10) + '" width="5" height="3" rx="1" fill="#FFF9EB" stroke="#4A3323" stroke-width="0.9"/>';
+        s += '<rect x="' + (x + 12) + '" y="' + (y + 16) + '" width="3" height="5.5" fill="#B07A45"/>';
+      } else {
+        s += '<rect x="' + (x + 6.5) + '" y="' + (y + 13) + '" width="14" height="8.5" fill="#FFF4DF" stroke="#4A3323" stroke-width="1.2"/>';
+        s += '<path d="M' + (x + 4) + ' ' + (y + 13.5) + ' L' + (x + 13.5) + ' ' + (y + 7) + ' L' + (x + 23) + ' ' + (y + 13.5) + ' Z" fill="' + p.main + '" stroke="#4A3323" stroke-width="1.2" stroke-linejoin="round"/>';
+        s += '<rect x="' + (x + 12) + '" y="' + (y + 16.5) + '" width="3" height="5" fill="#B07A45"/>';
+      }
+      if (r.light) s += '<circle cx="' + (x + 13.5) + '" cy="' + (y + 12) + '" r="7" fill="url(#g-glow)" opacity=".7"/>';
+      if (r.flag) s += '<path d="M' + (x + 19.5) + ' ' + (y + 6.5) + 'V' + (y + 1.8) + '" stroke="#4A3323" stroke-width="1"/><path d="M' + (x + 19.5) + ' ' + (y + 1.8) + 'l4 1.4 -4 1.4 z" fill="#E5534B" stroke="#4A3323" stroke-width="0.7" stroke-linejoin="round"/>';
+      s += '</g>';
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  /* ---------- SVG art: town backdrop props (600 x 600 space) ---------- */
+  var GAPU = 6.5, CELLU = (600 - 5 * GAPU) / 6;
+  function ccx(i){ return (i % 6) * (CELLU + GAPU) + CELLU / 2; }
+  function ccy(i){ return Math.floor(i / 6) * (CELLU + GAPU) + CELLU / 2; }
+
+  var TUFTS = (function(){
+    var seed = 7, out = "";
+    function r(){ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    for (var i = 0; i < 26; i++){
+      var x = 14 + r() * 572, y = 14 + r() * 572, k = 4 + r() * 3;
+      out += '<path d="M' + x.toFixed(0) + ' ' + y.toFixed(0) + 'l-' + k.toFixed(0) + ' -' + (k + 2).toFixed(0) +
+        'M' + x.toFixed(0) + ' ' + y.toFixed(0) + 'l' + (k * 0.2).toFixed(0) + ' -' + (k + 4).toFixed(0) +
+        'M' + x.toFixed(0) + ' ' + y.toFixed(0) + 'l' + k.toFixed(0) + ' -' + (k + 1).toFixed(0) +
+        '" stroke="#5FA83F" stroke-width="2.2" stroke-linecap="round" fill="none"/>';
+    }
+    return out;
+  })();
+
+  function roadSvg(houses, tier){
+    if (houses <= 0) return "";
+    var stone = tier >= 2;
+    var edge = stone ? "#A99C86" : "#C9A468";
+    var inner = stone ? "#EBE3CF" : "#F1DCAB";
+    var d = "";
+    var rows = Math.ceil(houses / 6);
+    for (var r = 0; r < rows; r++){
+      var cnt = Math.min(6, houses - r * 6);
+      var y = r * (CELLU + GAPU) + CELLU + GAPU / 2;
+      var x2 = (cnt === 6) ? 600 : cnt * 100 - GAPU / 2;
+      d += "M0 " + y.toFixed(1) + " H" + x2.toFixed(1) + " ";
+      if (cnt === 6 && r < rows - 1){
+        d += "M" + (600 - GAPU / 2).toFixed(1) + " " + y.toFixed(1) + " V" + (y + CELLU + GAPU).toFixed(1) + " ";
+      }
+    }
+    var s = '<g data-prop="road">';
+    s += '<path d="' + d + '" fill="none" stroke="' + edge + '" stroke-width="' + GAPU + '" stroke-linecap="round"/>';
+    s += '<path d="' + d + '" fill="none" stroke="' + inner + '" stroke-width="' + (GAPU - 2.4) + '" stroke-linecap="round"/>';
+    if (stone) s += '<path d="' + d + '" fill="none" stroke="#B9AC93" stroke-width="' + (GAPU - 2.4) + '" stroke-dasharray="1.6 8" stroke-linecap="butt" opacity=".9"/>';
+    s += '</g>';
+    return s;
+  }
+
+  function treeAt(x, y){
+    return '<g data-prop="tree" transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')">' +
+      '<rect x="-6" y="-23" width="12" height="26" rx="3.5" fill="#9A6A3C" stroke="#4A3323" stroke-width="3.2"/>' +
+      '<circle cx="-14" cy="-35" r="15" fill="#8FD05C" stroke="#4A3323" stroke-width="3.2"/>' +
+      '<circle cx="14" cy="-33" r="14.5" fill="#8FD05C" stroke="#4A3323" stroke-width="3.2"/>' +
+      '<circle cx="0" cy="-47" r="18" fill="#A4D96B" stroke="#4A3323" stroke-width="3.2"/>' +
+      '<path d="M-7 -52 q6 -6 12 -2" fill="none" stroke="#D3F0A8" stroke-width="3.2" stroke-linecap="round"/>' +
+      '</g>';
+  }
+  function lampAt(x, y){
+    return '<g data-prop="lamp" transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')">' +
+      '<rect x="-3.5" y="-48" width="7" height="50" rx="2" fill="#5C4433" stroke="#4A3323" stroke-width="2.6"/>' +
+      '<rect x="-9" y="-62" width="18" height="17" rx="4" fill="#FFE08A" stroke="#4A3323" stroke-width="2.8"/>' +
+      '<path d="M-12 -62h24l-4.5 -7h-15z" fill="#5C4433" stroke="#4A3323" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<rect x="-8" y="-3" width="16" height="6" rx="2" fill="#5C4433" stroke="#4A3323" stroke-width="2.4"/>' +
+      '</g>';
+  }
+  function wellAt(x, y){
+    return '<g data-prop="well" transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')">' +
+      '<ellipse cx="0" cy="0" rx="29" ry="13" fill="#C9C2B4" stroke="#4A3323" stroke-width="3"/>' +
+      '<ellipse cx="0" cy="-3" rx="20" ry="8" fill="#6FB7DE" stroke="#4A3323" stroke-width="2.4"/>' +
+      '<rect x="-23" y="-40" width="5" height="38" fill="#9A6A3C" stroke="#4A3323" stroke-width="2.2"/>' +
+      '<rect x="18" y="-40" width="5" height="38" fill="#9A6A3C" stroke="#4A3323" stroke-width="2.2"/>' +
+      '<path d="M-31 -40 L0 -58 L31 -40 Z" fill="#C97B4A" stroke="#4A3323" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M0 -40v10" stroke="#4A3323" stroke-width="2"/>' +
+      '<rect x="-5.5" y="-32" width="11" height="8" rx="1.5" fill="#B07A45" stroke="#4A3323" stroke-width="2"/>' +
+      '</g>';
+  }
+  function fountainAt(x, y){
+    return '<g data-prop="fountain" transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')">' +
+      '<ellipse cx="0" cy="0" rx="44" ry="22" fill="#D9D2C4" stroke="#4A3323" stroke-width="3.2"/>' +
+      '<ellipse cx="0" cy="-3" rx="35" ry="16" fill="#7CC9EE" stroke="#4A3323" stroke-width="2.6"/>' +
+      '<rect x="-6" y="-30" width="12" height="28" fill="#D9D2C4" stroke="#4A3323" stroke-width="2.4"/>' +
+      '<ellipse cx="0" cy="-30" rx="16" ry="6" fill="#D9D2C4" stroke="#4A3323" stroke-width="2.4"/>' +
+      '<ellipse cx="0" cy="-31" rx="11" ry="4" fill="#9AD7F2"/>' +
+      '<path d="M0 -43v9M-15 -34q-6 -10 0 -18M15 -34q6 -10 0 -18" fill="none" stroke="#BFE9F7" stroke-width="3.4" stroke-linecap="round"/>' +
+      '</g>';
+  }
+  function buntingSvg(){
+    var cols = ["blue","orange","pink","purple","green"];
+    var s = '<g data-prop="bunting">';
+    s += '<path d="M0 10 Q150 34 300 16 T600 10" fill="none" stroke="#4A3323" stroke-width="2.4"/>';
+    for (var i = 0; i < 9; i++){
+      var t = (i + 0.5) / 9;
+      var x = t * 600;
+      var u = t < 0.5 ? t * 2 : (t - 0.5) * 2;
+      var y = t < 0.5
+        ? (1-u)*(1-u)*10 + 2*u*(1-u)*34 + u*u*16
+        : (1-u)*(1-u)*16 + 2*u*(1-u)*(16 - 18) + u*u*10;
+      var c = PALETTE[cols[i % 5]].main;
+      s += '<path d="M' + (x - 11).toFixed(1) + ' ' + y.toFixed(1) + ' L' + (x + 11).toFixed(1) + ' ' + y.toFixed(1) + ' L' + x.toFixed(1) + ' ' + (y + 21).toFixed(1) + ' Z" fill="' + c + '" stroke="#4A3323" stroke-width="2.2" stroke-linejoin="round"/>';
+    }
+    s += '</g>';
+    return s;
+  }
+  function burst(cx, cy, r, col){
+    var s = '<g data-prop="firework" transform="translate(' + cx + ' ' + cy + ')">';
+    for (var i = 0; i < 12; i++){
+      var a = (i * 30 - 90) * Math.PI / 180;
+      var x1 = Math.cos(a) * r * 0.42, y1 = Math.sin(a) * r * 0.42;
+      var x2 = Math.cos(a) * r, y2 = Math.sin(a) * r;
+      s += '<path d="M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' L' + x2.toFixed(1) + ' ' + y2.toFixed(1) + '" stroke="' + col + '" stroke-width="3" stroke-linecap="round"/>';
+      s += '<circle cx="' + (Math.cos(a) * r * 1.24).toFixed(1) + '" cy="' + (Math.sin(a) * r * 1.24).toFixed(1) + '" r="2.6" fill="' + col + '"/>';
+    }
+    s += '<circle cx="0" cy="0" r="3.2" fill="' + col + '"/>';
+    s += '</g>';
+    return s;
+  }
+  function balloon(cx, cy, col){
+    return '<g transform="translate(' + cx + ' ' + cy + ')">' +
+      '<path d="M0 15q-2 13 3 24" fill="none" stroke="#4A3323" stroke-width="2" stroke-linecap="round"/>' +
+      '<ellipse cx="0" cy="0" rx="13" ry="16" fill="' + col + '" stroke="#4A3323" stroke-width="2.6"/>' +
+      '<path d="M-5.5 -6q3 -4 7 -3" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<path d="M-3 15l3 4 3 -4z" fill="' + col + '" stroke="#4A3323" stroke-width="1.8" stroke-linejoin="round"/>' +
+      '</g>';
+  }
+  function fireworksSvg(){
+    return burst(68, 84, 34, "#FFC94A") + burst(532, 78, 36, "#F27D9B") +
+      burst(300, 46, 26, "#7CC9EE") + burst(566, 500, 30, "#B79CF7") + burst(36, 512, 28, "#FFB25C");
+  }
+  function balloonsSvg(){
+    return '<g data-prop="balloons">' +
+      balloon(58, 150, "#F27D9B") + balloon(34, 178, "#5B93F0") + balloon(82, 182, "#F7C948") +
+      balloon(544, 150, "#F7C948") + balloon(566, 178, "#F27D9B") + balloon(522, 184, "#55C690") +
+      '</g>';
+  }
+
+  function renderBackdrop(){
+    var tier = S.tier, houses = S.houses;
+    var out = '<g opacity=".5">' + TUFTS + '</g>';
+    out += roadSvg(houses, tier);
+    if (tier >= 1){
+      out += treeAt(ccx(26), ccy(26) + 20) + treeAt(ccx(29), ccy(29) + 20) + treeAt(ccx(32), ccy(32) + 20);
+    }
+    if (tier >= 2){
+      out += lampAt(ccx(24), ccy(24) + 22) + lampAt(ccx(28), ccy(28) + 22) + lampAt(ccx(31), ccy(31) + 22) + lampAt(ccx(35), ccy(35) + 22);
+      out += wellAt(ccx(34), ccy(34) + 6);
+    }
+    if (tier >= 3){
+      out += fountainAt(ccx(33), ccy(33) + 4);
+    }
+    el.tback.innerHTML = out;
+    var f = '';
+    if (tier >= 3) f += buntingSvg();
+    if (tier >= 4) f += fireworksSvg() + balloonsSvg();
+    el.tfront.innerHTML = f;
   }
 
   /* ---------- sound (Web Audio, off by default) ---------- */
@@ -499,7 +986,7 @@
       return audio.ctx;
     }catch(e){ return null; }
   }
-  function tone(freq, delay, dur, type, vol){
+  function tone(freq, delay, dur, type, vol, freqEnd){
     var ctx = ensureAudio();
     if (!ctx) return;
     try{
@@ -508,8 +995,9 @@
       var g = ctx.createGain();
       o.type = type || "sine";
       o.frequency.setValueAtTime(freq, t);
+      if (freqEnd) o.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), t + dur);
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(vol || 0.07, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(vol || 0.07, t + 0.01);
       g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
       o.connect(g); g.connect(ctx.destination);
       o.start(t); o.stop(t + dur + 0.03);
@@ -517,18 +1005,30 @@
   }
   function sfx(kind){
     if (!audio.on) return;
-    if (kind === "good"){ tone(880, 0, 0.08, "sine", 0.07); tone(1320, 0.055, 0.11, "sine", 0.055); }
-    else if (kind === "bad"){ tone(190, 0, 0.14, "triangle", 0.09); }
-    else if (kind === "fanfare"){
-      tone(523, 0, 0.16, "sine", 0.07); tone(659, 0.11, 0.16, "sine", 0.07);
-      tone(784, 0.22, 0.16, "sine", 0.07); tone(1047, 0.33, 0.3, "sine", 0.07);
+    if (kind === "build"){
+      // 망치 톡톡 2번 + 톡 튀어나오는 팝
+      tone(230, 0, 0.05, "square", 0.055, 150);
+      tone(230, 0.085, 0.05, "square", 0.055, 150);
+      tone(540, 0.085, 0.1, "sine", 0.05, 820);
+    } else if (kind === "bell"){
+      // 단계 업 종소리
+      tone(880, 0, 0.7, "sine", 0.07); tone(1320, 0, 0.5, "sine", 0.04);
+      tone(1760, 0, 0.38, "sine", 0.03); tone(2640, 0, 0.22, "sine", 0.018);
+      tone(880, 0.14, 0.6, "sine", 0.05); tone(1320, 0.14, 0.42, "sine", 0.028);
+    } else if (kind === "festival"){
+      // 만석 팡파르
+      tone(880, 0, 0.6, "sine", 0.06); tone(1320, 0, 0.45, "sine", 0.035); tone(1760, 0, 0.3, "sine", 0.025);
+      var seq = [523, 659, 784, 1047, 1319];
+      for (var i = 0; i < seq.length; i++) tone(seq[i], 0.12 + i * 0.085, 0.2, "triangle", 0.06);
+      tone(523, 0.6, 0.8, "sine", 0.05); tone(659, 0.6, 0.8, "sine", 0.045);
+      tone(784, 0.6, 0.8, "sine", 0.04); tone(1047, 0.6, 0.85, "sine", 0.04);
+    } else if (kind === "wrong"){
+      tone(180, 0, 0.14, "triangle", 0.08, 120);
     }
   }
 
   /* ---------- stage UI ---------- */
-  function stageDesc(st){
-    return st.folders.map(function(f){ return f.name; }).join(" · ");
-  }
+  function stageDesc(st){ return st.folders.map(function(f){ return f.name; }).join(" · "); }
   function buildStageCards(box, onPick){
     box.innerHTML = "";
     STAGES.forEach(function(st, i){
@@ -559,9 +1059,11 @@
       b.type = "button";
       b.className = "folder";
       b.dataset.fi = String(i);
+      b.dataset.sign = f.sign;
+      b.dataset.c = f.c;
       b.title = f.name + " — " + f.exts.join(", ");
       b.innerHTML = '<span class="key">' + (i + 1) + '</span>' +
-        '<span class="ico">' + f.ico + '</span>' +
+        '<span class="ico">' + folderIconSvg(f) + '</span>' +
         '<span class="ftxt"><span class="fname">' + fnameHtml(f.name) + '</span>' +
         '<span class="rule">' + ruleHtml(f.exts) + '</span></span>';
       b.addEventListener("click", function(){ drop(i, b); });
@@ -580,12 +1082,48 @@
     }
   }
 
+  function renderPlot(idx, rec, animate, construction){
+    var p = S.plots[idx];
+    if (!p) return;
+    p.className = "plot";
+    if (rec){
+      p.classList.add("built");
+      p.innerHTML = buildingSvg(rec);
+      if (animate){
+        p.classList.add("pop");
+        spawnFx(p);
+        setTimeout(function(){ p.classList.remove("pop"); }, 320);
+      }
+    } else if (construction){
+      p.classList.add("construction");
+      p.innerHTML = constructionSvg();
+      p.classList.add("wob");
+      setTimeout(function(){ p.classList.remove("wob"); }, 440);
+    } else {
+      p.innerHTML = "";
+    }
+  }
+
+  function spawnFx(plotEl){
+    var fx = document.createElement("div");
+    fx.className = "fx";
+    fx.innerHTML = '<span class="dust d1"></span><span class="dust d2"></span><span class="dust d3"></span>' +
+      '<svg class="hammer" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<rect x="10" y="8" width="3.4" height="13" rx="1.2" transform="rotate(-18 11.6 14)" fill="#B07A45" stroke="#4A3323" stroke-width="1.8"/>' +
+      '<path d="M4.5 4.5h10.5a2 2 0 0 1 2 2v2.2a2 2 0 0 1-2 2H4.5z" fill="#B9C2CC" stroke="#4A3323" stroke-width="1.8" stroke-linejoin="round"/>' +
+      '</svg>';
+    plotEl.appendChild(fx);
+    setTimeout(function(){ if (fx.parentNode) fx.parentNode.removeChild(fx); }, 480);
+  }
+
   function drawFile(){
     if (!S.deck.length){
       S.deck = shuffle(STAGES[S.stageIdx].pool.slice());
     }
     var it = S.deck.pop();
-    return { name: it[1], ext: extOf(it[1]), fi: it[0] };
+    var f = { name: it[1], ext: extOf(it[1]), fi: it[0] };
+    S.seen.push(f.name);
+    return f;
   }
 
   function refillQueue(){
@@ -602,7 +1140,7 @@
       b.className = "file" + (S.sel === file ? " sel" : "");
       b.dataset.idx = String(i);
       b.setAttribute("aria-pressed", S.sel === file ? "true" : "false");
-      var col = st.folders[file.fi] ? st.folders[file.fi].color : "#4b586b";
+      var col = st.folders[file.fi] ? (PALETTE[st.folders[file.fi].c] || PALETTE.blue).main : "#B9A77F";
       b.innerHTML = '<span class="dot" style="--dc:' + col + '"></span>' +
         '<span class="nm">' + esc(file.name) + '</span>' +
         '<span class="ex">.' + esc(file.ext) + '</span>';
@@ -618,7 +1156,12 @@
   function updateHud(){
     el.score.textContent = S.score;
     el.combo.textContent = "x" + S.combo;
-    el.houseHud.textContent = S.houses + "/" + PLOTS;
+    var t = tierOf(S.houses);
+    el.vLabel.textContent = "지은 집 " + S.houses + "/" + PLOTS + " · " + TIERS[t].name;
+    if (TIERS[t].next === null) el.vNext.textContent = "만석 축제 진행 중";
+    else el.vNext.textContent = "다음 단계까지 " + Math.max(0, TIERS[t].next - S.houses) + "채";
+    el.vFill.style.width = (S.houses / PLOTS * 100).toFixed(1) + "%";
+    el.vBar.setAttribute("aria-valuenow", String(S.houses));
     el.tcount.textContent = S.houses + " / " + PLOTS + " 필지" + (S.houses >= PLOTS ? " · 만석!" : "");
     var secs = Math.max(0, Math.ceil(S.left));
     el.time.textContent = secs;
@@ -628,7 +1171,7 @@
 
   function updateBadge(){
     var st = STAGES[S.stageIdx];
-    el.stageBadge.textContent = (S.stageIdx + 1) + " · " + st.name;
+    el.stageBadgeTxt.textContent = (S.stageIdx + 1) + " · " + st.name;
     el.townStage.textContent = "· " + st.name;
   }
 
@@ -650,14 +1193,37 @@
     toastTimer = setTimeout(function(){ el.toast.classList.remove("show"); }, 1700);
   }
 
-  function grow(){
+  function showBanner(t){
+    el.bannerTitle.textContent = TIERS[t].banner;
+    el.bannerSub.textContent = TIERS[t].sub;
+    el.banner.classList.remove("show"); void el.banner.offsetWidth; el.banner.classList.add("show");
+    clearTimeout(bannerTimer);
+    bannerTimer = setTimeout(function(){ el.banner.classList.remove("show"); }, 1000);
+  }
+
+  function grow(file, comboNow){
     if (S.houses >= PLOTS) return false;
-    var p = S.plots[S.houses];
-    var b = pick(BUILDINGS);
-    p.classList.add("built");
-    p.innerHTML = '<span class="bico">' + b.ico + '</span><span class="lbl">' + esc(b.name) + '</span>';
+    var idx = S.houses;
+    var f = STAGES[S.stageIdx].folders[file.fi];
+    var rec = {
+      fi: file.fi,
+      c: f.c,
+      sign: f.sign,
+      tier: comboNow >= 6 ? 2 : (comboNow >= 3 ? 1 : 0),
+      flag: comboNow >= 3,
+      light: comboNow >= 6
+    };
+    S.layout[idx] = rec;
     S.houses++;
-    if (S.houses === PLOTS) toast("마을 만석! 이제부터는 보너스 점수예요.");
+    if (S.pendingSign === idx) S.pendingSign = -1;
+    renderPlot(idx, rec, true);
+    var nt = tierOf(S.houses);
+    if (nt > S.tier){
+      S.tier = nt;
+      renderBackdrop();
+      showBanner(nt);
+      if (nt === 4) sfx("festival"); else sfx("bell");
+    }
     return true;
   }
 
@@ -674,28 +1240,32 @@
 
     if (ok){
       node.classList.remove("good"); void node.offsetWidth; node.classList.add("good");
-      setTimeout(function(){ node.classList.remove("good"); }, 220);
-      var gain = 10 * S.combo;
+      setTimeout(function(){ node.classList.remove("good"); }, 240);
+      var comboNow = S.combo;
+      var gain = 10 * comboNow;
       S.score += gain;
       S.correct++;
-      var built = grow();
+      var built = grow(file, comboNow);
       S.combo = Math.min(S.combo + 1, COMBO_CAP);
       if (S.combo > S.maxCombo) S.maxCombo = S.combo;
-      floatText("+" + gain, cx, cy, "#7ee2a8");
+      floatText("+" + gain, cx, cy, "#1F7A4D");
       if (!built){
         S.score += 5;
-        floatText("만석 보너스 +5", cx, cy - 26, "#ffd166");
+        floatText("만석 보너스 +5", cx, cy - 24, "#A85A0D");
       }
-      sfx("good");
+      sfx("build");
     } else {
       node.classList.remove("bad"); void node.offsetWidth; node.classList.add("bad");
-      setTimeout(function(){ node.classList.remove("bad"); }, 280);
+      setTimeout(function(){ node.classList.remove("bad"); }, 300);
       S.wrong++;
       S.combo = 1;
-      floatText("콤보 끊김!", cx, cy, "#e05c7a");
-      var ans = st.folders[file.fi];
-      toast("아쉬워요! 정답은 " + ans.ico + " " + ans.name + " 폴더예요");
-      sfx("bad");
+      if (S.houses < PLOTS && S.pendingSign === -1){
+        S.pendingSign = S.houses;
+        renderPlot(S.pendingSign, null, false, true);
+      }
+      floatText("콤보 끊김!", cx, cy, "#C2364F");
+      toast("아쉬워요! 정답은 " + st.folders[file.fi].name + " 폴더예요");
+      sfx("wrong");
     }
 
     var idx = S.queue.indexOf(file);
@@ -741,10 +1311,15 @@
     S.deck = shuffle(STAGES[idx].pool.slice());
     S.queue = [];
     S.sel = null;
+    S.layout = new Array(PLOTS).fill(null);
+    S.pendingSign = -1;
+    S.tier = 0;
+    S.seen = [];
 
     el.start.classList.add("hidden");
     el.end.classList.add("hidden");
     el.picker.classList.add("hidden");
+    el.banner.classList.remove("show");
 
     buildFolders();
     buildTown();
@@ -752,6 +1327,7 @@
     renderFiles();
     updateBadge();
     updateHud();
+    renderBackdrop();
     ensureAudio();
     startTimer();
   }
@@ -760,11 +1336,78 @@
     var total = S.correct + S.wrong;
     var acc = total ? Math.round(S.correct / total * 100) : 0;
     var head = (total >= 8 && acc === 100) ? "정확도 100%! " : "";
-    if (S.houses >= PLOTS) return head + "마을 만석 달성! 바탕화면이 관광지가 됐어요.";
-    if (S.houses >= 24) return head + "제법 번화가가 됐네요. 콤보를 이어가면 도시가 됩니다.";
-    if (S.houses >= 12) return head + "마을다운 마을이 됐어요. 폴더를 헷갈리면 콤보가 끊깁니다.";
-    if (S.houses >= 5) return head + "동네가 생겼어요. 확장자를 빨리 읽으면 더 커집니다.";
-    return head + "아직 공터가 많아요. 확장자부터 훅 보고 폴더를 탭!";
+    var t = tierOf(S.houses);
+    if (t === 4) return head + "만석 축제 달성! 마을이 꽉 찼어요.";
+    if (t === 3) return head + "번화가가 됐어요. 콤보를 이어가면 2층 건물이 올라갑니다.";
+    if (t === 2) return head + "마을다운 마을이 됐어요. 폴더를 헷갈리면 콤보가 끊깁니다.";
+    if (t === 1) return head + "촌락이 생겼어요. 확장자를 빨리 읽으면 마을로 커집니다.";
+    return head + "아직 빈터예요. 확장자부터 훅 보고 폴더를 탭!";
+  }
+
+  /* ---------- village name & best village ---------- */
+  function villageName(){
+    if (S.houses === 0) return "빈터 마을";
+    var st = STAGES[S.stageIdx];
+    var best = null, bestCount = 0, bestLen = 0;
+    (st.villageNames || []).forEach(function(v){
+      var c = 0;
+      S.seen.forEach(function(nm){ if (nm.indexOf(v.key) !== -1) c++; });
+      if (c > bestCount || (c === bestCount && c > 0 && v.key.length > bestLen)){
+        bestCount = c; best = v.name; bestLen = v.key.length;
+      }
+    });
+    if (best) return best;
+    return "정리왕 마을";
+  }
+
+  function saveBest(o){
+    try{ localStorage.setItem(BEST_KEY, JSON.stringify(o)); }catch(e){}
+  }
+  function sanitizeBest(o){
+    if (!o || typeof o !== "object") return null;
+    if (typeof o.name !== "string" || !o.name || o.name.length > 30) return null;
+    if (typeof o.score !== "number" || !isFinite(o.score) || o.score < 0) return null;
+    if (typeof o.houses !== "number" || o.houses < 0 || o.houses > 36) return null;
+    if (!Array.isArray(o.layout) || o.layout.length > 36) return null;
+    var lay = [];
+    for (var i = 0; i < 36; i++){
+      var e = (i < o.layout.length) ? o.layout[i] : null;
+      if (!e){ lay.push(null); continue; }
+      if (typeof e !== "object") return null;
+      var c = (typeof e.c === "string" && PALETTE[e.c]) ? e.c : null;
+      if (!c) return null;
+      var sign = SIGN_KINDS.indexOf(e.sign) !== -1 ? e.sign : "etc";
+      var tier = (e.tier === 0 || e.tier === 1 || e.tier === 2) ? e.tier : 0;
+      lay.push({c: c, sign: sign, tier: tier, flag: !!e.flag, light: !!e.light});
+    }
+    var stage = (typeof o.stage === "number" && o.stage >= 0 && o.stage < STAGES.length) ? o.stage : 0;
+    var tierN = (typeof o.tier === "number" && o.tier >= 0 && o.tier <= 4) ? o.tier : tierOf(o.houses);
+    return {
+      name: o.name.slice(0, 30),
+      stage: stage,
+      stageName: (typeof o.stageName === "string" && o.stageName) ? o.stageName.slice(0, 20) : STAGES[stage].name,
+      tier: tierN,
+      tierName: TIERS[tierN].name,
+      houses: Math.round(o.houses),
+      score: Math.round(o.score),
+      maxCombo: (typeof o.maxCombo === "number" && o.maxCombo >= 1) ? Math.round(o.maxCombo) : 1,
+      ts: (typeof o.ts === "number" && isFinite(o.ts)) ? o.ts : 0,
+      layout: lay
+    };
+  }
+  function loadBest(){
+    try{
+      var raw = localStorage.getItem(BEST_KEY);
+      if (!raw) return null;
+      return sanitizeBest(JSON.parse(raw));
+    }catch(e){ return null; }
+  }
+
+  function updateStartBest(){
+    var b = S.best;
+    if (!b){ el.startBest.classList.add("hidden"); el.startBest.textContent = ""; return; }
+    el.startBest.innerHTML = '내 최고 마을 · <b>' + esc(b.name) + '</b> · ' + b.score + '점 · ' + b.houses + '/36채';
+    el.startBest.classList.remove("hidden");
   }
 
   function finish(){
@@ -775,9 +1418,36 @@
     S.timer = null;
     S.left = 0;
     updateHud();
+    el.banner.classList.remove("show");
 
     var last = S.stageIdx >= STAGES.length - 1;
+    var t = tierOf(S.houses);
+    var vname = villageName();
+    var cur = {
+      name: vname, stage: S.stageIdx, stageName: STAGES[S.stageIdx].name,
+      tier: t, tierName: TIERS[t].name, houses: S.houses, score: S.score, maxCombo: S.maxCombo,
+      ts: Date.now(),
+      layout: S.layout.map(function(r){ return r ? {c:r.c, sign:r.sign, tier:r.tier, flag:r.flag, light:r.light, fi:r.fi} : null; })
+    };
+    var prev = S.best;
+    var isNew = !prev || cur.score > prev.score || (cur.score === prev.score && cur.houses > prev.houses);
+    if (isNew){ S.best = cur; saveBest(cur); }
+    var best = S.best;
+
     el.resStage.textContent = "스테이지 " + (S.stageIdx + 1) + " · " + STAGES[S.stageIdx].name;
+    el.eSnap.innerHTML = snapshotSvg(S.layout);
+    el.eVName.textContent = vname;
+    el.eVNameMeta.textContent = TIERS[t].name + " · " + S.houses + "/36채";
+    el.eVTag.textContent = "이번 판 마을";
+
+    el.bestThumb.innerHTML = snapshotSvg(best.layout);
+    el.bestTitle.textContent = isNew ? "새 최고 마을!" : "내 최고 마을";
+    el.bestLine.textContent = best.name + " · " + best.score + "점 · " + best.houses + "/36채 · " + TIERS[best.tier].name;
+    if (isNew && prev) el.bestDelta.textContent = "이전 최고 " + prev.score + "점을 넘었어요 (+" + (cur.score - prev.score) + "점)";
+    else if (isNew) el.bestDelta.textContent = "첫 마을이 최고 기록으로 저장됐어요.";
+    else el.bestDelta.textContent = "최고보다 " + (best.score - cur.score) + "점 · " + (best.houses - cur.houses) + "채 부족해요";
+    el.bestBox.classList.toggle("new", isNew);
+
     el.eScore.textContent = S.score;
     el.eHouses.textContent = S.houses + "/" + PLOTS;
     el.eCombo.textContent = "x" + S.maxCombo;
@@ -787,8 +1457,9 @@
     el.eAcc.textContent = total ? Math.round(S.correct / total * 100) + "%" : "0%";
     el.eMsg.textContent = msgFor();
     el.btnNext.classList.toggle("hidden", last);
+    updateStartBest();
     el.end.classList.remove("hidden");
-    sfx("fanfare");
+    sfx("bell");
   }
 
   /* ---------- stage picker (badge) ---------- */
@@ -820,14 +1491,13 @@
   function setSound(on){
     audio.on = !!on;
     el.soundBtn.setAttribute("aria-pressed", audio.on ? "true" : "false");
-    el.soundBtn.textContent = audio.on ? "🔊" : "🔇";
     el.soundBtn.setAttribute("aria-label", audio.on ? "소리 끄기" : "소리 켜기");
     el.soundBtn.title = audio.on ? "소리 끄기" : "소리 켜기";
     if (audio.on){ ensureAudio(); tone(660, 0, 0.1, "sine", 0.05); }
   }
 
   /* ---------- wiring ---------- */
-  buildStageCards(el.startStages, function(i, b){ markStartSelection(i); });
+  buildStageCards(el.startStages, function(i){ markStartSelection(i); });
   buildStageCards(el.pickStages, function(i){ start(i); });
   markStartSelection(0);
 
@@ -872,13 +1542,16 @@
     }
   });
 
-  /* ---------- preview behind the start screen ---------- */
+  /* ---------- initial preview behind the start screen ---------- */
+  S.best = loadBest();
   buildFolders();
   buildTown();
   refillQueue();
   renderFiles();
   updateBadge();
   updateHud();
+  renderBackdrop();
+  updateStartBest();
   setHint(false);
   setSound(false);
 
