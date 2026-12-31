@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FDF8EC">
-<meta name="description" content="쏟아지는 파일을 제 폴더로 보내면 마을이 자라는 60초 타임어택 웹게임 — 파일정리 마을 2차 아트 패스">
+<meta name="description" content="쏟아지는 파일을 제 폴더로 보내면 마을이 자라는 90초 타임어택·느긋 모드(무제한) 웹게임 — 파일정리 마을 2차 아트 패스">
 <title>파일 정리하면 마을이 자란다 · 파일정리 마을</title>
 <style>
   :root{
@@ -48,6 +48,12 @@
   .chip b{color:var(--ink); font-size:16px; font-weight:800; margin-left:2px;}
   .chip.warn b{color:#C7770E;}
   .chip.danger b{color:var(--bad);}
+  .chip.chill{background:#F3F8E4; border-color:#C9DCA0;}
+  .chip.chill b{color:#2F6B45;}
+  .finishbtn{flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; border:2px solid var(--ink); background:#FFF6E0;
+    color:var(--ink); border-radius:11px; padding:3px 10px; font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap;
+    line-height:1.2; box-shadow:0 2px 0 rgba(74,51,35,.25);}
+  .finishbtn:active{transform:translateY(1px); box-shadow:0 1px 0 rgba(74,51,35,.25);}
 
   .vhud{background:var(--panel); border:2px solid var(--line); border-radius:12px; padding:5px 10px 7px; margin-bottom:8px;}
   .vhud-row{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:12.5px; font-weight:800; color:var(--ink);
@@ -57,6 +63,13 @@
   .vbar{position:relative; height:9px; border-radius:99px; background:#EFE3C6; border:1.5px solid #D9C69C; overflow:hidden;}
   .vfill{height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,#9BD468,#57BA7A); transition:width .25s ease;}
   .vmark{position:absolute; top:0; bottom:0; width:2px; background:rgba(74,51,35,.3);}
+  .donebtn{flex:0 0 auto; align-self:center; display:inline-flex; align-items:center; justify-content:center; border:2px solid var(--ink);
+    background:#F2B23C; color:#4A3323; border-radius:999px; padding:2px 10px; font-size:11px; font-weight:800; cursor:pointer;
+    white-space:nowrap; line-height:1.2; min-height:20px; box-shadow:0 2px 0 #C48E22;
+    animation:donePulse 1.7s ease-in-out infinite;}
+  .donebtn:active{transform:translateY(1px); box-shadow:0 1px 0 #C48E22;}
+  @keyframes donePulse{0%,100%{box-shadow:0 2px 0 #C48E22, 0 0 0 0 rgba(242,178,60,.55)} 50%{box-shadow:0 2px 0 #C48E22, 0 0 0 6px rgba(242,178,60,0)}}
+  @media (prefers-reduced-motion:reduce){.donebtn{animation:none;}}
 
   .board{display:grid; grid-template-columns:minmax(0,430px) minmax(0,560px); gap:12px; align-items:start; justify-content:center;}
   .panel{background:var(--panel); border:2px solid var(--line); border-radius:18px; padding:12px; min-width:0; box-shadow:0 4px 0 #E9DDC2;}
@@ -165,6 +178,15 @@
   .bestmini{font-size:11.5px; font-weight:700; color:#5F7A3A; background:#F3F8E4; border:1.5px solid #C9DCA0;
     border-radius:999px; padding:4px 10px; margin:0 auto 10px; display:inline-block; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .bestmini b{font-weight:800; color:#3F5A22;}
+  .modetoggle{display:grid; grid-template-columns:1fr 1fr; gap:5px; background:#F4E6C6; border:2px solid #D9C69C; border-radius:14px;
+    padding:4px; margin-bottom:6px;}
+  .modebtn{display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:40px; padding:6px 6px; border:none;
+    border-radius:10px; background:transparent; color:#8A6F4C; font-size:13px; font-weight:800; cursor:pointer; white-space:nowrap;
+    transition:background .12s, color .12s, box-shadow .12s;}
+  .modebtn svg{width:15px; height:15px; flex:0 0 auto; display:block;}
+  .modebtn:active{transform:translateY(1px);}
+  .modebtn[aria-pressed="true"]{background:#4A3323; color:#FFF7E3; box-shadow:0 2px 0 rgba(74,51,35,.35), inset 0 0 0 1.5px rgba(255,247,227,.22);}
+  .modehint{margin:0 0 10px; font-size:11px; line-height:1.4; font-weight:700; color:#8A6F4C; word-break:keep-all;}
   .btn{display:inline-flex; align-items:center; justify-content:center; border:none; border-radius:14px; min-height:50px;
     padding:12px 18px; font-size:15px; font-weight:800; cursor:pointer; font-family:inherit; color:#FFF9E9;
     background:#4A3323; transition:transform .06s, filter .15s; width:100%; box-shadow:0 3px 0 rgba(74,51,35,.45);}
@@ -210,6 +232,8 @@
     .stagebadge{font-size:11px; padding:4px 9px; min-height:30px;}
     .soundbtn{width:32px; height:32px; border-radius:10px;}
     .soundbtn svg{width:18px; height:18px;}
+    .finishbtn{font-size:11px; padding:2px 8px; border-radius:9px;}
+    .modebtn{min-height:38px; font-size:12.5px;}
     .hud{gap:5px; margin-bottom:5px;}
     .chip{padding:3px 7px; font-size:10px; border-radius:9px;}
     .chip b{font-size:14px;}
@@ -262,7 +286,7 @@
 <div class="app" id="app">
   <header>
     <h1>파일 정리하면 마을이 자란다</h1>
-    <span class="sub">60초 · 2차 아트 패스</span>
+    <span class="sub" id="subMode">90초 타임어택 · 2차 아트 패스</span>
     <span class="spacer"></span>
     <button class="stagebadge" id="stageBadge" type="button" aria-label="스테이지 선택">
       <span id="stageBadgeTxt">1 · 바탕화면</span>
@@ -275,15 +299,17 @@
   </header>
 
   <div class="hud">
-    <div class="chip" id="timeChip"><span>시간</span><b id="time">60</b></div>
+    <div class="chip" id="timeChip"><span id="timeLabel">시간</span><b id="time">90</b></div>
     <div class="chip"><span>점수</span><b id="score">0</b></div>
     <div class="chip"><span>콤보</span><b id="combo">x1</b></div>
+    <button class="finishbtn hidden" id="finishBtn" type="button" title="지금 마치고 결과 보기">마치기</button>
   </div>
 
   <div class="vhud" id="vhud">
     <div class="vhud-row">
       <span class="vlabel" id="vLabel">지은 집 0/36 · 빈터</span>
       <span class="vnext" id="vNext">다음 단계까지 1채</span>
+      <button class="donebtn hidden" id="doneBtn" type="button">완주 결과 보기</button>
     </div>
     <div class="vbar" id="vBar" role="progressbar" aria-label="마을 성장" aria-valuemin="0" aria-valuemax="36" aria-valuenow="0">
       <div class="vfill" id="vFill"></div>
@@ -329,10 +355,22 @@
 <!-- 시작 화면 -->
 <div class="overlay" id="start">
   <div class="card">
-    <div class="eyebrow">60초 · 정리 타임어택</div>
+    <div class="eyebrow">90초 타임어택 · 느긋 모드</div>
     <h3>바탕화면을 마을로</h3>
     <p class="desc">쏟아지는 파일을 제 폴더로 보내면 빈 터에 집이 하나씩 올라갑니다. 연속으로 맞히면 작은 집이 가게, 2층 건물로 커지고 마을이 촌락, 번화가, 만석 축제로 자라요.</p>
     <div class="bestmini hidden" id="startBest"></div>
+    <div class="seclabel">플레이 모드</div>
+    <div class="modetoggle" id="modeToggle" role="group" aria-label="플레이 모드 선택">
+      <button class="modebtn" id="modeTimed" type="button" data-mode="timed" aria-pressed="true">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8.7" r="5.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 5.7v3.1l2 1.2M6.1 1.8h3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>90초</span>
+      </button>
+      <button class="modebtn" id="modeChill" type="button" data-mode="chill" aria-pressed="false">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.8c0-2.5 1.7-4.1 4-4.1s4 1.6 4 4.1v3.4H3zM11 9h1a1.8 1.8 0 0 1 0 3.6h-1M2 13.8h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>느긋 (무제한)</span>
+      </button>
+    </div>
+    <p class="modehint" id="modeHint">제한 시간 90초 · 시간이 다 되면 결과가 열려요</p>
     <div class="seclabel">스테이지 선택</div>
     <div class="stagepick" id="startStages"></div>
     <button class="btn primary" id="btnStart" type="button">시작하기</button>
@@ -343,8 +381,8 @@
 <!-- 결과 화면 -->
 <div class="overlay hidden" id="end">
   <div class="card">
-    <div class="eyebrow" id="resStage">스테이지 1 · 바탕화면</div>
-    <h3>정리 끝!</h3>
+    <div class="eyebrow" id="resStage">스테이지 1 · 바탕화면 · 90초</div>
+    <h3 id="resTitle">정리 끝!</h3>
     <div class="snapcard">
       <div class="snapbox" id="eSnap"></div>
       <div class="vnamewrap">
@@ -392,11 +430,27 @@
 (function(){
   "use strict";
 
-  var DURATION = 60;      // seconds (production timer)
+  var DURATION = 90;      // seconds — 90초 타임어택 기본 제한 시간
   var PLOTS = 36;         // 6 x 6 town plots
   var QUEUE_SIZE = 4;     // visible file queue
   var COMBO_CAP = 9;      // max multiplier
-  var BEST_KEY = "fsv_v2_best_village";
+  var BEST_KEY = "fsv_v2_best_village";            // 90초 최고 마을 (v2 호환 키)
+  var BEST_CHILL_KEY = "fsv_v2_best_village_chill"; // 느긋 최고 마을 (같은 구조 + mode:"chill")
+  var MODE_KEY = "fsv_v2_mode";
+
+  function modeLabel(m){ return m === "chill" ? "느긋" : "90초"; }
+  function bestKeyFor(m){ return m === "chill" ? BEST_CHILL_KEY : BEST_KEY; }
+  function loadMode(){
+    try{ return localStorage.getItem(MODE_KEY) === "chill" ? "chill" : "timed"; }catch(e){ return "timed"; }
+  }
+  function saveMode(m){
+    try{ localStorage.setItem(MODE_KEY, m); }catch(e){}
+  }
+  function fmtElapsed(sec){
+    var s = Math.max(0, Math.floor(sec || 0));
+    var m = Math.floor(s / 60), r = s % 60;
+    return m + ":" + (r < 10 ? "0" : "") + r;
+  }
 
   /* ---------------------------------------------------------------
    *  PALETTE — 5 pastel building colors, 1:1 with folder colors
@@ -617,6 +671,14 @@
     tfront: document.getElementById("tfront"),
     time: document.getElementById("time"),
     timeChip: document.getElementById("timeChip"),
+    timeLabel: document.getElementById("timeLabel"),
+    finishBtn: document.getElementById("finishBtn"),
+    doneBtn: document.getElementById("doneBtn"),
+    subMode: document.getElementById("subMode"),
+    modeTimed: document.getElementById("modeTimed"),
+    modeChill: document.getElementById("modeChill"),
+    modeHint: document.getElementById("modeHint"),
+    resTitle: document.getElementById("resTitle"),
     score: document.getElementById("score"),
     combo: document.getElementById("combo"),
     vLabel: document.getElementById("vLabel"),
@@ -664,13 +726,15 @@
   };
 
   var S = {
-    stageIdx: 0, running: false, paused: false,
-    left: DURATION, endAt: 0,
+    stageIdx: 0, running: false, paused: false, mode: "timed",
+    left: DURATION, endAt: 0, elapsed: 0, segStart: 0,
     score: 0, combo: 1, maxCombo: 1, houses: 0, correct: 0, wrong: 0,
     queue: [], sel: null, deck: [], timer: null, plots: [],
-    hint: false, layout: [], pendingSign: -1, tier: 0, seen: [], best: null
+    hint: false, layout: [], pendingSign: -1, tier: 0, seen: [],
+    best: { timed: null, chill: null }
   };
 
+  var curMode = loadMode();
   var selectedStart = 0;
   var toastTimer = null;
   var bannerTimer = null;
@@ -1158,15 +1222,27 @@
     el.combo.textContent = "x" + S.combo;
     var t = tierOf(S.houses);
     el.vLabel.textContent = "지은 집 " + S.houses + "/" + PLOTS + " · " + TIERS[t].name;
+    var chillDone = S.running && S.mode === "chill" && S.houses >= PLOTS;
+    el.doneBtn.classList.toggle("hidden", !chillDone);
+    el.vNext.classList.toggle("hidden", chillDone);
     if (TIERS[t].next === null) el.vNext.textContent = "만석 축제 진행 중";
     else el.vNext.textContent = "다음 단계까지 " + Math.max(0, TIERS[t].next - S.houses) + "채";
     el.vFill.style.width = (S.houses / PLOTS * 100).toFixed(1) + "%";
     el.vBar.setAttribute("aria-valuenow", String(S.houses));
     el.tcount.textContent = S.houses + " / " + PLOTS + " 필지" + (S.houses >= PLOTS ? " · 만석!" : "");
-    var secs = Math.max(0, Math.ceil(S.left));
-    el.time.textContent = secs;
-    el.timeChip.classList.toggle("warn", secs <= 15 && secs > 5);
-    el.timeChip.classList.toggle("danger", secs <= 5);
+    if (S.mode === "chill"){
+      el.timeLabel.textContent = "경과";
+      el.time.textContent = fmtElapsed(elapsedNow());
+      el.timeChip.classList.remove("warn", "danger");
+      el.timeChip.classList.add("chill");
+    } else {
+      el.timeLabel.textContent = "시간";
+      var secs = Math.max(0, Math.ceil(S.left));
+      el.time.textContent = secs;
+      el.timeChip.classList.remove("chill");
+      el.timeChip.classList.toggle("warn", secs <= 15 && secs > 5);
+      el.timeChip.classList.toggle("danger", secs <= 5);
+    }
   }
 
   function updateBadge(){
@@ -1193,13 +1269,14 @@
     toastTimer = setTimeout(function(){ el.toast.classList.remove("show"); }, 1700);
   }
 
-  function showBanner(t){
-    el.bannerTitle.textContent = TIERS[t].banner;
-    el.bannerSub.textContent = TIERS[t].sub;
+  function showBannerText(title, sub){
+    el.bannerTitle.textContent = title;
+    el.bannerSub.textContent = sub || "";
     el.banner.classList.remove("show"); void el.banner.offsetWidth; el.banner.classList.add("show");
     clearTimeout(bannerTimer);
     bannerTimer = setTimeout(function(){ el.banner.classList.remove("show"); }, 1000);
   }
+  function showBanner(t){ showBannerText(TIERS[t].banner, TIERS[t].sub); }
 
   function grow(file, comboNow){
     if (S.houses >= PLOTS) return false;
@@ -1223,6 +1300,10 @@
       renderBackdrop();
       showBanner(nt);
       if (nt === 4) sfx("festival"); else sfx("bell");
+    }
+    if (S.houses >= PLOTS && S.mode === "chill"){
+      showBannerText("만석 축제 완성!", "마을을 구경하고, 준비되면 완주 결과 보기");
+      sfx("festival");
     }
     return true;
   }
@@ -1276,8 +1357,17 @@
     updateHud();
   }
 
+  function elapsedNow(){
+    if (!S.running || S.paused) return S.elapsed;
+    return S.elapsed + Math.max(0, (Date.now() - S.segStart) / 1000);
+  }
+
   function tick(){
     if (!S.running || S.paused) return;
+    if (S.mode === "chill"){
+      updateHud();
+      return;
+    }
     var left = (S.endAt - Date.now()) / 1000;
     if (left <= 0){
       S.left = 0;
@@ -1291,7 +1381,11 @@
 
   function startTimer(){
     clearInterval(S.timer);
-    S.endAt = Date.now() + S.left * 1000;
+    if (S.mode === "chill"){
+      S.segStart = Date.now();
+    } else {
+      S.endAt = Date.now() + S.left * 1000;
+    }
     S.timer = setInterval(tick, 100);
   }
 
@@ -1301,7 +1395,10 @@
     S.stageIdx = idx;
     S.running = true;
     S.paused = false;
+    S.mode = curMode;
     S.left = DURATION;
+    S.elapsed = 0;
+    S.segStart = Date.now();
     S.score = 0;
     S.combo = 1;
     S.maxCombo = 1;
@@ -1320,6 +1417,7 @@
     el.end.classList.add("hidden");
     el.picker.classList.add("hidden");
     el.banner.classList.remove("show");
+    el.finishBtn.classList.remove("hidden");
 
     buildFolders();
     buildTown();
@@ -1337,6 +1435,7 @@
     var acc = total ? Math.round(S.correct / total * 100) : 0;
     var head = (total >= 8 && acc === 100) ? "정확도 100%! " : "";
     var t = tierOf(S.houses);
+    if (S.mode === "chill" && S.houses >= PLOTS) return head + "느긋 모드 완주! " + fmtElapsed(S.elapsed) + " 동안 36채 만석 축제 마을을 완성했어요.";
     if (t === 4) return head + "만석 축제 달성! 마을이 꽉 찼어요.";
     if (t === 3) return head + "번화가가 됐어요. 콤보를 이어가면 2층 건물이 올라갑니다.";
     if (t === 2) return head + "마을다운 마을이 됐어요. 폴더를 헷갈리면 콤보가 끊깁니다.";
@@ -1361,14 +1460,15 @@
   }
 
   function saveBest(o){
-    try{ localStorage.setItem(BEST_KEY, JSON.stringify(o)); }catch(e){}
+    try{ localStorage.setItem(bestKeyFor(o.mode), JSON.stringify(o)); }catch(e){}
   }
-  function sanitizeBest(o){
+  function sanitizeBest(o, fallbackMode){
     if (!o || typeof o !== "object") return null;
     if (typeof o.name !== "string" || !o.name || o.name.length > 30) return null;
     if (typeof o.score !== "number" || !isFinite(o.score) || o.score < 0) return null;
     if (typeof o.houses !== "number" || o.houses < 0 || o.houses > 36) return null;
     if (!Array.isArray(o.layout) || o.layout.length > 36) return null;
+    var mode = (o.mode === "chill" || o.mode === "timed") ? o.mode : (fallbackMode === "chill" ? "chill" : "timed");
     var lay = [];
     for (var i = 0; i < 36; i++){
       var e = (i < o.layout.length) ? o.layout[i] : null;
@@ -1392,26 +1492,43 @@
       score: Math.round(o.score),
       maxCombo: (typeof o.maxCombo === "number" && o.maxCombo >= 1) ? Math.round(o.maxCombo) : 1,
       ts: (typeof o.ts === "number" && isFinite(o.ts)) ? o.ts : 0,
+      mode: mode,
       layout: lay
     };
   }
-  function loadBest(){
+  function loadBest(key, fallbackMode){
     try{
-      var raw = localStorage.getItem(BEST_KEY);
+      var raw = localStorage.getItem(key);
       if (!raw) return null;
-      return sanitizeBest(JSON.parse(raw));
+      return sanitizeBest(JSON.parse(raw), fallbackMode);
     }catch(e){ return null; }
   }
 
   function updateStartBest(){
-    var b = S.best;
+    var b = S.best[curMode];
     if (!b){ el.startBest.classList.add("hidden"); el.startBest.textContent = ""; return; }
-    el.startBest.innerHTML = '내 최고 마을 · <b>' + esc(b.name) + '</b> · ' + b.score + '점 · ' + b.houses + '/36채';
+    el.startBest.innerHTML = modeLabel(curMode) + ' 최고 마을 · <b>' + esc(b.name) + '</b> · ' + b.score + '점 · ' + b.houses + '/36채';
     el.startBest.classList.remove("hidden");
+  }
+
+  function updateModeUi(){
+    el.modeTimed.setAttribute("aria-pressed", curMode === "timed" ? "true" : "false");
+    el.modeChill.setAttribute("aria-pressed", curMode === "chill" ? "true" : "false");
+    el.modeHint.textContent = curMode === "chill"
+      ? "시간 제한 없음 · 36채를 다 채우면 완주 결과 보기 버튼이 열려요"
+      : "제한 시간 90초 · 시간이 다 되면 결과가 열려요";
+    el.subMode.textContent = curMode === "chill" ? "느긋 모드 · 무제한 · 2차 아트 패스" : "90초 타임어택 · 2차 아트 패스";
+  }
+  function setMode(m){
+    curMode = (m === "chill") ? "chill" : "timed";
+    saveMode(curMode);
+    updateModeUi();
+    updateStartBest();
   }
 
   function finish(){
     if (!S.running) return;
+    if (S.mode === "chill" && !S.paused) S.elapsed = elapsedNow();
     S.running = false;
     S.paused = false;
     clearInterval(S.timer);
@@ -1419,6 +1536,7 @@
     S.left = 0;
     updateHud();
     el.banner.classList.remove("show");
+    el.finishBtn.classList.add("hidden");
 
     var last = S.stageIdx >= STAGES.length - 1;
     var t = tierOf(S.houses);
@@ -1426,15 +1544,16 @@
     var cur = {
       name: vname, stage: S.stageIdx, stageName: STAGES[S.stageIdx].name,
       tier: t, tierName: TIERS[t].name, houses: S.houses, score: S.score, maxCombo: S.maxCombo,
-      ts: Date.now(),
+      ts: Date.now(), mode: S.mode,
       layout: S.layout.map(function(r){ return r ? {c:r.c, sign:r.sign, tier:r.tier, flag:r.flag, light:r.light, fi:r.fi} : null; })
     };
-    var prev = S.best;
+    var prev = S.best[S.mode];
     var isNew = !prev || cur.score > prev.score || (cur.score === prev.score && cur.houses > prev.houses);
-    if (isNew){ S.best = cur; saveBest(cur); }
-    var best = S.best;
+    if (isNew){ S.best[S.mode] = cur; saveBest(cur); }
+    var best = S.best[S.mode];
 
-    el.resStage.textContent = "스테이지 " + (S.stageIdx + 1) + " · " + STAGES[S.stageIdx].name;
+    el.resStage.textContent = "스테이지 " + (S.stageIdx + 1) + " · " + STAGES[S.stageIdx].name + " · " + modeLabel(S.mode);
+    el.resTitle.textContent = (S.mode === "chill" && S.houses >= PLOTS) ? "완주! 마을이 꽉 찼어요" : "정리 끝!";
     el.eSnap.innerHTML = snapshotSvg(S.layout);
     el.eVName.textContent = vname;
     el.eVNameMeta.textContent = TIERS[t].name + " · " + S.houses + "/36채";
@@ -1442,7 +1561,7 @@
 
     el.bestThumb.innerHTML = snapshotSvg(best.layout);
     el.bestTitle.textContent = isNew ? "새 최고 마을!" : "내 최고 마을";
-    el.bestLine.textContent = best.name + " · " + best.score + "점 · " + best.houses + "/36채 · " + TIERS[best.tier].name;
+    el.bestLine.textContent = "[" + modeLabel(best.mode) + "] " + best.name + " · " + best.score + "점 · " + best.houses + "/36채 · " + TIERS[best.tier].name;
     if (isNew && prev) el.bestDelta.textContent = "이전 최고 " + prev.score + "점을 넘었어요 (+" + (cur.score - prev.score) + "점)";
     else if (isNew) el.bestDelta.textContent = "첫 마을이 최고 기록으로 저장됐어요.";
     else el.bestDelta.textContent = "최고보다 " + (best.score - cur.score) + "점 · " + (best.houses - cur.houses) + "채 부족해요";
@@ -1465,11 +1584,15 @@
   /* ---------- stage picker (badge) ---------- */
   function openPicker(){
     if (S.running && !S.paused){
-      S.left = Math.max(0, (S.endAt - Date.now()) / 1000);
+      if (S.mode === "chill"){
+        S.elapsed = elapsedNow();
+      } else {
+        S.left = Math.max(0, (S.endAt - Date.now()) / 1000);
+      }
       S.paused = true;
       clearInterval(S.timer);
       S.timer = null;
-      if (S.left <= 0){ S.paused = false; finish(); return; }
+      if (S.mode !== "chill" && S.left <= 0){ S.paused = false; finish(); return; }
     }
     el.picker.classList.remove("hidden");
   }
@@ -1513,6 +1636,10 @@
   el.stageBadge.addEventListener("click", openPicker);
   el.hintBtn.addEventListener("click", function(){ setHint(!S.hint); });
   el.soundBtn.addEventListener("click", function(){ setSound(!audio.on); });
+  el.modeTimed.addEventListener("click", function(){ setMode("timed"); });
+  el.modeChill.addEventListener("click", function(){ setMode("chill"); });
+  el.finishBtn.addEventListener("click", function(){ finish(); });
+  el.doneBtn.addEventListener("click", function(){ finish(); });
 
   el.picker.addEventListener("click", function(e){
     if (e.target === el.picker) closePicker();
@@ -1543,12 +1670,14 @@
   });
 
   /* ---------- initial preview behind the start screen ---------- */
-  S.best = loadBest();
+  S.best = { timed: loadBest(BEST_KEY, "timed"), chill: loadBest(BEST_CHILL_KEY, "chill") };
+  S.mode = curMode;
   buildFolders();
   buildTown();
   refillQueue();
   renderFiles();
   updateBadge();
+  updateModeUi();
   updateHud();
   renderBackdrop();
   updateStartBest();
